@@ -8,6 +8,21 @@
   NODE_VERSION = "22"
 [functions]
   node_bundler = "esbuild"
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/cases/_map.xml"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/cases"
+  to = "/.netlify/functions/cases"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/cases/*"
+  to = "/.netlify/functions/cases/:splat"
+  status = 200
+  force = true
 # Customer routes are gated by BELIN_PLATFORM_ENABLED in the function.
 [[redirects]]
   from = "/api/platform/*"

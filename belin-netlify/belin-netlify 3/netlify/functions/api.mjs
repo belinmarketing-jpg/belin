@@ -1,3 +1,5 @@
+import {readPortfolio,savePortfolio,normalize,summaries} from '../../lib/portfolio.mjs';
+import {html as portfolioPreview} from '../../lib/portfolio-html.mjs';
 
 import { createClient } from '@supabase/supabase-js';
 import { createHash } from 'node:crypto';
@@ -128,7 +130,7 @@ export const handler = async (event) => {
         templates,
       ] = await Promise.all([
         db.from('site_settings').select('key,value'),
-        select(db, 'projects', true),
+        readPortfolio(db),
         select(db, 'testimonials', true),
         select(db, 'services', true),
         select(db, 'templates', true),
@@ -153,7 +155,7 @@ export const handler = async (event) => {
 
       return json({
         settings,
-        projects,
+        projects: summaries(projects.visible),
         testimonials,
         services,
         templates,
@@ -186,6 +188,13 @@ export const handler = async (event) => {
       );
     }
 
+    if (method === 'POST' && path === 'admin/cases/preview') {
+      return json({html:portfolioPreview([], '', normalize(parse(event).item || {}, 'preview', true))});
+    }
+    if (['POST','DELETE'].includes(method) && path === 'admin/cases') {
+      return json(await savePortfolio(db, parse(event), method==='DELETE'));
+    }
+
     // Все данные административной панели
 
     if (method === 'GET' && path === 'admin/data') {
@@ -198,7 +207,7 @@ export const handler = async (event) => {
         settingsResult,
       ] = await Promise.all([
         select(db, 'leads'),
-        select(db, 'projects'),
+        readPortfolio(db),
         select(db, 'testimonials'),
         select(db, 'services'),
         select(db, 'templates'),
@@ -211,7 +220,8 @@ export const handler = async (event) => {
 
       return json({
         leads,
-        projects,
+        projects: projects.entries,
+        portfolioVersion: projects.version,
         testimonials,
         services,
         templates,
@@ -328,7 +338,7 @@ export const handler = async (event) => {
     // добавление, редактирование и удаление
 
     const itemMatch = path.match(
-      /^admin\/(projects|testimonials|services|templates)(?:\/(\d+))?$/
+      /^admin\/(testimonials|services|templates)(?:\/(\d+))?$/
     );
 
     if (itemMatch) {
@@ -357,17 +367,7 @@ export const handler = async (event) => {
       ) {
         let allowed;
 
-        if (table === 'projects') {
-          allowed = [
-            'title',
-            'category',
-            'description',
-            'image',
-            'url',
-            'sort',
-            'published',
-          ];
-        } else if (table === 'templates') {
+        if (table === 'templates') {
           allowed = ['title','category','description','price','image','demo_url','features','sort','published'];
         } else if (table === 'testimonials') {
           allowed = [
@@ -486,7 +486,7 @@ export const handler = async (event) => {
 
     if (
       method === 'POST' &&
-      path === 'admin/upload'
+      (path === 'admin/upload' || path === 'admin/cases/upload')
     ) {
       const body = parse(event);
 
@@ -509,11 +509,15 @@ export const handler = async (event) => {
         'image/avif': 'avif',
       };
 
-      const ext = types[body.type];
+      if(path==='admin/cases/upload'){
+        types['video/mp4']='mp4';
+        types['video/webm']='webm';
+      }
+      const ext = Object.hasOwn(types,body.type) && types[body.type];
 
       if (!ext) {
         return fail(
-          'Допустимы PNG, JPG, WEBP, AVIF'
+          'Формат файла не поддерживается.'
         );
       }
 
@@ -538,12 +542,16 @@ export const handler = async (event) => {
 
       const validAVIF =
         ext !== 'avif' ||
-        bytes.toString('ascii', 4, 12) === 'ftyp';
+        (bytes.toString('ascii',4,8)==='ftyp' && /avif|avis/.test(bytes.toString('ascii',8,44)));
+      const validVideo =
+        (ext!=='mp4' || (bytes.length>24 && bytes.toString('ascii',4,8)==='ftyp' && /^(isom|iso[2-9]|mp4[12]|avc1|M4V )/.test(bytes.toString('ascii',8,12)))) &&
+        (ext!=='webm' || (bytes.subarray(0,4).toString('hex')==='1a45dfa3' && bytes.subarray(4,128).includes('webm')));
 
       if (
         !validPNG ||
         !validJPG ||
         !validWEBP ||
+        !validVideo ||
         !validAVIF
       ) {
         return fail('Неверный формат файла');
@@ -579,7 +587,8 @@ export const handler = async (event) => {
 
     return fail('Маршрут не найден', 404);
   } catch (error) {
-    console.error('belin api error:', error);
+    if(error.caseStatus)return fail(error.message,error.caseStatus);
+    console.error('belin api error:', error.code || error.name);
 
     return fail(
       'Ошибка сервера. Проверьте настройки Supabase и журналы функций.',

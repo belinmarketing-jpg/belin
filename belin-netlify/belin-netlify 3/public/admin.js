@@ -65,6 +65,10 @@ function render() {
   if (!state) return;
   $('#page-title').textContent = names[tab];
   const box = $('#content');
+  if (tab==='projects') {
+    window.belinPortfolioAdmin({box,rows:state.projects,version:state.portfolioVersion,api,reload,flash,esc});
+    return;
+  }
   if (tab === 'leads') {
     box.innerHTML = `<div class="panel"><h2>Заявки (${state.leads.length})</h2><div class="items">${state.leads.map(l => `<article class="item"><div class="item-head"><h3>${esc(l.name)} ${l.is_test?'<span class="badge">ТЕСТ</span>':''} <span class="badge">#${esc(l.id)}</span></h3><small>${esc(l.created_at)}</small></div><p>${esc(l.contact)} · ${esc(l.service)}</p><p>${esc(l.message)}</p><label>Статус <select data-lead="${Number(l.id)}">${[['new','Новая'],['in_progress','В работе'],['done','Завершена'],['spam','Спам']].map(([v,t])=>`<option value="${v}" ${l.status===v?'selected':''}>${t}</option>`).join('')}</select></label></article>`).join('') || '<p>Пока нет заявок.</p>'}</div></div>`;
     box.querySelectorAll('[data-lead]').forEach(s => s.onchange = () => changeStatus(Number(s.dataset.lead), s.value));
@@ -139,8 +143,6 @@ function openEditor(id) {
   } else if (tab === 'templates') {
     const features = Array.isArray(row.features) ? row.features.join('\n') : '';
     fields = [field('Название шаблона','title',row.title||''),field('Ниша / категория','category',row.category||''),field('Краткое описание','description',row.description||'','textarea',true),field('Цена','price',row.price||''),field('Скриншот (HTTPS URL)','image',row.image||''),field('Загрузить превью','imageUpload','','file'),field('Ссылка на живое демо (HTTPS)','demo_url',row.demo_url||''),field('Что входит (по строкам)','featuresText',features,'textarea',true),field('Порядок','sort',row.sort||0,'number'),field('Опубликовать','published',id?row.published:true,'checkbox')];
-  } else if (tab === 'projects') {
-    fields = [field('Название','title',row.title||''),field('Отрасль','category',row.category||''),field('Описание','description',row.description||'','textarea',true),field('Изображение (HTTPS URL)','image',row.image||''),field('Загрузить изображение','imageUpload','','file'),field('Ссылка на проект','url',row.url||''),field('Порядок сортировки','sort',row.sort||0,'number'),field('Опубликовать','published',id?row.published:true,'checkbox')];
   } else {
     fields = [field('Имя','name',row.name||''),field('Должность / компания','role',row.role||''),field('Текст отзыва','body',row.body||'','textarea',true),field('Опубликовать','published',id?row.published:true,'checkbox')];
   }

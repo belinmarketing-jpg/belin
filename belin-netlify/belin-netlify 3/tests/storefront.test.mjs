@@ -5,7 +5,10 @@ import {safeURL, mergeTemplates, enquiryURL, escapeHTML} from '../public/assets/
 test('catalog keeps Clean available with no database rows and allows its configured price', () => {
   assert.equal(mergeTemplates([])[0].title, 'BELIN Clean');
   const rows = mergeTemplates([{id:7,title:'BELIN Clean',price:'Цена из админки',published:true}]);
-  assert.equal(rows.length,1); assert.equal(rows[0].price,'Цена из админки');
+  assert.deepEqual(rows.map(x=>x.demo_url).sort(),[
+    '/templates/clean/demo/','/templates/rosa/demo/','/templates/sloy/demo/'
+  ]);
+  assert.equal(rows.filter(row=>row.title==='BELIN Clean').length,1); assert.equal(rows[0].price,'Цена из админки');
   assert.equal(rows[0].details_url,'/templates/clean/');
 });
 test('catalog links reject script, network-path and credential URLs', () => {
