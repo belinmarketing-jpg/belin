@@ -247,3 +247,12 @@ body:has(.pf-lightbox[open]){overflow:hidden}
  .pf-paths div{gap:10px}
  #portfolio .pf-heading h1{font-size:clamp(31px,8.5vw,56px)}
 }
+/* Keep the screenshot below the camera housing, without trimming either side. */
+#portfolio .pf-iphone .pf-display{padding-top:11.5%;background:#f4f5fa}
+#portfolio .pf-kris .pf-iphone .pf-display{background:#0f1410}
+#portfolio :is(.pf-scan,.pf-tss) .pf-iphone .pf-display{background:#f4f3ee}
+#portfolio :is(.pf-rose,.pf-sloy) .pf-iphone .pf-display{background:#f6ede6}
+#portfolio .pf-clean .pf-iphone .pf-display{background:#dce5d8}
+#portfolio .pf-zarya .pf-iphone .pf-display{background:#090806}
+#portfolio .pf-complex .pf-iphone .pf-display{background:#24282b}
+#portfolio .pf-cars .pf-iphone .pf-display{object-fit:contain;object-position:center bottom;background:#e8ebf0}
