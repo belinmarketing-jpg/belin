@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="760" viewBox="0 0 640 760" fill="none">
+<title>Clean — свежие полотенца и флакон для ухода за домом</title>
+<defs>
+ <linearGradient id="glass"><stop stop-color="#1b7669"/><stop offset=".09" stop-color="#87bd9d"/><stop offset=".2" stop-color="#398875"/><stop offset=".64" stop-color="#0b5347"/><stop offset=".94" stop-color="#063e38"/><stop offset="1" stop-color="#328370"/></linearGradient>
+ <linearGradient id="rib"><stop stop-color="#092b28"/><stop offset=".5" stop-color="#246050"/><stop offset="1" stop-color="#052b26"/></linearGradient>
+ <linearGradient id="towel" x2="0" y2="100%"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f8f6dd"/><stop offset="1" stop-color="#b6ae8f"/></linearGradient>
+ <pattern id="loops" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#826b38" opacity=".22"/></pattern>
+ <pattern id="stripes" width="9" height="8" patternUnits="userSpaceOnUse"><path d="M1 0v8" stroke="#010e0e" stroke-width="2" opacity=".5"/></pattern>
+ <g id="fold"><rect width="342" height="79" rx="39.5" fill="url(#towel)"/><rect width="342" height="79" rx="39.5" fill="url(#loops)"/><path d="M43 40h277M43 40a13 13 0 1 1 0-26" stroke="#998e75" stroke-width="5" stroke-linecap="round" opacity=".66"/><path d="M98 2v75m9-75v75" stroke="#408970" stroke-width="4"/></g>
+ <path id="glint" fill="#fffdf3" d="M0-48Q2-2 43 0 2 2 0 48-2 2-43 0-2-2 0-48"/>
+ <radialGradient id="soap" cx=".35" cy=".29" r=".72"><stop stop-color="white" stop-opacity=".94"/><stop offset=".24" stop-color="#fff" stop-opacity=".18"/><stop offset=".72" stop-color="#def6df" stop-opacity=".05"/><stop offset=".93" stop-color="#679e91" stop-opacity=".5"/><stop offset="1" stop-color="#fff"/></radialGradient>
+ <g id="bubble"><circle r="49" fill="url(#soap)" stroke="white" stroke-width="2"/><path d="M-36 4q0-24 23-33" stroke="white" stroke-width="5" stroke-linecap="round"/></g>
+</defs>
+<path fill="#c3e1cf" d="M0 0h640v760H0z"/><path fill="#dfefce" d="M-8 410 191 0h124L0 689zM443 0h128L177 760H58z"/><path fill="#a2cbb4" d="M0 556h640v204H0z"/><ellipse cx="355" cy="634" rx="323" ry="28" fill="#437862" opacity=".4"/>
+<g transform="translate(315 104)">
+ <path d="M112 98V26h31v72M102 32L-1 48Q-12 44 3 33L73 7Q94 1 151 3L164 28Z" fill="#113e33"/>
+ <rect x="76" y="58" width="99" height="61" rx="9" fill="url(#rib)"/><rect x="76" y="61" width="99" height="55" rx="4" fill="url(#stripes)"/>
+ <path fill="url(#glass)" d="M18 224Q18 164 83 145L88 117H164L168 145Q233 164 233 224V502Q233 532 206 532H45Q18 532 18 502Z"/>
+ <path d="M23 212Q23 169 89 152" stroke="#fff" stroke-opacity=".56" stroke-width="6" stroke-linecap="round"/>
+ <path fill="#f3f4dc" d="M18 243Q126 253 233 243V433Q126 445 18 433Z"/>
+ <g fill="#114637" text-anchor="middle" font-family="Arial,sans-serif"><text x="126" y="328" font-size="57" font-weight="bold">Clean</text><text x="126" y="362" font-size="12" letter-spacing="3">HOME CARE</text><text x="126" y="411" font-size="10">N° 01</text></g>
+</g>
+<use href="#fold" x="48" y="562"/><use href="#fold" x="61" y="488"/><use href="#fold" x="44" y="413"/>
+<g transform="translate(209 368) rotate(-17)"><ellipse fill="#fada59" rx="78" ry="51"/><path fill="#27674a" d="M35-43Q48-127 125-109Q107-40 35-43Z"/><path d="M34-44 97-91" stroke="#f0ee9d" stroke-width="2"/></g>
+<use href="#bubble" x="97" y="217"/><use href="#bubble" transform="translate(183 275) scale(.54)"/><use href="#bubble" transform="translate(557 593) scale(1.34)"/><use href="#bubble" transform="translate(470 653) scale(.68)"/>
+<use href="#glint" x="297" y="221"/><use href="#glint" x="567" y="172"/><use href="#glint" transform="translate(100 363) scale(.6)"/>
+</svg>

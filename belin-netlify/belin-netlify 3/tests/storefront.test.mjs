@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {safeURL, mergeTemplates, enquiryURL, escapeHTML} from '../public/assets/storefront.mjs';
 
 test('catalog keeps Clean available with no database rows and allows its configured price', () => {
-  assert.equal(mergeTemplates([])[0].title, 'BELIN Clean');
+  assert.equal(mergeTemplates([])[0].title, 'Clean');
   const rows = mergeTemplates([{id:7,title:'BELIN Clean',price:'Цена из админки',published:true}]);
   assert.deepEqual(rows.map(x=>x.demo_url).sort(),[
     '/templates/clean/demo/','/templates/rosa/demo/','/templates/sloy/demo/'
   ]);
-  assert.equal(rows.filter(row=>row.title==='BELIN Clean').length,1); assert.equal(rows[0].price,'Цена из админки');
+  assert.equal(rows.filter(row=>row.title==='Clean').length,1); assert.equal(rows[0].price,'Цена из админки');
   assert.equal(rows[0].details_url,'/templates/clean/');
 });
 test('catalog links reject script, network-path and credential URLs', () => {

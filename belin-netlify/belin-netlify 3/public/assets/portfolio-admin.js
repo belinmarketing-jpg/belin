@@ -1,9 +1,10 @@
 window.belinPortfolioAdmin=function({box,rows,version,api,reload,flash,esc}){
  const endpoint='/api/admin/cases';
  const types={text:'Текст',steps:'Этапы работы',image:'Изображение',gallery:'Галерея',video:'Видео',metric:'Показатель',result:'Результат',link:'Ссылка'};
- const themes={plain:'Нейтральная',kadro:'Синий объём',kris:'Пузырьки',scan:'Облако точек',tss:'Бирюзовый металл',zarya:'Винил',passport:'Индиго',show:'Знак',white:'Светлая',rose:'Лепестки',sloy:'Дерево',cars:'Серебро',complex:'Графит',restart:'Техника',clean:'Лайм',studio:'Сталь',templates:'Хром',wear:'На весь кадр',people:'Логотип'};
+ const themes={paths:'Схема продукта',plain:'Нейтральная',kadro:'Синий объём',kris:'Пузырьки',scan:'Облако точек',tss:'Бирюзовый металл',zarya:'Винил',passport:'Индиго',show:'Знак',white:'Светлая',rose:'Лепестки',sloy:'Дерево',cars:'Серебро',complex:'Графит',restart:'Техника',clean:'Лайм',studio:'Сталь',templates:'Хром',wear:'На весь кадр',people:'Логотип'};
  const options=(dict,value)=>Object.entries(dict).map(([v,label])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(label)}</option>`).join('');
  const button=(act,label,attr='',style='secondary')=>`<button type="button" class="btn ${style}" data-action="${act}" ${attr}>${esc(label)}</button>`;
+ const lockedCase=id=>['outline-106','seed-belin-studio','seed-belin-templates'].includes(id);
  const search=(s)=>String(s||'').toLocaleLowerCase('ru');
  const call=(body,method='POST',path='')=>api(endpoint+path,{method,body:JSON.stringify(body)});
  let edit,dialog,dirty=false,uploads=0,locked=false;
@@ -17,7 +18,7 @@ window.belinPortfolioAdmin=function({box,rows,version,api,reload,flash,esc}){
    <div class="item-head"><h3>${esc(c.client||c.title)} ${c.featured?'<span class="badge">Закреплён</span>':''}</h3>
    <small>${c.published?'Опубликован':'Черновик'} · № ${c.sort}</small></div>
    <p>${esc(c.client&&c.client!==c.title?c.title:c.summary)}</p>
-   <div class="item-actions">${button('edit','Редактировать','','primary')}${button('toggle',c.published?'Снять с публикации':'Опубликовать')}${c.published?`<a href="/cases/${esc(c.slug)}" target="_blank" rel="noopener" class="btn secondary">Открыть</a>`:''}${button('remove','Удалить','','danger')}</div>
+   <div class="item-actions">${button('edit','Редактировать','','primary')}${lockedCase(c.id)?'<span class="notice">Публикация закрыта</span>':button('toggle',c.published?'Снять с публикации':'Опубликовать')}${c.published?`<a href="/cases/${esc(c.slug)}" target="_blank" rel="noopener" class="btn secondary">Открыть</a>`:''}${button('remove','Удалить','','danger')}</div>
    </article>`).join('')}</div></section>`;
    function filter(){
      const q=search(box.querySelector('[data-search]').value),status=box.querySelector('[data-status]').value;
@@ -83,7 +84,7 @@ window.belinPortfolioAdmin=function({box,rows,version,api,reload,flash,esc}){
    dialog.innerHTML=`<div class="pa-top"><strong>${c?'Редактирование':'Новый кейс'}</strong>${button('close','Закрыть')}</div>
     <div class="pa-pad"><div class="fields">
     ${basic('client','Бренд или клиент')}${basic('title','Название проекта')}
-    ${basic('slug','Адрес после /cases/')}<label class="field">Формат<select data-key="kind">${options({'':'Выберите формат','Запуск':'Запуск','Концепт':'Концепт','Демо':'Демо','Продукт BELIN':'Продукт BELIN','Архив':'Архив'},edit.kind)}</select></label>
+    ${basic('slug','Адрес после /cases/')}<label class="field">Формат<select data-key="kind">${options({'':'Выберите формат','Запуск':'Запуск','Концепт':'Концепт','Демо':'Демо','Продукт студии':'Продукт студии','Продукт':'Продукт','Архив':'Архив'},edit.kind)}</select></label>
     ${field('categories','Категории через запятую',edit.categories.join(', '))}${field('tags','Направления работы через запятую',edit.tags.join(', '))}
     <div class="wide item-actions">${cats.map((v,i)=>button('category',v,`data-n="${i}"`)).join('')}</div>
     ${basic('summary','Задача для карточки','area',true)}${basic('result','Подтверждённый результат','area',true)}
@@ -97,7 +98,45 @@ window.belinPortfolioAdmin=function({box,rows,version,api,reload,flash,esc}){
     <div class="item-actions pa-insert"><label>Блок <select data-add>${options(types,'text')}</select></label>${button('add','Добавить блок')}</div>
     <h2>Поиск и соцсети</h2><div class="fields">${basic('seoTitle','Title')}${upload('ogImage','Картинка для соцсетей',edit.ogImage)}
     ${basic('seoDescription','Description','area',true)}${basic('notes','Заметки редактора. Видны только в админке','area',true)}</div></div>
-    <div class="pa-bottom"><div role="alert"></div><div class="item-actions">${button('preview','Предпросмотр')}${button('draft',edit.published?'Снять и сохранить черновик':'Сохранить черновик')}${button('publish',edit.published?'Сохранить на сайте':'Опубликовать','','primary')}</div></div>`;
+    <div class="pa-bottom"><div role="alert"></div><div class="item-actions">${button('preview','Предпросмотр')}${button('draft',edit.published?'Снять и сохранить черновик':'Сохранить черновик')}${lockedCase(edit.id)?'':button('publish',edit.published?'Сохранить на сайте':'Опубликовать','','primary')}</div></div>`;
+   if(lockedCase(edit.id)){
+     for(const field of dialog.querySelectorAll('input[type=file]'))field.disabled=true;
+     dialog.querySelector('.pa-pad').insertAdjacentHTML('afterbegin','<p class="notice">Для этого материала публикация и загрузка файлов отключены. Для предпросмотра используется обезличенная иллюстрация.</p>');
+   }
+   if(lockedCase(edit.id)){
+     const local=document.createElement('label');
+     local.className='field';
+     local.innerHTML='<span>Открыть текстовый черновик с этого устройства</span><input type="file" accept=".json,application/json"><small>Файл читается на устройстве. Проверьте текст перед сохранением. Материал останется закрытым.</small>';
+     const input=local.querySelector('input');
+     input.onchange=async e=>{
+       e.stopPropagation();
+       const file=input.files[0];if(!file)return;
+       const original=edit;
+       try{
+         if(file.size>126000)throw Error();
+         const j=JSON.parse(await file.text());
+         if(!dialog.open || edit!==original)return;
+         if(j.id!==edit.id || j.published!==false || !Array.isArray(j.blocks) || j.blocks.length>60)throw Error();
+         const next={...edit,published:false,theme:'paths',mobile:'',cover:'',url:'',ogImage:''};
+         for(const key of ['title','client','summary','result','kind','alt','notes']){
+           if(typeof j[key]!=='string')throw Error();
+           next[key]=j[key];
+         }
+         for(const key of ['tags','categories']){
+           if(!Array.isArray(j[key])||!j[key].every(v=>typeof v==='string'))throw Error();
+           next[key]=j[key];
+         }
+         next.blocks=j.blocks.map(({type,title,body})=>{
+           if(!['text','result','steps'].includes(type)||typeof title!=='string'||typeof body!=='string')throw Error();
+           return {type,title,body};
+         });
+         const previous=dialog;
+         previous.onclose=null;previous.close();previous.remove();
+         openEditor(next);dirty=true;
+       }catch{input.value='';error('Выберите текстовый черновик этого проекта в формате JSON.')}
+     };
+     dialog.querySelector('.pa-pad').prepend(local);
+   }
    function collect(parent){
      const result={};
      for(const el of parent.querySelectorAll('[data-key]')){
@@ -130,9 +169,10 @@ window.belinPortfolioAdmin=function({box,rows,version,api,reload,flash,esc}){
    }
    dialog.oncancel=e=>{e.preventDefault();close()};
    dialog.onclose=()=>dialog.remove();
-   dialog.oninput=()=>{dirty=true};
+   dialog.oninput=e=>{if(e.target.type!=='file')dirty=true};
    dialog.onchange=async e=>{
      const el=e.target,file=el.files?.[0];if(!file)return;
+     if(lockedCase(edit.id)){el.value='';return error('Для этого материала загрузка файлов отключена.')}
      if(file.size>4*1024*1024){el.value='';return error('Максимальный размер файла — 4 МБ.')}
      uploads++;el.disabled=true;error('Загружаем файл…');
      try{

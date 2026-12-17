@@ -78,6 +78,7 @@ test('real projects schema supports guarded revisions, add, publish, reorder, un
    };
  }};
  const draft={...first,slug:'a-new-test',client:'Editor test',sort:-20,published:false,notes:'private note'};
+ await assert.rejects(savePortfolio(db,{version:0,id:'outline-106',item:{...draft,published:true}}),e=>e.caseStatus===403);
  const {id}=await savePortfolio(db,{version:0,item:draft});
  assert.ok(!(await readPortfolio(db)).visible.some(x=>x.id===id));
  await assert.rejects(savePortfolio(db,{version:0,id,item:draft}),e=>e.caseStatus===409);
@@ -105,4 +106,17 @@ test('case writes, preview and asset upload require an authenticated admin',asyn
    const response=await handler({httpMethod:'POST',path,headers:{},body:'{}'});
    assert.equal(response.statusCode,401);
  }
+});
+test('Reviewed portfolio shows independent concepts and keeps the paths storyboard private',()=>{
+ const draft=seed.entries.find(x=>x.id==='outline-106');
+ assert.equal(draft.published,false);
+ assert.match(html([],'',normalize({...draft,theme:'paths'},'preview',true)),/class="pf-paths"/);
+ for(const x of ['clean','sloy','rosa']){
+  const c=seed.visible.find(c=>c.slug===x);
+  assert.equal(c.kind,'Концепт');
+  assert.doesNotMatch([c.client,c.title,c.summary,c.result,JSON.stringify(c.blocks)].join(' '),/BELIN (?:Clean|Templates|СЛОЙ|РОСА)/i);
+ }
+ for(const c of seed.visible)assert.equal(c.blocks.filter(x=>x.type==='steps').length,1);
+ const live=[JSON.stringify(summaries(seed.visible)),result('/sitemap.xml').body,result('/cases').body].join('');
+ assert.doesNotMatch(live,/outline-106|belin-studio|belin-templates/);
 });

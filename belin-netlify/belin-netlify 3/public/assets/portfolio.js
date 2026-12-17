@@ -1,7 +1,6 @@
 (()=>{
  const page=document.querySelector('#portfolio');
  const filters=page.querySelector('.pf-filters');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(filters){
    const cards=[...page.querySelectorAll('.pf-card')],buttons=[...filters.querySelectorAll('[data-filter]')];
    const select=filters.elements.kind;
@@ -34,7 +33,7 @@
      if(push){
        for(const [key,value] of [['category',active],['kind',kind]])value?u.searchParams.set(key,value):u.searchParams.delete(key);
        history.pushState(null,'',u);
-       if(!reduced)page.querySelector('.pf-grid').animate?.([{opacity:.55},{opacity:1}],{duration:240});
+       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)page.querySelector('.pf-grid').animate?.([{opacity:.55},{opacity:1}],{duration:240});
      }
      cards.forEach(c=>{const a=c.querySelector('a');const addr=new URL(a.href);addr.search=u.search;a.href=addr.href;});
    }
@@ -55,12 +54,14 @@
    });
    box.addEventListener('click',ev=>{if(ev.target===box)box.close()});
  }
- if('IntersectionObserver' in window&&!reduced){
-   const observer=new IntersectionObserver(entries=>{
-     for(const e of entries)if(e.isIntersecting){e.target.classList.add('pf-seen');observer.unobserve(e.target)}
-   },{rootMargin:'0px 0px 24px'});
-   page.querySelectorAll('.pf-card,.pf-body>section,.pf-next,.pf-invite').forEach(el=>{
-     if(el.getBoundingClientRect().top>innerHeight)observer.observe(el);
+ const options=page.querySelector('.pf-options');
+ if(options){
+   options.hidden=false;
+   const btn=options.querySelector('button');
+   btn.addEventListener('click',()=>{
+     const list=page.querySelector('.pf-grid').classList.toggle('pf-list');
+     btn.setAttribute('aria-pressed',String(list));
+     btn.textContent=list?'Показать обложки':'Показать списком';
    });
  }
 })();

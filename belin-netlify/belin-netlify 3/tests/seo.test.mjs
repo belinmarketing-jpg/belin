@@ -27,7 +27,7 @@ test('hashed CSS and responsive hero assets exist; private app pages stay noinde
  const {document}=parseHTML(await readFile(new URL('public/index.html',root),'utf8'));
  const css=document.querySelector('link[rel=stylesheet]').getAttribute('href');assert.match(css,/\/assets\/optimized\/home-[a-f0-9]+\.css$/);
  assert.ok((await stat(new URL('public'+css,root))).size>0);
- const image=document.querySelector('.cr-glass img');assert.match(image.getAttribute('srcset'),/640w.*1200w/);assert.equal(image.getAttribute('fetchpriority'),'high');
+ const image=document.querySelector('.form-3d img');assert.match(image.getAttribute('srcset'),/480w.*900w/);assert.equal(image.getAttribute('fetchpriority'),'high');
  for(const path of ['login/index.html','login/reset/index.html','dashboard/index.html','dashboard/editor/index.html']){
   const d=parseHTML(await readFile(new URL('public/'+path,root),'utf8')).document;assert.match(d.querySelector('meta[name=robots]').getAttribute('content'),/noindex/);
  }

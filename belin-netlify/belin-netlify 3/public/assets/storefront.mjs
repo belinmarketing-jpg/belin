@@ -1,6 +1,6 @@
 export const featuredTemplates = [{
-  id: 'belin-clean', title: 'BELIN Clean', category: 'Клининг',
-  description: 'Сайт клининговой компании: услуги, калькулятор стоимости, форма заявки и редактор. Домен и хостинг на первый год включены. Сопровождение и дальнейший хостинг — 329 ₽/мес с запуска сайта; адаптация и настройка — +5 000 ₽. Продление домена оплачивается отдельно.',
+  id: 'belin-clean', title: 'Clean', category: 'Клининг',
+  description: 'Услуги, калькулятор стоимости, форма заявки и редактор сайта. Домен и хостинг на первый год включены. Сопровождение и дальнейший хостинг — 329 ₽/мес с запуска сайта. Адаптация и настройка — +5 000 ₽. Продление домена оплачивается отдельно.',
   price: '7 000 ₽', image: '/assets/clean-preview-desktop.webp',
   demo_url: '/templates/clean/demo/', details_url: '/templates/clean/', preview_base: '/assets/clean-preview-', published: true
 }, {
@@ -29,11 +29,15 @@ export function enquiryURL(kind, title) {
 
 export function mergeTemplates(rows = []) {
   const result = [...featuredTemplates];
-  for (const row of rows) {
+  for (const source of rows) {
+    const row={...source};
+    const original=String(source.title||'').trim();
+    row.title=original.replace(/^BELIN\s+(?=Clean$|РОСА$|СЛОЙ$)/i,'');
+    if(source.description) row.description=source.description.replace(/BELIN\s+(Clean|РОСА|СЛОЙ)(?=\s|$|[.,])/gi,'$1');
     if (row.published === false) continue;
     const index = result.findIndex(item => String(item.title).trim().toLowerCase() === String(row.title).trim().toLowerCase());
     if (index < 0) result.push(row);
-    else result[index] = {...result[index], ...row, details_url: result[index].details_url, image: result[index].image};
+    else result[index] = {...result[index], ...row, id: result[index].id, title:result[index].title, preview_base:result[index].preview_base, details_url: result[index].details_url, demo_url:result[index].demo_url, image: result[index].image};
   }
   return result;
 }

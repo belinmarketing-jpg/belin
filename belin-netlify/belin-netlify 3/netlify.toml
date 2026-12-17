@@ -9,6 +9,21 @@
 [functions]
   node_bundler = "esbuild"
 [[redirects]]
+  from = "/cases/belin-clean"
+  to = "/cases/clean"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/cases/belin-studio"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/cases/belin-templates"
+  to = "/templates"
+  status = 301
+  force = true
+[[redirects]]
   from = "/sitemap.xml"
   to = "/.netlify/functions/cases/_map.xml"
   status = 200

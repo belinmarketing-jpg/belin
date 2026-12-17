@@ -1,4 +1,4 @@
-import { enquiryURL, featuredTemplates } from './storefront.mjs';
+import { enquiryURL, featuredTemplates, mergeTemplates } from './storefront.mjs';
 
 const dialog = document.querySelector('#clean-template-dialog');
 const grid = document.querySelector('#template-grid');
@@ -11,6 +11,12 @@ const description = dialog.querySelector('.clean-order > p');
 const cleanDescription = description.textContent;
 const demo = dialog.querySelector('.clean-dialog-grid a[href="/templates/clean/demo/"]');
 const templates = new Map(featuredTemplates.map(template => [template.details_url, template]));
+window.BELIN_PUBLIC_DATA?.then(data=>{
+  for(const t of mergeTemplates(data.templates||[])){
+    if(t.preview_base && templates.has(t.details_url))templates.set(t.details_url,t);
+  }
+  if(active && dialog.open){active=templates.get(active.details_url)||active;updatePlatform()}
+}).catch(()=>{});
 let active;
 const enquiry = dialog.querySelector('#clean-enquire');
 const preview = dialog.querySelector('.clean-screen');
@@ -52,7 +58,10 @@ function setDevice(device) {
 }
 function updatePlatform() {
   const platform = select.value;
-  if (platform === 'BELIN' && active.id === 'belin-clean') info.innerHTML = cleanPricing;
+  if (platform === 'BELIN' && active.id === 'belin-clean') {
+    info.innerHTML = cleanPricing;
+    info.querySelector('strong').textContent = 'Готовая версия · ' + (active.price || 'По запросу');
+  }
   else if (platform === 'BELIN') info.textContent = 'Сайт на собственной админке BELIN. Подключение редактора и приёма заявок, стоимость и сроки согласуем отдельно.';
   else info.textContent = 'Для ' + platform + ' нужна отдельная адаптация. Объём работ, цену и сроки согласуем после заявки.';
   enquiry.href = enquiryURL('template', active.title + ' — ' + (platform === 'BELIN' ? 'собственная админка BELIN' : platform));

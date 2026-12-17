@@ -1,3 +1,4 @@
+import {header,footer} from './chrome.mjs';
 const root='https://belin.su', logo='/assets/belin-logo-dark.svg';
 const esc=v=>String(v??'').replace(/[<>"'&]/g,s=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[s]));
 const arrow='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg>';
@@ -8,6 +9,10 @@ const path=c=>'/cases/'+c.slug;
 const absolute=s=>new URL(s||logo,root).href;
 const count=n=>n+' '+(n%100>=11&&n%100<=14?'проектов':n%10===1?'проект':n%10>=2&&n%10<=4?'проекта':'проектов');
 function visual(c,first=false){
+  if(c.theme==='paths'&&!c.cover){
+    const [a,b,d,e,f,g]=(c.alt||'').split('|').map(v=>esc(v.trim()));
+    return '<div class="pf-paths" role="img" aria-label="Иллюстрация двух маршрутов в кабинете"><div><small>01 / '+(a||'Роль')+'</small><strong>'+(b||'Обзор')+'</strong><span>'+(d||'Детали')+'</span></div><svg aria-hidden="true" viewBox="0 0 320 400"><defs><g id="crate"><path fill="#fff" d="M0 0l82 -44 82 44-82 44z"/><path fill="#709bff" d="M0 0v80l82 44V44z"/><path fill="#1942de" d="M164 0v80l-82 44V44z"/><path stroke="#0055ff" stroke-width="16" d="M44 -23l82 44v29" fill="none"/></g></defs><use href="#crate" x="22" y="188"/><use href="#crate" x="134" y="236"/><use href="#crate" x="96" y="87"/></svg><div><small>02 / '+(e||'Роль')+'</small><strong>'+(f||'Обзор')+'</strong><span>'+(g||'Детали')+'</span></div></div>';
+  }
   const pair=c.mobile&&c.cover;
   const device=(name,file,alt)=>`<span class="pf-${name}">${media(file,alt,first,'pf-display')}${media('/assets/cases/'+name+'-frame.webp','',first,'pf-frame')}</span>`;
   return `<div class="pf-scene pf-${esc(c.theme)} ${pair?'pf-pair':'pf-art'}">
@@ -29,12 +34,12 @@ function index(items){
  const kinds=[...new Set(items.map(c=>c.kind))];
  const categories=[...new Set(items.flatMap(c=>c.categories))];
  return `<div class="pf-intro"><div><p class="pf-label">BELIN / Портфолио</p><h1>Кейсы<span>.</span></h1></div>
-  <p>Как мы создаём сайты, айдентику и цифровые продукты. От первых эскизов до запуска.</p></div>
+  <p>Откройте проект, чтобы посмотреть экраны, ход работы и решения, которые остались в финальной версии.</p></div>
   <form class="pf-filters" aria-label="Фильтры портфолио" hidden>
     <div role="group" aria-label="Направление работы">${['',...categories].map(c=>`<button type="button" aria-pressed="${!c}" data-filter="${esc(c)}">${esc(c||'Все проекты')}<sup>${c?items.filter(x=>x.categories.includes(c)).length:items.length}</sup></button>`).join('')}</div>
     <label class="pf-select"><span class="pf-sr">Формат проекта</span><select name="kind"><option value="">Все форматы</option>${kinds.map(t=>`<option>${esc(t)}</option>`).join('')}</select>${chevron}</label>
   </form>
-  <span class="pf-sr" role="status" id="pf-count">${count(items.length)}</span>
+  <div class="pf-options" hidden><button type="button" aria-pressed="false">Показать списком</button></div><span class="pf-sr" role="status" id="pf-count">${count(items.length)}</span>
   <div class="pf-grid">${items.map(card).join('')}</div><p id="pf-empty" ${items.length?'hidden':''}>Пока нет опубликованных проектов.</p>`;
 }
 function figure(b){
@@ -86,12 +91,12 @@ export function html(items,slug='',preview){
  <meta property="og:image" content="${esc(picture)}"><meta property="og:image:alt" content="${esc(c?.alt||title)}"><meta name="twitter:card" content="summary_large_image">
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`}
  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
- <link rel="stylesheet" href="/site-shell.css"><link rel="stylesheet" href="/assets/brand.css"><link rel="stylesheet" href="/assets/creative.css">
+ <link rel="stylesheet" href="/assets/studio.css">
  <link rel="stylesheet" href="/assets/portfolio.css"></head><body class="creative">
  <a class="pf-skip" href="#portfolio">К содержанию</a>
- <header class="site-shell-header" data-site-header><div class="shell-bar"><a class="shell-logo belin-brand" href="/"><img class="belin-brand-full" src="${logo}" width="156" height="56" alt="BELIN"></a><a href="/cases">Кейсы</a></div></header>
+ ${header}
  <main id="portfolio" class="cr-wrap">${missing?'<div class="pf-error"><h1>Кейс не найден</h1><a href="/cases" class="pf-link">Вернуться к проектам</a></div>':c?story(c,next):index(items)}${call}</main>
- <footer class="site-shell-footer" data-site-footer></footer>
+ ${footer}
  ${preview?'':'<script src="/assets/public-data.js" defer></script><script src="/site-shell.js" defer></script><script src="/assets/portfolio.js" defer></script>'}
  </body></html>`;
 }

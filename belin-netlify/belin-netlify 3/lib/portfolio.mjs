@@ -6,7 +6,7 @@ import outlines from '../data/case-outlines.json' with {type:'json'};
 // version. A null value suppresses a seed on every subsequent deploy. No writes on GET.
 export const journalId=-20261217;
 const marker='BELIN / portfolio / 1';
-const themes=['kadro','kris','scan','tss','show','zarya','passport','wear','white','rose','people','cars','complex','clean','restart','sloy','templates','studio','plain'];
+const themes=['paths','kadro','kris','scan','tss','show','zarya','passport','wear','white','rose','people','cars','complex','clean','restart','sloy','templates','studio','plain'];
 const types=['text','image','gallery','video','steps','result','metric','link'];
 function check(ok,message,status=400) {
   if(!ok) throw Object.assign(new Error(message), {caseStatus:status});
@@ -84,7 +84,7 @@ export function collection(rows){
     if(!changes||Array.isArray(changes)||typeof changes!=='object')throw Error('Invalid portfolio revision');
   }
   const map=new Map(catalog.map(c=>[c.id,c]));
-  for(const [index,d] of outlines.entries())map.set(d.id,{...d,published:false,kind:'',sort:1000+index*10,categories:[],tags:[],blocks:[],slug:''});
+  for(const [index,d] of outlines.entries())map.set(d.id,{kind:'',sort:1000+index*10,categories:[],tags:[],blocks:[],slug:'',...d,published:false});
   for(const row of rows)if(Number(row.id)!==journalId){
     const c=legacy(row);map.set(c.id,c);
   }
@@ -92,6 +92,13 @@ export function collection(rows){
     if(value===null)map.delete(id);
     else map.set(id,normalize(value,id));
   }
+  // Preserve user revisions while removing internal showcases from the public index.
+  for(const id of ['seed-belin-studio','seed-belin-templates','outline-106']){
+    const record=map.get(id);
+    if(record)map.set(id,{...record,published:false});
+  }
+  const clean=map.get('seed-belin-clean');
+  if(clean?.slug==='belin-clean')map.set(clean.id,{...clean,slug:'clean',client:'Clean',kind:'Концепт'});
   const entries=[...map.values()].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||a.sort-b.sort||a.id.localeCompare(b.id));
   const visible=entries.filter(c=>c.published===true).map(({notes,...c})=>c);
   return {version:journal?.sort||0,changes,entries,visible};
@@ -102,7 +109,7 @@ export async function readPortfolio(db){
   return collection(data||[]);
 }
 export function summaries(items){
-  return items.map(c=>({id:c.id,title:c.client,category:c.categories.join(' · '),description:c.summary,image:c.cover,
+  return items.map(c=>({id:c.id,title:c.client,headline:c.title,kind:c.kind,theme:c.theme,mobile:c.mobile,alt:c.alt,featured:c.featured,category:c.categories.join(' · '),description:c.summary,image:c.cover,
     url:'/cases/'+c.slug,slug:c.slug,sort:c.sort,published:true}));
 }
 export async function savePortfolio(db,req,remove=false){
@@ -117,6 +124,7 @@ export async function savePortfolio(db,req,remove=false){
     if(id.startsWith('seed-')||id.startsWith('old-')||id.startsWith('outline-'))changes[id]=null;
     else delete changes[id];
   }else{
+    check(!req.item?.published||!['outline-106','seed-belin-studio','seed-belin-templates'].includes(id),'Публикация этого материала закрыта.',403);
     const c=normalize(req.item||{},id);
     check(!c.slug||!state.entries.some(x=>x.slug===c.slug&&x.id!==id),'Этот адрес уже занят.',409);
     changes[id]=c;
