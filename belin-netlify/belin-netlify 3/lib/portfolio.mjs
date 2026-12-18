@@ -84,7 +84,15 @@ export function collection(rows){
     if(!changes||Array.isArray(changes)||typeof changes!=='object')throw Error('Invalid portfolio revision');
   }
   const map=new Map(catalog.map(c=>[c.id,c]));
-  for(const [index,d] of outlines.entries())map.set(d.id,{kind:'',sort:1000+index*10,categories:[],tags:[],blocks:[],slug:'',...d,published:false});
+  // Completed outlines use stable public seed IDs. Retain any admin revision instead.
+  const promoted={'outline-130':'seed-belin-ai-free-search','outline-131':'seed-belin-display','outline-132':'seed-belin-platform'};
+  for(const [index,d] of outlines.entries()){
+    if(promoted[d.id]){
+      if(Object.hasOwn(changes,d.id))map.delete(promoted[d.id]);
+      continue;
+    }
+    map.set(d.id,{kind:'',sort:1000+index*10,categories:[],tags:[],blocks:[],slug:'',...d,published:false});
+  }
   for(const row of rows)if(Number(row.id)!==journalId){
     const c=legacy(row);map.set(c.id,c);
   }
@@ -93,7 +101,7 @@ export function collection(rows){
     else map.set(id,normalize(value,id));
   }
   // Preserve user revisions while removing internal showcases from the public index.
-  for(const id of ['seed-belin-studio','seed-belin-templates','outline-106']){
+  for(const id of ['seed-belin-studio','seed-belin-templates','seed-belin-merch','outline-106']){
     const record=map.get(id);
     if(record)map.set(id,{...record,published:false});
   }
@@ -124,7 +132,7 @@ export async function savePortfolio(db,req,remove=false){
     if(id.startsWith('seed-')||id.startsWith('old-')||id.startsWith('outline-'))changes[id]=null;
     else delete changes[id];
   }else{
-    check(!req.item?.published||!['outline-106','seed-belin-studio','seed-belin-templates'].includes(id),'Публикация этого материала закрыта.',403);
+    check(!req.item?.published||!['outline-106','seed-belin-studio','seed-belin-templates','seed-belin-merch'].includes(id),'Публикация этого материала закрыта.',403);
     const c=normalize(req.item||{},id);
     check(!c.slug||!state.entries.some(x=>x.slug===c.slug&&x.id!==id),'Этот адрес уже занят.',409);
     changes[id]=c;

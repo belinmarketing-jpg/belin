@@ -1,3 +1,4 @@
+import {workArt} from '../public/assets/work-art.mjs';
 import {header,footer} from './chrome.mjs';
 const root='https://belin.su', logo='/assets/belin-logo-dark.svg';
 const esc=v=>String(v??'').replace(/[<>"'&]/g,s=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[s]));
@@ -16,25 +17,29 @@ function visual(c,first=false){
   const pair=c.mobile&&c.cover;
   const device=(name,file,alt)=>`<span class="pf-${name}">${media(file,alt,first,'pf-display')}${media('/assets/cases/'+name+'-frame.webp','',first,'pf-frame')}</span>`;
   return `<div class="pf-scene pf-${esc(c.theme)} ${pair?'pf-pair':'pf-art'}">
-    ${pair?`<div class="pf-props" aria-hidden="true"><i></i><i></i><i></i></div><div class="pf-devices">${device('imac',c.cover,c.alt)}${device('iphone',c.mobile,'Мобильная версия '+c.client)}</div>`:media(c.cover,c.alt,first,'pf-poster')}
+    ${pair?`<div class="pf-devices">${device('imac',c.cover,c.alt)}${device('iphone',c.mobile,'Мобильная версия '+c.client)}</div>`:media(c.cover,c.alt,first,'pf-poster')}
   </div>`;
 }
+const shiftDemo=`<section class="shift-demo" aria-label="Учебная смена">
+ <div class="shift-bar"><span>Интерактивный пример</span><button type="button" data-reset>Сначала ↺</button></div>
+ <div class="shift-views"><section><small>Сотрудник</small><label>Задание<select aria-label="Задание"><option>Приёмка</option><option>Комплектация</option><option>Упаковка</option></select></label><p data-place>Зона А · Ожидает</p><button type="button" class="cut" data-advance>Начать работу</button></section>
+ <section><small>Координатор</small><strong data-total>Готово 0 из 3</strong><progress value="0" max="3" aria-label="Завершённые задания"></progress><ul aria-live="polite"></ul></section></div>
+ <p class="pf-note">Учебные данные. Изменения видны только на этой странице.</p></section>`;
 const call=`<section class="pf-invite"><div><p class="pf-label">BELIN / Обсудить проект</p><h2>Что вы хотите<br>запустить?</h2></div>
   <div><p>Расскажите о задаче и покажите, что уже есть. Вместе определим первый шаг.</p><a class="pf-action" href="/#contacts">Обсудить проект ${arrow}</a></div></section>`;
 function card(c,i){
   return `<article class="pf-card" data-category="${esc(JSON.stringify(c.categories))}" data-kind="${esc(c.kind)}">
    <a href="${esc(path(c))}" aria-label="Открыть кейс ${esc(c.client)} — ${esc(c.title)}">
-    <div class="pf-picture">${visual(c,i<2)}<span class="pf-chip">${esc(c.kind)}</span><span class="pf-arrow">${arrow}</span></div>
+    <div class="pf-picture">${workArt(c,i<2)}<span class="pf-chip">${esc(c.kind)}</span><span class="pf-arrow">${arrow}</span></div>
     <div class="pf-cardline"><h2>${esc(c.client)}</h2><span>${esc(c.categories[0])}</span></div>
-    <h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p>${tags(c)}
-    ${c.result?`<p class="pf-outcome">${esc(c.result)}</p>`:''}
+    <p class="pf-deck">${esc(c.title)}</p>
    </a></article>`;
 }
 function index(items){
  const kinds=[...new Set(items.map(c=>c.kind))];
  const categories=[...new Set(items.flatMap(c=>c.categories))];
- return `<div class="pf-intro"><div><p class="pf-label">BELIN / Портфолио</p><h1>Кейсы<span>.</span></h1></div>
-  <p>Откройте проект, чтобы посмотреть экраны, ход работы и решения, которые остались в финальной версии.</p></div>
+ return `<div class="pf-intro"><div><p class="pf-label">BELIN / Портфолио</p><h1>Кейсы</h1></div>
+  <p>Сайты в работе, фирменные стили и прототипы. Внутри — исходная задача, ход работы и решения на реальных примерах.</p></div>
   <form class="pf-filters" aria-label="Фильтры портфолио" hidden>
     <div role="group" aria-label="Направление работы">${['',...categories].map(c=>`<button type="button" aria-pressed="${!c}" data-filter="${esc(c)}">${esc(c||'Все проекты')}<sup>${c?items.filter(x=>x.categories.includes(c)).length:items.length}</sup></button>`).join('')}</div>
     <label class="pf-select"><span class="pf-sr">Формат проекта</span><select name="kind"><option value="">Все форматы</option>${kinds.map(t=>`<option>${esc(t)}</option>`).join('')}</select>${chevron}</label>
@@ -63,12 +68,12 @@ function story(c,next){
   return `<article class="pf-story"><a class="pf-return" href="/cases">${arrow} Все кейсы</a>
     <div class="pf-heading"><div><p class="pf-label">${esc(c.kind)} / ${esc(c.categories.join(' · '))}</p><h1>${esc(c.client||c.title)}</h1></div>
     <div><p class="pf-sub">${esc(c.title)}</p><p>${esc(c.summary)}</p></div></div>
-    ${tags(c)}${visual(c,true)}
+    ${tags(c)}${c.mobile||!c.cover?visual(c,true):workArt(c,true)}
     ${c.theme==='tss'?'<p class="pf-note">На мониторе — архив 2025 года. На телефоне — отдельная концепция обновления.</p>':''}
-    <div class="pf-body">${c.blocks.map(block).join('')}
+    <div class="pf-body">${c.blocks.map((b,i)=>block(b)+(i===2&&c.slug==='warehouse-saas'?shiftDemo:'')).join('')}
     ${c.result||c.url?`<section class="pf-row pf-final"><h2>Результат</h2><div><p>${esc(c.result)}</p>${c.url?`<a class="pf-link" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${c.kind==='Демо'?'Открыть демо':'Перейти на сайт'} ${arrow}</a>`:''}</div></section>`:''}</div>
     </article>
-    ${next?`<a class="pf-next" href="${esc(path(next))}"><div><p class="pf-label">Следующий проект</p><h2>${esc(next.client)} ${arrow}</h2><p>${esc(next.title)}</p></div>${visual(next)}</a>`:''}
+    ${next?`<a class="pf-next" href="${esc(path(next))}"><div><p class="pf-label">Следующий проект</p><h2>${esc(next.client)} ${arrow}</h2><p>${esc(next.title)}</p></div>${workArt(next)}</a>`:''}
     <dialog class="pf-lightbox" aria-label="Просмотр изображения"><form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form><img alt=""><p></p></dialog>`;
 }
 export function html(items,slug='',preview){
@@ -91,7 +96,7 @@ export function html(items,slug='',preview){
  <meta property="og:image" content="${esc(picture)}"><meta property="og:image:alt" content="${esc(c?.alt||title)}"><meta name="twitter:card" content="summary_large_image">
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`}
  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
- <link rel="stylesheet" href="/assets/studio.css">
+ <link rel="stylesheet" href="/assets/fonts/onest.css"><link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/work-art.css">
  <link rel="stylesheet" href="/assets/portfolio.css"></head><body class="creative">
  <a class="pf-skip" href="#portfolio">К содержанию</a>
  ${header}

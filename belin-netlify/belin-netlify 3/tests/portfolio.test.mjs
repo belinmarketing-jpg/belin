@@ -120,3 +120,20 @@ test('Reviewed portfolio shows independent concepts and keeps the paths storyboa
  const live=[JSON.stringify(summaries(seed.visible)),result('/sitemap.xml').body,result('/cases').body].join('');
  assert.doesNotMatch(live,/outline-106|belin-studio|belin-templates/);
 });
+test('Public portfolio contains reviewed stories and keeps withdrawn and confidential records private',()=>{
+ const api=summaries(seed.visible);
+ assert.deepEqual(api.filter(x=>x.featured).map(x=>x.slug),['kris-clean','chvch','scanplan','warehouse-saas']);
+ assert.equal(new Set(api.map(x=>x.slug)).size,api.length);
+ for(const slug of ['belin-platform','belin-ai-free-search','belin-display','people','warehouse-saas']){
+   assert.equal(api.filter(x=>x.slug===slug).length,1);
+ }
+ const publicCopy=[JSON.stringify(api),result('/cases').body,result('/sitemap.xml').body].join('');
+ assert.doesNotMatch(publicCopy,/belin-merch|BELIN Wear|outline-106|Правовектор|BestChinaCars/i);
+ assert.equal(result('/cases/belin-merch').statusCode,404);
+ for(const id of ['outline-106','seed-belin-merch'])assert.equal(seed.entries.find(c=>c.id===id).published,false);
+ const people=result('/cases/people').body;
+ for(const link of ['https://pipl.works/','https://disk.yandex.ru/i/xk3x9yW7CzUyQQ','people-phone.webp','people-offer.webp','people-story.webp'])assert.ok(people.includes(link));
+ const demo=result('/cases/warehouse-saas').body;
+ assert.match(demo,/class="shift-demo"/);
+ assert.doesNotMatch(demo,/outline-106|class="pf-paths"/);
+});

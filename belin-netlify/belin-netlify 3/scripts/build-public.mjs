@@ -12,11 +12,11 @@ if(process.env.SUPABASE_URL&&process.env.SUPABASE_SERVICE_ROLE_KEY&&process.env.
 }
 const services=catalog.services,templates=mergeTemplates(catalog.templates);
 await mkdir(file('public/assets/optimized'),{recursive:true});
-const styles={home:['assets/studio.css','assets/home.css'],catalog:['assets/studio.css','assets/market.css']};const css={};
-for(const [key,paths] of Object.entries(styles)){const source=(await Promise.all(paths.map(p=>readFile(file('public/'+p),'utf8')))).join('\n');const r=await build({stdin:{contents:source,resolveDir:file('public/').pathname,loader:'css'},bundle:true,minify:true,write:false,logLevel:'silent'});const buf=r.outputFiles[0].contents;const hash=createHash('sha256').update(buf).digest('hex').slice(0,12);css[key]='/assets/optimized/'+key+'-'+hash+'.css';await writeFile(file('public'+css[key]),buf);}
+const styles={home:['assets/fonts/onest.css','assets/studio.css','assets/work-art.css','assets/portfolio.css','assets/home.css'],catalog:['assets/fonts/onest.css','assets/studio.css','assets/market.css']};const css={};
+for(const [key,paths] of Object.entries(styles)){const source=(await Promise.all(paths.map(p=>readFile(file('public/'+p),'utf8')))).join('\n');const r=await build({stdin:{contents:source,resolveDir:file('public/').pathname,loader:'css'},bundle:true,external:['/assets/*','/templates/*'],minify:true,write:false,logLevel:'silent'});const buf=r.outputFiles[0].contents;const hash=createHash('sha256').update(buf).digest('hex').slice(0,12);css[key]='/assets/optimized/'+key+'-'+hash+'.css';await writeFile(file('public'+css[key]),buf);}
 const origin='https://belin.su',organization={'@type':'Organization','@id':origin+'/#organization',name:'BELIN',url:origin+'/',logo:origin+'/assets/belin-logo-dark.svg',email:'belin@belin.su',telephone:'+79000758850'};
 const pages=[
- ['index.html','/','BELIN — сайты, бренды и цифровые продукты','Студия дизайна и разработки BELIN. Создаём сайты, фирменный стиль, веб-приложения и сервисы автоматизации. Портфолио, услуги и цены.','home'],
+ ['index.html','/','BELIN — студия дизайна и разработки сайтов','Студия дизайна и разработки BELIN. Создаём сайты, фирменный стиль, веб-приложения и сервисы автоматизации. Портфолио, услуги и цены.','home'],
  ['services.html','/services','Разработка сайтов, дизайн и digital-услуги — BELIN','Услуги BELIN для бизнеса: сайты, брендинг, дизайн, SEO, реклама, боты и автоматизация. Описания, цены и обсуждение задачи со студией.','catalog'],
  ['templates.html','/templates','Готовые сайты для бизнеса | BELIN','Шаблоны сайтов для бизнеса с редактором и личным кабинетом. Выберите готовое решение, обсудите адаптацию и запуск.','catalog'],
  ['templates/clean/index.html','/templates/clean/','Clean — шаблон сайта клининга с редактором','Шаблон сайта клининга Clean: услуги, калькулятор, заявки и редактор. 7 000 ₽, домен и хостинг на первый год; адаптация и настройка +5 000 ₽.','catalog']
@@ -28,7 +28,7 @@ for(const [path,url,title,description,style] of pages){
  let canonical=document.head.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical)}canonical.href=origin+url;
  for(const [k,v] of Object.entries({'og:title':title,'og:description':description,'og:url':origin+url,'og:type':'website','og:locale':'ru_RU','og:site_name':'BELIN','twitter:title':title,'twitter:description':description}))meta(k,v,k.startsWith('og:'));
  for(const e of [...document.head.querySelectorAll('link[rel="stylesheet"]')])e.remove();let link=document.createElement('link');link.rel='stylesheet';link.href=css[style];document.head.append(link);
- // Preserve Inter on catalog pages, discover it directly rather than CSS @import chains.
+
 
  const total=document.querySelector('#direction-count');if(total)total.textContent=services.length;
  const list=document.querySelector('#catalog-grid');if(list){list.innerHTML=services.map(x=>`<article class="catalog-card"><div class="catalog-card-top"><span>${esc(x.category)}</span><span>#${esc(x.id)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description||'Обсудим состав работ.')}</p><div class="catalog-card-bottom"><strong>${esc(x.price||'По запросу')}</strong><a href="${esc(enquiryURL('service',x.title))}">Обсудить ↗</a></div></article>`).join('');const count=document.querySelector('#catalog-count');if(count)count.textContent='Найдено услуг: '+services.length;}

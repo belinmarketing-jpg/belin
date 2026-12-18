@@ -4,7 +4,7 @@ window.belinPortfolioAdmin=function({box,rows,version,api,reload,flash,esc}){
  const themes={paths:'Схема продукта',plain:'Нейтральная',kadro:'Синий объём',kris:'Пузырьки',scan:'Облако точек',tss:'Бирюзовый металл',zarya:'Винил',passport:'Индиго',show:'Знак',white:'Светлая',rose:'Лепестки',sloy:'Дерево',cars:'Серебро',complex:'Графит',restart:'Техника',clean:'Лайм',studio:'Сталь',templates:'Хром',wear:'На весь кадр',people:'Логотип'};
  const options=(dict,value)=>Object.entries(dict).map(([v,label])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(label)}</option>`).join('');
  const button=(act,label,attr='',style='secondary')=>`<button type="button" class="btn ${style}" data-action="${act}" ${attr}>${esc(label)}</button>`;
- const lockedCase=id=>['outline-106','seed-belin-studio','seed-belin-templates'].includes(id);
+ const lockedCase=id=>['outline-106','seed-belin-studio','seed-belin-templates','seed-belin-merch'].includes(id);
  const search=(s)=>String(s||'').toLocaleLowerCase('ru');
  const call=(body,method='POST',path='')=>api(endpoint+path,{method,body:JSON.stringify(body)});
  let edit,dialog,dirty=false,uploads=0,locked=false;

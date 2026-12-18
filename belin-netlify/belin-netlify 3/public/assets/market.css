@@ -138,3 +138,43 @@ body:has(dialog[open]){overflow:hidden}
  .covers{width:18%;left:50.5%}
 }
 @media(max-width:680px){.shop h1{font-size:13.6vw}}
+/* Services by outcome and compact template shop */
+.service-lead,.shop-intro{margin:clamp(38px,5vw,86px) 0}
+.service-lead .work-head,.shop-intro{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.service-lead h1,.shop-intro h1,.page-product .opening h1{font-size:clamp(50px,7vw,118px);line-height:1.04;font-weight:575;letter-spacing:-.02em}
+.service-lead .work-head{margin-bottom:clamp(30px,4vw,70px)}
+#direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,82px) 2.2vw}
+#direction-grid article,#direction-grid article>div{display:flex;flex-direction:column;align-items:stretch}
+#direction-grid article>div{flex:1}
+#direction-grid .example{display:block;position:relative;overflow:hidden;background:var(--ice);clip-path:var(--cut)}
+.example img{width:100%;height:auto;aspect-ratio:1.74;object-fit:cover;transition:transform .65s var(--ease)}
+#direction-grid article:last-child img{object-fit:contain;background:#e6ecff}
+.example:hover img{transform:scale(1.06)}
+.example span{position:absolute;bottom:10px;left:10px;background:white;padding:7px 12px;font-size:13px;clip-path:var(--cut)}
+#direction-grid h2,.tilda h3,.clean-price strong{margin:23px 0 12px;font-size:clamp(25px,2.4vw,42px);line-height:1.12;font-weight:560}
+#direction-grid p,.shop-intro p,.tilda p,.clean-price p{font-size:clamp(16px,1.3vw,23px);line-height:1.43;color:var(--mute)}
+#direction-grid p{flex:1}
+#direction-grid small{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;color:var(--mute);font-size:14px}
+#direction-grid strong,.tilda strong{font-size:clamp(20px,1.6vw,32px);font-weight:550;margin:5px 0}
+#direction-grid .stroke{color:var(--blue)}
+.tilda,.clean-price{margin-top:var(--space);padding:clamp(23px,3.8vw,65px);background:#eff3fc;clip-path:polygon(0 0,97% 0,100% 3vw,100% 100%,0 100%)}
+.tilda h2,.clean-price h2,.page-services #catalog h2{font-size:clamp(34px,4.2vw,77px);max-width:18em;font-weight:550}
+.tilda>div,.clean-price>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin:24px 0 35px}
+.tilda strong,.clean-price strong{color:var(--blue);display:block}
+.shop-intro p{max-width:26em;width:40%}
+.page-templates #template-catalog{margin-top:0;padding-top:0;border:none}
+.template-actions .buy{background:var(--blue);color:white;clip-path:var(--cut);padding:13px 20px}
+.template-actions .buy:hover{background:var(--ink);color:white}
+.first-actions{margin-top:-2vw;margin-bottom:32px}
+@media(max-width:1050px){
+ #direction-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 26px}
+ .tilda>div,.clean-price>div{display:flex;flex-direction:column;gap:16px}
+}
+@media(max-width:700px){
+ .service-lead .work-head,.shop-intro{flex-direction:column;align-items:start;gap:14px}
+ .service-lead h1,.shop-intro h1{font-size:clamp(39px,11vw,62px)}
+ .shop-intro p{width:100%}#direction-grid{grid-template-columns:1fr}
+ .tilda h3,.clean-price strong{margin-top:10px}
+ .tilda h2,.clean-price h2{font-size:clamp(27px,7.5vw,40px)}
+ .template-actions a{font-size:14px}.template-actions .buy{padding:10px 12px}
+}

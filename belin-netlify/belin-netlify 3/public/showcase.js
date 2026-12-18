@@ -17,12 +17,24 @@ function product(x) {
  const details=safeURL(x.details_url),demo=safeURL(x.demo_url),src=safeURL(x.preview_base?x.preview_base+'desktop.webp':x.image);
  const img=src?`<img src="${esc(src)}" width="1000" height="650" alt="${esc(x.title)}" loading="lazy">`:'';
  return `<article class="template-card"><div class="template-preview">${details?`<a data-template-details href="${esc(details)}" aria-label="Открыть шаблон ${esc(x.title)}">${img}</a>`:img}</div><div class="template-body"><small>${esc(x.category)}</small><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><div class="template-price">${esc(x.price||'По запросу')}</div><div class="template-actions">
- ${details?`<a data-template-details href="${esc(details)}">Подробнее</a>`:''}
- ${demo?`<a href="${esc(demo)}" target="_blank" rel="noopener noreferrer">Демо ↗</a>`:''}<a class="buy" href="${esc(enquiryURL('template',x.title))}">Обсудить ↗</a></div></div></article>`;
+ ${details&&details!==demo?`<a data-template-details href="${esc(details)}">Подробнее</a>`:''}
+ ${demo?`<a href="${esc(demo)}" target="_blank" rel="noopener noreferrer">Открыть демо ↗</a>`:''}<a class="buy" href="${esc(enquiryURL('template',x.title))}">Заказать ↗</a></div></div></article>`;
 }
 const row=x=>`<details class="rate"><summary><small>${esc(x.category)}</small><strong>${esc(x.title)}</strong><span>${esc(x.price||'По запросу')}</span><i></i></summary><div><p>${esc(x.description||'Согласуем состав работ до старта.')}</p><a class="stroke" href="${esc(enquiryURL('service',x.title))}">Обсудить услугу ↗</a></div></details>`;
 function render(reset=true){
  if(reset)limit=12;
+ if(!service)tabs.closest('.shop-tools').hidden=rows.length<6&&!search.value&&!category;
+ if(service){
+  const prices=new Map(rows.map(x=>[x.title,x.price]));
+  for(const node of document.querySelectorAll('#direction-grid [data-price]')){
+    const name=node.previousElementSibling.textContent;
+    if(prices.has(name))node.textContent=prices.get(name)||'По запросу';
+  }
+  const names=['Лендинг на Tilda','Продающий лендинг на Tilda','Креативный лендинг на Tilda'];
+  document.querySelectorAll('.tilda article strong').forEach((node,i)=>{
+    if(prices.has(names[i]))node.textContent=prices.get(names[i])||'По запросу';
+  });
+ }
  const q=search.value.toLocaleLowerCase('ru').trim();
  const groups=['',...new Set(rows.map(x=>x.category||'Другое'))];
  if(!groups.includes(category))category='';

@@ -9,6 +9,11 @@
 [functions]
   node_bundler = "esbuild"
 [[redirects]]
+  from = "/cases/belin-merch"
+  to = "/cases"
+  status = 301
+  force = true
+[[redirects]]
   from = "/cases/belin-clean"
   to = "/cases/clean"
   status = 301
