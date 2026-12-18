@@ -1,3 +1,4 @@
+import {shiftDemo} from './shift-demo.mjs';
 import {workArt} from '../public/assets/work-art.mjs';
 import {header,footer} from './chrome.mjs';
 const root='https://belin.su', logo='/assets/belin-logo-dark.svg';
@@ -20,11 +21,6 @@ function visual(c,first=false){
     ${pair?`<div class="pf-devices">${device('imac',c.cover,c.alt)}${device('iphone',c.mobile,'Мобильная версия '+c.client)}</div>`:media(c.cover,c.alt,first,'pf-poster')}
   </div>`;
 }
-const shiftDemo=`<section class="shift-demo" aria-label="Учебная смена">
- <div class="shift-bar"><span>Интерактивный пример</span><button type="button" data-reset>Сначала ↺</button></div>
- <div class="shift-views"><section><small>Сотрудник</small><label>Задание<select aria-label="Задание"><option>Приёмка</option><option>Комплектация</option><option>Упаковка</option></select></label><p data-place>Зона А · Ожидает</p><button type="button" class="cut" data-advance>Начать работу</button></section>
- <section><small>Координатор</small><strong data-total>Готово 0 из 3</strong><progress value="0" max="3" aria-label="Завершённые задания"></progress><ul aria-live="polite"></ul></section></div>
- <p class="pf-note">Учебные данные. Изменения видны только на этой странице.</p></section>`;
 const call=`<section class="pf-invite"><div><p class="pf-label">BELIN / Обсудить проект</p><h2>Что вы хотите<br>запустить?</h2></div>
   <div><p>Расскажите о задаче и покажите, что уже есть. Вместе определим первый шаг.</p><a class="pf-action" href="/#contacts">Обсудить проект ${arrow}</a></div></section>`;
 function card(c,i){
@@ -64,13 +60,16 @@ function block(b){
     default:return '';
   }
 }
+const cabinets=`<div class="ms-opens" hidden>
+      <a href="/cases/warehouse-saas#worker" data-prototype="worker" aria-haspopup="dialog">Кабинет кладовщика ${arrow}</a>
+      <a href="/cases/warehouse-saas#lead" data-prototype="lead" aria-haspopup="dialog">Кабинет бригадира ${arrow}</a></div>`;
 function story(c,next){
   return `<article class="pf-story"><a class="pf-return" href="/cases">${arrow} Все кейсы</a>
-    <div class="pf-heading"><div><p class="pf-label">${esc(c.kind)} / ${esc(c.categories.join(' · '))}</p><h1>${esc(c.client||c.title)}</h1></div>
-    <div><p class="pf-sub">${esc(c.title)}</p><p>${esc(c.summary)}</p></div></div>
+    <div class="pf-heading"><div><p class="pf-label">${esc(c.kind)} / ${esc(c.categories.join(' · '))}</p><h1>${esc(c.client||c.title)}</h1>${c.slug==='warehouse-saas'?cabinets:''}</div>
+    <div><p class="pf-sub">${esc(c.title)}</p><p>${esc(c.summary)}</p>${c.slug==='warehouse-saas'?'<button type="button" class="ms-jump" data-jump hidden>Попробовать смену ↓</button>':''}</div></div>
     ${tags(c)}${c.mobile||!c.cover?visual(c,true):workArt(c,true)}
     ${c.theme==='tss'?'<p class="pf-note">На мониторе — архив 2025 года. На телефоне — отдельная концепция обновления.</p>':''}
-    <div class="pf-body">${c.blocks.map((b,i)=>block(b)+(i===2&&c.slug==='warehouse-saas'?shiftDemo:'')).join('')}
+    <div class="pf-body">${c.blocks.map((b,i)=>block(b)+(i===0&&c.slug==='warehouse-saas'?shiftDemo:'')).join('')}
     ${c.result||c.url?`<section class="pf-row pf-final"><h2>Результат</h2><div><p>${esc(c.result)}</p>${c.url?`<a class="pf-link" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${c.kind==='Демо'?'Открыть демо':'Перейти на сайт'} ${arrow}</a>`:''}</div></section>`:''}</div>
     </article>
     ${next?`<a class="pf-next" href="${esc(path(next))}"><div><p class="pf-label">Следующий проект</p><h2>${esc(next.client)} ${arrow}</h2><p>${esc(next.title)}</p></div>${workArt(next)}</a>`:''}

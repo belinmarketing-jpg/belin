@@ -44,3 +44,29 @@ a:is(:hover,:focus-visible) .work-art>div{transform:scale(1.038)}
 .art-restart{--back:#eaeaf0}
 .art-sloy{--back:#d3c3ad}
 @media(prefers-reduced-motion:reduce){.work-art>div{transition:none}a:is(:hover,:focus-visible) .work-art>div{transform:none}}
+/* Real device frames, with separate captures for each display. */
+.art-inzheks{--back:#036af5}
+.art-warehouse-saas{--back:#fdb800}
+.art-warehouse-saas strong{left:5.2%;top:10%;color:#131314;font-size:6.7cqw;line-height:1;font-weight:650}
+.art-inzheks .work-main{width:100%;height:100%;object-fit:cover;border-radius:0}
+.art-warehouse-saas .work-main{object-position:center 25%}
+.mock-set,.mock-imac,.mock-iphone{position:absolute;display:block}
+.mock-set{left:52%;top:50%;width:min(77cqw,124cqh);aspect-ratio:1.48;transform:translate(-50%,-46%)}
+.mock-imac,.mock-iphone{bottom:1%;width:79%;aspect-ratio:740/623;left:1%;filter:drop-shadow(0 1.4cqw 1cqw #07132142)}
+.mock-iphone{aspect-ratio:359/740;width:23.6%;left:71%;filter:drop-shadow(-.45cqw .85cqw .9cqw #050b204a)}
+.work-art .mock-frame,.work-art .mock-screen{margin:0;box-shadow:none}
+.work-art .mock-frame{inset:0;width:100%;height:100%;z-index:1}
+.work-art .mock-screen{object-fit:cover;object-position:center top;z-index:2}
+.mock-imac .mock-screen{width:95.3%;height:64.2%;left:2.35%;top:2.9%}
+.mock-iphone .mock-screen{left:3.5%;top:2%;width:93%;height:96%;padding-top:11.5%;border-radius:14% / 7%;background:#458ae9}
+.mock-iphone:after{content:"";position:absolute;left:36%;top:3.2%;width:28%;height:3.1%;background:#000;border-radius:50px;z-index:3}
+.art-warehouse-saas .mock-screen{background:#111115;object-fit:contain;object-position:center}
+.art-warehouse-saas .mock-iphone{width:min(26cqw,43cqh);filter:drop-shadow(1.6cqw 2.2cqw 1.45cqw #6a35086b)}
+.art-warehouse-saas .mock-staff{left:44%;bottom:auto;top:7%;transform:rotate(-8deg)}
+.art-warehouse-saas .mock-lead{left:68%;bottom:4%;transform:rotate(8deg)}
+.pf-card:has(.art-warehouse-saas) .pf-chip{display:none}
+@container (aspect-ratio > 2/1){
+ .art-warehouse-saas>div .mock-staff{left:50%}
+ .art-warehouse-saas>div .mock-lead{left:69%}
+ .art-warehouse-saas strong{font-size:6cqw}
+}

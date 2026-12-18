@@ -66,25 +66,106 @@
  }
  const demo=page.querySelector('.shift-demo');
  if(!demo)return;
- const picker=demo.querySelector('select'),advance=demo.querySelector('[data-advance]');
- const state=[0,0,0],labels=['Ожидает','В работе','Готово'];
- function render(){
-  const index=picker.selectedIndex,stage=state[index],count=state.filter(x=>x===2).length;
-  demo.querySelector('[data-place]').textContent='Зона '+'АБВ'[index]+' · '+labels[stage];
-  advance.textContent=['Начать работу','Завершить','Выбрать следующее'][stage];advance.disabled=count===3;
-  if(advance.disabled)advance.textContent='Смена завершена';
-  demo.querySelector('progress').value=count;
-  demo.querySelector('[data-total]').textContent='Готово '+count+' из 3';
-  const list=demo.querySelector('ul');
-  list.replaceChildren(...state.map((n,i)=>{
-   const li=document.createElement('li'),b=document.createElement('b');
-   li.classList.toggle('current',i===index);b.textContent=labels[n];li.append(picker.options[i].text,b);return li
-  }));
+ const frames=JSON.parse(demo.querySelector('[data-frames]').textContent);
+ const find=selector=>demo.querySelector(selector);
+ const all=selector=>demo.querySelectorAll(selector);
+ // Scroll only the inner reader. Scrolling every ancestor also hides the dialog's close button.
+ function reveal(node){
+   if(page.classList.contains('reader-content')){
+     page.scrollTop+=node.getBoundingClientRect().top-page.getBoundingClientRect().top-12;
+   }else node.scrollIntoView({block:'start'});
  }
- picker.onchange=render;
- advance.onclick=()=>{const i=picker.selectedIndex;if(state[i]===2)picker.selectedIndex=state.findIndex(n=>n<2);else state[i]++;render()};
- demo.querySelector('[data-reset]').onclick=()=>{state.fill(0);picker.selectedIndex=0;render()};
- render();
+ const jump=page.querySelector('[data-jump]');
+ if(jump){
+   jump.hidden=false;
+   jump.onclick=()=>{demo.focus({preventScroll:true});reveal(demo)};
+ }
+ const start=Number(demo.dataset.start);
+ let at=start,tone=0,reply=-1;
+ let session;
+ const openers=page.querySelector('.ms-opens');
+ if(openers){
+   const style='/assets/mindshift-cabinets.css';
+   if(!document.querySelector('link[href="'+style+'"]')){
+     const link=document.createElement('link');
+     link.rel='stylesheet';link.href=style;document.head.append(link);
+   }
+   const show=async(role,fromHash=false)=>{
+     const {openCabinet,createSession}=await import('/assets/mindshift-cabinets.mjs');
+     if(!page.isConnected||document.querySelector('.ms-product[open]'))return;
+     session??=createSession();
+     openCabinet(role,frames[at],tone,session,()=>{
+       if(fromHash)history.replaceState(null,'',location.pathname+location.search);
+     });
+   };
+   function notice(){
+     let msg=openers.querySelector('[role=status]');
+     if(!msg){msg=document.createElement('span');msg.setAttribute('role','status');openers.append(msg)}
+     msg.textContent='Не удалось открыть кабинет. Обновите страницу и попробуйте ещё раз.';
+     reveal(openers);
+   }
+   openers.hidden=false;
+   for(const link of page.querySelectorAll('[data-prototype]')){
+     link.addEventListener('click',ev=>{
+       if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+       ev.preventDefault();show(link.dataset.prototype).catch(notice);
+     });
+   }
+   if(page.id==='portfolio'&&['#worker','#lead'].includes(location.hash)){
+     show(location.hash.slice(1),true).catch(notice);
+   }
+ }
+ function mark(attr,choice,root=demo){
+   for(const button of root.querySelectorAll('[data-'+attr+']')){
+     button.setAttribute('aria-pressed',String(button.dataset[attr]===String(choice)));
+   }
+ }
+ function showTab(card,which){
+   mark('tab',which,card);
+   for(const panel of card.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==which;
+ }
+ function showRole(role){
+   mark('cabinet',role);
+   find('.ms-roles').dataset.show=role;
+ }
+ function showDialog(){
+   const frame=frames[at];
+   mark('tone',tone);mark('reply',reply);
+   find('[data-quote]').textContent='«'+frame.lines[tone]+'»';
+   for(const button of all('[data-reply]'))button.textContent=frame.replies[button.dataset.reply][0];
+   const follow=find('[data-follow]');
+   follow.textContent=frame.replies[reply]?.[1]||'';
+   follow.parentElement.hidden=reply===-1;
+ }
+ function showHour(index){
+   at=index;reply=-1;
+   const frame=frames[at];
+   mark('at',at);
+   for(const node of all('[data-value]'))node.textContent=frame.values[node.dataset.value];
+   find('[data-next]').textContent=at===frames.length-1?'Вернуться к началу смены ↺':frames[at+1].values.hour+' · Следующий час →';
+   find('[data-status]').textContent=frame.range+'. За час '+frame.values.percent+', с начала смены '+frame.values.personal+', бригада '+frame.values.team+'.';
+   showDialog();
+ }
+ demo.addEventListener('click',e=>{
+   const button=e.target.closest('button');
+   if(!button)return;
+   const d=button.dataset;
+   if(d.at!==undefined)showHour(Number(d.at));
+   else if(d.tab!==undefined)showTab(button.closest('[data-role]'),d.tab);
+   else if(d.cabinet)showRole(d.cabinet);
+   else if(d.tone!==undefined){tone=Number(d.tone);reply=-1;showDialog()}
+   else if(d.reply!==undefined){reply=Number(d.reply);showDialog()}
+   else if('next' in d){
+     showHour((at+1)%frames.length);
+     reveal(find('.ms-chat'));
+   }else if('reset' in d){
+     tone=0;session=undefined;showRole('worker');
+     for(const card of all('[data-role]'))showTab(card,'0');
+     find('details').open=false;
+     showHour(start);
+   }
+ });
+
 }
  const current=document.querySelector('#portfolio');
  if(current)setup(current);

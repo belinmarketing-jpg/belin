@@ -122,7 +122,7 @@ test('Reviewed portfolio shows independent concepts and keeps the paths storyboa
 });
 test('Public portfolio contains reviewed stories and keeps withdrawn and confidential records private',()=>{
  const api=summaries(seed.visible);
- assert.deepEqual(api.filter(x=>x.featured).map(x=>x.slug),['kris-clean','chvch','scanplan','warehouse-saas']);
+ assert.deepEqual(api.filter(x=>x.featured).map(x=>x.slug),['inzheks','chvch','scanplan','warehouse-saas']);
  assert.equal(new Set(api.map(x=>x.slug)).size,api.length);
  for(const slug of ['belin-platform','belin-ai-free-search','belin-display','people','warehouse-saas']){
    assert.equal(api.filter(x=>x.slug===slug).length,1);
@@ -136,4 +136,95 @@ test('Public portfolio contains reviewed stories and keeps withdrawn and confide
  const demo=result('/cases/warehouse-saas').body;
  assert.match(demo,/class="shift-demo"/);
  assert.doesNotMatch(demo,/outline-106|class="pf-paths"/);
+});
+
+test('Inzheks replaces only the first slot and has independent screens and a real purchase path',()=>{
+ const projects=summaries(seed.visible);
+ const shop=projects[0],kris=projects.find(c=>c.slug==='kris-clean');
+ assert.equal(shop.slug,'inzheks');
+ assert.equal(kris.featured,false);
+ assert.equal(result(kris.url).statusCode,200);
+ const {document:d}=parseHTML(result(shop.url).body);
+ assert.equal(d.querySelectorAll('[data-zoom]').length,8);
+ assert.match(d.querySelector('.pf-imac .pf-display').getAttribute('src'),/inzheks-desktop/);
+ assert.match(d.querySelector('.pf-iphone .pf-display').getAttribute('src'),/inzheks-mobile/);
+ assert.equal(d.querySelector('.pf-final a').getAttribute('href'),'https://inzheks.ru/');
+ assert.ok(d.querySelector('a[href^="https://inzheks.ru/product-category/"]'));
+});
+test('MindShift computes linked hourly, shift, team and pay totals from the example only',()=>{
+ const page=result('/cases/warehouse-saas').body;
+ const {document:d}=parseHTML(page);
+ assert.doesNotMatch(page,/outline-106|\.netlify\.app|type="password"|<iframe/i);
+ assert.equal(d.querySelectorAll('.ms-card').length,2);
+ assert.equal(d.querySelectorAll('.ms-card [data-panel]').length,6);
+ const data=JSON.parse(d.querySelector('[data-frames]').textContent);
+ assert.equal(data.length,6);
+ let sum=0;
+ for(const [index,frame] of data.entries()){
+    sum+=frame.units;
+    const plan=(index+1)*50;
+    assert.equal(frame.total,sum);
+    assert.equal(frame.personal,Math.round(sum*100/plan));
+    assert.equal(frame.percent,frame.units*2);
+    assert.equal(frame.team,Math.round(frame.values.teamTotal*100/(plan*4)));
+    assert.equal(frame.values.pay.replace(/\D/g,''),String(sum*20));
+    assert.equal(frame.values.met+frame.values.below,4);
+    assert.equal(new Set(frame.lines).size,2);
+    assert.equal(frame.replies.length,2);
+    for(const node of d.querySelectorAll('[data-value]'))assert.ok(Object.hasOwn(frame.values,node.dataset.value));
+ }
+ const chosen=data[Number(d.querySelector('.shift-demo').dataset.start)];
+ assert.deepEqual([chosen.units,chosen.percent,chosen.personal,chosen.team],[32,64,91,98]);
+});
+test('The case reader switches hours, roles, tabs and advice locally and can reset the example',async()=>{
+ const {window,document:d}=parseHTML(result('/cases/warehouse-saas').body);
+ const url=new URL('https://belin.su/cases/warehouse-saas');
+ const run=await readFile(new URL('assets/portfolio.js',root),'utf8');
+ const {runInNewContext}=await import('node:vm');
+ runInNewContext(run,{document:d,window,location:url,URLSearchParams,URL});
+ const one=s=>d.querySelector(s),click=s=>one(s).click();
+ const first=one('[data-quote]').textContent;
+ click('[data-cabinet="lead"]');
+ assert.equal(one('.ms-roles').dataset.show,'lead');
+ click('[data-role="lead"] [data-tab="2"]');
+ assert.equal(one('[data-role="lead"] [data-panel="2"]').hidden,false);
+ click('[data-tone="1"]');assert.notEqual(one('[data-quote]').textContent,first);
+ click('[data-reply="0"]');const reply=one('[data-follow]').textContent;
+ assert.ok(reply.length>20);
+ click('[data-reply="1"]');assert.notEqual(one('[data-follow]').textContent,reply);
+ click('.ms-bars [data-at="3"]');assert.equal(one('[data-follow]').textContent,'');
+ assert.equal(one('[data-value="total"]').textContent,'183');
+ assert.equal(one('[data-value="team"]').textContent,'99%');
+ assert.equal(one('[data-value="percent"]').textContent,'92%');
+ click('[data-reset]');assert.equal(one('[data-quote]').textContent,first);
+ assert.equal(one('.ms-roles').dataset.show,'worker');
+ assert.equal(one('[data-role="lead"] [data-panel="2"]').hidden,true);
+});
+
+test('Both adapted mobile prototypes have four views and match the selected hour without sign-in or storage',async()=>{
+ const {renderCabinet,createSession}=await import('../public/assets/mindshift-cabinets.mjs');
+ const {shiftFrames}=await import('../lib/shift-demo.mjs');
+ const {document:d}=parseHTML(result('/cases/warehouse-saas').body);
+ for(const role of ['worker','lead'])assert.equal(d.querySelector('.ms-opens [data-prototype="'+role+'"]').getAttribute('href'),'/cases/warehouse-saas#'+role);
+ const session=createSession();
+ const login=renderCabinet('worker',0,shiftFrames[0],0,session);
+ assert.doesNotMatch(login,/<input|<form|type="password"/);
+ assert.match(login,/data-enter/);
+ session.signedIn=true;
+ session.talks.add(0);session.goals.set(0,1);
+ for(const frame of shiftFrames){
+   for(const role of ['worker','lead'])for(let tab=0;tab<4;tab++){
+     const body=renderCabinet(role,tab,frame,1,session);
+     const doc=parseHTML(body).document;
+     assert.equal(doc.querySelectorAll('nav button').length,4);
+     assert.equal(doc.querySelector('nav [aria-pressed=true]').dataset.screen,String(tab));
+     assert.ok(body.includes(frame.values.hour));
+     assert.doesNotMatch(body,/undefined|NaN|https?:|<form|<input|<iframe/);
+     if(role==='lead'&&tab===1)assert.equal(doc.querySelectorAll('[data-employee]').length,4);
+     if(role==='lead'&&tab===2)assert.ok(body.includes(frame.lines[1]));
+     if(role==='worker'&&tab===2)assert.ok(body.includes(frame.values.pay));
+   }
+ }
+ const module=await readFile(new URL('assets/mindshift-cabinets.mjs',root),'utf8');
+ assert.doesNotMatch(module,/fetch\(|localStorage|sessionStorage|document\.cookie|XMLHttpRequest|netlify\.app/);
 });

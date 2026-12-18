@@ -6,7 +6,7 @@ import outlines from '../data/case-outlines.json' with {type:'json'};
 // version. A null value suppresses a seed on every subsequent deploy. No writes on GET.
 export const journalId=-20261217;
 const marker='BELIN / portfolio / 1';
-const themes=['paths','kadro','kris','scan','tss','show','zarya','passport','wear','white','rose','people','cars','complex','clean','restart','sloy','templates','studio','plain'];
+const themes=['inzheks','paths','kadro','kris','scan','tss','show','zarya','passport','wear','white','rose','people','cars','complex','clean','restart','sloy','templates','studio','plain'];
 const types=['text','image','gallery','video','steps','result','metric','link'];
 function check(ok,message,status=400) {
   if(!ok) throw Object.assign(new Error(message), {caseStatus:status});
