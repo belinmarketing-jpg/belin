@@ -255,7 +255,7 @@ body:has(.pf-lightbox[open]){overflow:hidden}
 .pf-story>.pf-pair:before{content:"";position:absolute;inset:0;background:#ffffff2e;clip-path:polygon(0 0,25% 0,77% 100%,50% 100%)}
 .pf-story>.pf-people .pf-iphone .pf-display{background:#1c1c1c}
 .pf-story>.pf-plain .pf-iphone .pf-display{background:#101116}
-.case-reader .reader-content .pf-heading .case-title{font-size:clamp(38px,5.25vw,78px);overflow-wrap:anywhere}
+:is(#portfolio,.reader-content) .pf-heading .case-title{font-size:clamp(32px,5.25vw,78px);overflow-wrap:anywhere}
 .pf-intro{align-items:center}
 @media(max-width:680px){
  :is(#portfolio,.reader-content) .pf-intro{align-items:start}
@@ -275,13 +275,13 @@ body:has(.pf-lightbox[open]){overflow:hidden}
 .shift-bar,.shift-views li{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .shift-bar button{text-decoration:underline;text-underline-offset:4px;padding-block:12px}
 .shift-views{display:grid;grid-template-columns:4fr 5fr;gap:18px;margin:18px 0 22px}
-.shift-views section{padding:clamp(18px,2.4vw,38px);background:white;color:var(--ink);border-radius:18px;display:grid;gap:14px;align-content:start}
+.shift-views section{min-width:0;padding:clamp(18px,2.4vw,38px);background:white;color:var(--ink);border-radius:18px;display:grid;gap:14px;align-content:start}
 .shift-views select{width:100%;font-size:clamp(17px,1.5vw,25px);padding:10px;border:1px solid #b2b9c9;border-radius:8px;background:#fff;margin-top:8px;cursor:pointer}
 .shift-views strong{font-size:clamp(24px,2.6vw,42px)}
 .shift-views small{font-size:16px;color:#234ad8}
 .shift-views progress{width:100%;accent-color:var(--blue)}
 .shift-views li{font-size:clamp(13px,1.2vw,18px);padding:10px 0;border-bottom:1px solid var(--line)}
 .shift-views li.current{color:var(--blue)}
-.shift-views .cut{margin-top:8px}.shift-views .cut:disabled{background:#254b35}
-.shift-demo p.pf-note{color:white;font-size:14px}
+.shift-views .cut{margin-top:8px;line-height:1.2}.shift-demo :focus-visible{outline:3px solid #142348;outline-offset:3px}.shift-bar button:focus-visible{outline-color:white}.shift-views .cut:disabled{background:#254b35}
+:is(#portfolio,.reader-content) .shift-demo p.pf-note{color:white;font-size:14px}
 @media(max-width:720px){.shift-views{grid-template-columns:1fr}.shift-bar{font-size:13px}}
