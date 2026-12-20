@@ -1,3 +1,4 @@
+import {offerData,comparisonHTML} from '../public/assets/service-comparison.mjs';
 import {serviceDisplay} from '../public/assets/service-display.mjs';
 import {studio} from '../lib/studio.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
@@ -13,14 +14,19 @@ if(process.env.SUPABASE_URL&&process.env.SUPABASE_SERVICE_ROLE_KEY&&process.env.
  catch{console.warn('Using reviewed public catalog fallback');}
 }
 const services=catalog.services.map(serviceDisplay),templates=mergeTemplates(catalog.templates);
+const offers=offerData(services);
+// Keep the old public feed URL, without the blanket markdown in the legacy export.
+const items=services.map(({id,category,title:name,price,description})=>({id,category,name,price,description}));
+await writeFile(file('public/catalog.json'),JSON.stringify({discount:0,items,source:'https://belin.su/services'},null,2)+'\n');
 await mkdir(file('public/assets/optimized'),{recursive:true});
 const styles={studio:['assets/fonts/onest.css','assets/studio.css','assets/team.css'],home:['assets/fonts/onest.css','assets/studio.css','assets/work-art.css','assets/portfolio.css','assets/home.css'],catalog:['assets/fonts/onest.css','assets/studio.css','assets/market.css']};const css={};
+styles.services=[...styles.catalog,'assets/plans.css'];
 for(const [key,paths] of Object.entries(styles)){const source=(await Promise.all(paths.map(p=>readFile(file('public/'+p),'utf8')))).join('\n');const r=await build({stdin:{contents:source,resolveDir:file('public/').pathname,loader:'css'},bundle:true,external:['/assets/*','/templates/*'],minify:true,write:false,logLevel:'silent'});const buf=r.outputFiles[0].contents;const hash=createHash('sha256').update(buf).digest('hex').slice(0,12);css[key]='/assets/optimized/'+key+'-'+hash+'.css';await writeFile(file('public'+css[key]),buf);}
 const origin='https://belin.su',organization={'@type':'Organization','@id':origin+'/#organization',name:'BELIN',url:origin+'/',logo:origin+'/assets/belin-logo-dark.svg',email:'belin@belin.su',telephone:'+79000758850'};
 const pages=[
  ['studio.html','/studio','Команда BELIN — дизайн, разработка и маркетинг','Кто работает над сайтами, магазинами и приложениями BELIN. Роли в студии и этапы работы на примерах Пипл, Инжекса и MindShift.','studio'],
  ['index.html','/','BELIN — студия дизайна и разработки сайтов','Студия дизайна и разработки BELIN. Создаём сайты, фирменный стиль, веб-приложения и сервисы автоматизации. Портфолио, услуги и цены.','home'],
- ['services.html','/services','Разработка сайтов, дизайн и digital-услуги — BELIN','Услуги BELIN для бизнеса: сайты, брендинг, дизайн, SEO, реклама, боты и автоматизация. Описания, цены и обсуждение задачи со студией.','catalog'],
+ ['services.html','/services','Разработка сайтов, дизайн и digital-услуги — BELIN','Услуги BELIN для бизнеса: сайты, брендинг, дизайн, SEO, реклама, боты и автоматизация. Описания, цены и обсуждение задачи со студией.','services'],
  ['templates.html','/templates','Готовые сайты для бизнеса | BELIN','Шаблоны сайтов для бизнеса с редактором и личным кабинетом. Выберите готовое решение, обсудите адаптацию и запуск.','catalog'],
  ['templates/clean/index.html','/templates/clean/','Clean — шаблон сайта клининга с редактором','Шаблон сайта клининга Clean: услуги, калькулятор, заявки и редактор. 7 000 ₽, домен и хостинг на первый год; адаптация и настройка +5 000 ₽.','catalog']
 ];
@@ -36,9 +42,17 @@ for(const [path,url,title,description,style] of pages){
  for(const a of document.querySelectorAll('a[href="/#approach"]'))a.setAttribute('href','/studio');
  const byTitle=new Map(services.map(s=>[s.title,s.price]));
  for(const el of document.querySelectorAll('[data-price]'))el.textContent=byTitle.get(el.previousElementSibling.textContent)||'По запросу';
- document.querySelectorAll('.tilda article strong').forEach((el,i)=>{el.textContent=byTitle.get(['Лендинг на Tilda','Продающий лендинг на Tilda','Креативный лендинг на Tilda'][i])||'По запросу'});
+ if(url==='/services'){
+   const section=document.querySelector('#solutions');
+   section.className='plans';
+   section.innerHTML=comparisonHTML(offers);
+   section.hidden=!section.innerHTML;
+   const gain=document.querySelector('[data-brand-saving]');
+   gain.textContent=offers.notes.get(44)?.value||'';
+   gain.hidden=!gain.textContent;
+ }
  const total=document.querySelector('#direction-count');if(total)total.textContent=services.length;
- const list=document.querySelector('#catalog-grid');if(list){list.innerHTML=services.map(x=>`<article class="catalog-card"><div class="catalog-card-top"><span>${esc(x.category)}</span><span>#${esc(x.id)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description||'Обсудим состав работ.')}</p><div class="catalog-card-bottom"><strong>${esc(x.price||'По запросу')}</strong><a href="${esc(enquiryURL('service',x.title))}">Обсудить ↗</a></div></article>`).join('');const count=document.querySelector('#catalog-count');if(count)count.textContent='Найдено услуг: '+services.length;}
+ const list=document.querySelector('#catalog-grid');if(list){list.innerHTML=services.map(x=>`<article class="catalog-card" data-service-id="${esc(x.id)}" data-note="${esc(x.price_note)}"><div class="catalog-card-top"><span>${esc(x.category)}</span><span>#${esc(x.id)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description||'Обсудим состав работ.')}</p><div class="catalog-card-bottom"><strong>${esc(x.price||'По запросу')}</strong><a href="${esc(enquiryURL('service',x.title))}">Обсудить ↗</a></div></article>`).join('');const count=document.querySelector('#catalog-count');if(count)count.textContent='Найдено услуг: '+services.length;}
  const tg=document.querySelector('#template-grid');if(tg)tg.innerHTML=templates.map(x=>`<article class="template-card"><div class="template-preview">${x.preview_base&&safeURL(x.details_url)?`<a href="${esc(safeURL(x.details_url))}" aria-label="Открыть шаблон ${esc(x.title)}" data-template-details><img src="${esc(safeURL(x.image))}" width="800" height="500" loading="lazy" alt=""></a>`:safeURL(x.image)?`<img src="${esc(safeURL(x.image))}" width="800" height="500" loading="lazy" alt="${esc(x.title)}">`:''}</div><div class="template-body"><small>${esc(x.category||'Готовый сайт')}</small><h2>${esc(x.title)}</h2><p>${esc(x.description)}</p><div class="template-price">${esc(x.price||'После обсуждения')}</div><div class="template-actions">${safeURL(x.details_url)?`<a href="${esc(safeURL(x.details_url))}" data-template-details>Подробнее</a>`:''}${safeURL(x.demo_url)?`<a href="${esc(safeURL(x.demo_url))}" target="_blank" rel="noopener noreferrer">Живое демо ↗</a>`:''}<a class="buy" href="${esc(enquiryURL('template',x.title))}">Обсудить шаблон ↗</a></div></div></article>`).join('');
  const graph=[organization,{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'BELIN',inLanguage:'ru-RU',publisher:{'@id':organization['@id']}},{'@type':['/services','/templates'].includes(url)?'CollectionPage':'WebPage','@id':origin+url+'#webpage',url:origin+url,name:title,description,inLanguage:'ru-RU',isPartOf:{'@id':origin+'/#website'}}];
  if(url!=='/')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'BELIN',item:origin+'/'},{'@type':'ListItem',position:2,name:url==='/studio'?'Студия':url.includes('clean')?'Шаблоны':url==='/services'?'Услуги':'Шаблоны',item:origin+(url.includes('clean')?'/templates':url)},...(url.includes('clean')?[{'@type':'ListItem',position:3,name:'Clean',item:origin+url}]:[])]});

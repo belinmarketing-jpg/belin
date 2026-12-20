@@ -19,7 +19,7 @@ test('Service copy keeps all price amounts and uses the same text in static HTML
    assert.equal(item.querySelector('h3').textContent,s.title);
  }
  const logo=rows.find(x=>x.id===41);
- assert.equal(logo.price,'55 500 – 59 500 ₽');
+ assert.equal(logo.price,'44 000 ₽');
  assert.equal(serviceDisplay({...logo,price:'от 1 ₽',description:'new'}).price,'от 1 ₽');
  assert.equal(serviceDisplay({...logo,price:'от 1 ₽',description:'new'}).description,'new');
  assert.ok(rows.every(x=>!x.price.includes('/')));

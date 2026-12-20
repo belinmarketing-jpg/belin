@@ -93,6 +93,28 @@ function render() {
   const isServices = tab === 'services';
   const isTemplates = tab === 'templates';
   box.innerHTML = `<div class="panel"><div class="item-head"><h2>${names[tab]} (${rows.length})</h2><button class="btn" id="add-item">+ Добавить</button></div><p class="notice">${isServices?'Услуги управляются через Supabase и выводятся в полном каталоге.':'Публикуйте только реальные кейсы и согласованные отзывы.'}</p><div class="items">${rows.map(r => `<article class="item"><div class="item-head"><h3>${esc(r.title || r.name)} <span class="badge">${r.published?'Опубликовано':'Скрыто'}</span></h3><div class="item-actions"><button class="btn secondary" data-edit="${Number(r.id)}">Редактировать</button><button class="btn danger" data-delete="${Number(r.id)}">Удалить</button></div></div>${isServices?`<p>${esc(r.category)} · ${esc(r.price)} ${esc(r.price_note)}</p>`:''}${isTemplates?`<p>${esc(r.category)} · ${esc(r.price)} · ${esc(r.demo_url||'Без демо')}</p>`:''}<p>${esc(r.description || r.body)}</p></article>`).join('') || '<p>Записей пока нет.</p>'}</div></div>`;
+  const pending=isServices ? rows.filter(r=>r.storedPrice) : [];
+  if (pending.length) {
+    const note=box.querySelector('.notice');
+    note.textContent='На сайте уже действуют новые цены. В базе остались прежние суммы по '+pending.length+' услугам. ';
+    const button=document.createElement('button');
+    button.className='btn secondary';
+    button.textContent='Сохранить цены сайта в базе';
+    note.append(button);
+    button.onclick=async()=>{
+      if (!confirm('Обновить только цены этих услуг?\n\n'+pending.map(r=>r.title+' · '+r.storedPrice+' → '+r.price).join('\n'))) return;
+      button.disabled=true;
+      let saved=0;
+      try {
+        for(const row of pending){
+          await api('/api/admin/services/'+row.id,{method:'PUT',body:JSON.stringify({syncPublishedPrice:true,price:row.price})});
+          saved++;
+        }
+        flash('Цены сохранены. Обновлено услуг — '+saved);
+      } catch(error){ flash('Сохранено '+saved+' из '+pending.length+'. '+error.message); }
+      finally {button.disabled=false; await reload().catch(error=>flash(error.message));}
+    };
+  }
   $('#add-item').onclick = () => openEditor(null);
   box.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditor(Number(b.dataset.edit)));
   box.querySelectorAll('[data-delete]').forEach(b => b.onclick = () => removeItem(Number(b.dataset.delete)));

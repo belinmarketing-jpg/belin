@@ -1,3 +1,4 @@
+import {offerData,comparisonHTML,planCards} from './assets/service-comparison.mjs';
 import {serviceDisplay} from './assets/service-display.mjs';
 import {mergeTemplates,escapeHTML as esc,safeURL,enquiryURL} from './assets/storefront.mjs';
 const get=id=>document.getElementById(id);
@@ -10,7 +11,7 @@ const more=get('catalog-more');
 const query=new URLSearchParams(location.search);
 const text=(el,selector)=>el.querySelector(selector)?.textContent.trim();
 const fallback=[...grid.children].map(el=>service?
- {category:text(el,'.catalog-card-top span'),title:text(el,'h3'),description:text(el,'p'),price:text(el,'strong')}:
+ {id:Number(el.dataset.serviceId),price_note:el.dataset.note,category:text(el,'.catalog-card-top span'),title:text(el,'h3'),description:text(el,'p'),price:text(el,'strong')}:
  {category:text(el,'small'),title:text(el,'h2'),description:text(el,'p'),price:text(el,'.template-price'),image:el.querySelector('img')?.getAttribute('src'),details_url:el.querySelector('[data-template-details]')?.getAttribute('href'),demo_url:el.querySelector('[target=_blank]')?.getAttribute('href')});
 let rows=service?fallback:mergeTemplates(fallback), category=query.get('category')||'',limit=12, offline=false;
 search.value=query.get('q')||'';
@@ -21,7 +22,52 @@ function product(x) {
  ${details&&details!==demo?`<a data-template-details href="${esc(details)}">Подробнее</a>`:''}
  ${demo?`<a href="${esc(demo)}" target="_blank" rel="noopener noreferrer">Открыть демо ↗</a>`:''}<a class="buy" href="${esc(enquiryURL('template',x.title))}">Заказать ↗</a></div></div></article>`;
 }
-const row=x=>`<details class="rate"><summary><small>${esc(x.category)}</small><strong>${esc(x.title)}</strong><span>${esc(x.price||'По запросу')}</span><i></i></summary><div><p>${esc(x.description||'Согласуем состав работ до старта.')}</p><a class="stroke" href="${esc(enquiryURL('service',x.title))}">Обсудить услугу ↗</a></div></details>`;
+const plans=get('solutions');
+let offers=offerData([]);
+function compare(){
+ if(!service || !plans)return;
+ offers=offerData(rows);
+ const selected=new URLSearchParams(location.search).get('compare');
+ const oldFocus=plans.contains(document.activeElement)?document.activeElement?.dataset.compare:null;
+ plans.innerHTML=comparisonHTML(offers,selected);
+ plans.hidden=!plans.innerHTML;
+ const tabs=plans.querySelector('.plan-tabs');
+ if(tabs)tabs.hidden=false;
+ const brandLink=document.querySelector('[data-plans-link="brand"]');
+ if(brandLink)brandLink.hidden=!plans.querySelector('[data-compare="brand"]');
+ const jump=document.querySelector('.price-jumps a[href="#solutions"]');
+ if(jump)jump.hidden=plans.hidden;
+ if(oldFocus)plans.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+ const gain=document.querySelector('[data-brand-saving]');
+ gain.textContent=offers.notes.get(44)?.value||'';
+ gain.hidden=!gain.textContent;
+}
+function choosePlan(key){
+ const cards=planCards(offers,key);
+ if(!cards)return false;
+ const url=new URL(location.href);
+ url.searchParams.set('compare',key);
+ url.hash='solutions';
+ history.replaceState(null,'',url);
+ for(const b of plans.querySelectorAll('[data-compare]'))b.setAttribute('aria-pressed',String(b.dataset.compare===key));
+ get('plan-list').innerHTML=cards;
+ return true;
+}
+plans?.addEventListener('click',event=>{
+ const tab=event.target.closest('button[data-compare]');
+ if(tab)choosePlan(tab.dataset.compare);
+});
+for (const link of document.querySelectorAll('[data-plans-link]'))link.addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!choosePlan(link.dataset.plansLink))return;
+ event.preventDefault();
+ plans.scrollIntoView();
+ plans.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+});
+const saving=x=>{
+ const note=offers.notes.get(x.id);
+ return note?'<b class="rate-gain">'+esc(note.value)+'</b>':'';
+};
+const row=x=>`<details class="rate"><summary><small>${esc(x.category)}</small><strong>${esc(x.title)}</strong><span>${esc(x.price||'По запросу')}${saving(x)}</span><i></i></summary><div><p>${esc(x.description||'Согласуем состав работ до старта.')}</p>${x.price_note?'<p>'+esc(x.price_note)+'</p>':''}<a class="stroke" href="${esc(enquiryURL('service',x.title))}">Обсудить услугу ↗</a></div></details>`;
 function render(reset=true){
  if(reset)limit=12;
  if(!service)tabs.closest('.shop-tools').hidden=rows.length<6&&!search.value&&!category;
@@ -31,10 +77,6 @@ function render(reset=true){
     const name=node.previousElementSibling.textContent;
     node.textContent=prices.get(name)||'По запросу';
   }
-  const names=['Лендинг на Tilda','Продающий лендинг на Tilda','Креативный лендинг на Tilda'];
-  document.querySelectorAll('.tilda article strong').forEach((node,i)=>{
-    node.textContent=prices.get(names[i])||'По запросу';
-  });
  }
  const q=search.value.toLocaleLowerCase('ru').trim();
  const groups=['',...new Set(rows.map(x=>x.category||'Другое'))];
@@ -63,12 +105,14 @@ grid.addEventListener('click',e=>{if(e.target.closest('.empty button')){category
 search.addEventListener('input',change);
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){category=b.dataset.cat;change()}});
 more?.addEventListener('click',()=>{const n=limit;limit+=12;render(false);grid.children[n]?.querySelector('summary')?.focus({preventScroll:true})});
+compare();
 render();
 window.BELIN_PUBLIC_DATA.then(data=>{
  const list=data[service?'services':'templates'];
  if(!Array.isArray(list))throw Error();
  const live=list.filter(x=>x.published!==false);
  rows=service?live.map(serviceDisplay):mergeTemplates(live);
+ compare();
  const expanded=[...grid.querySelectorAll('details[open] strong')].map(e=>e.textContent);
  render(false);
  for(const d of grid.querySelectorAll('details'))if(expanded.includes(text(d,'strong')))d.open=true;
