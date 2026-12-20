@@ -37,7 +37,7 @@
 .template-preview:hover img{transform:scale(1.055)}
 .template-body{max-width:565px}
 .template-body small{font-size:15px;color:var(--mute)}
-.template-body h3{font-size:clamp(48px,5.25vw,100px);margin:12px 0 22px}
+.template-body h2{font-size:clamp(48px,5.25vw,100px);margin:12px 0 22px}
 .template-body p,.clean-order>p,.clean-platform p{font-size:clamp(16px,1.22vw,21px);line-height:1.52;color:var(--mute)}
 .template-price{margin:24px 0 10px;font-size:clamp(23px,2.1vw,36px)}
 .template-actions .buy{color:var(--blue)}
@@ -89,7 +89,7 @@ body:has(dialog[open]){overflow:hidden}
  .rate>div{margin:0 0 25px}
  .template-preview img{max-height:75vw}
  .template-card:nth-child(even) .template-preview{order:0}
- .template-body h3{margin:6px 0 12px}
+ .template-body h2{margin:6px 0 12px}
  .template-price{margin:18px 0 6px}
  .template-card{padding:26px 0 38px}
  .clean-dialog{width:100vw;max-width:100vw;max-height:96dvh}
@@ -178,3 +178,7 @@ body:has(dialog[open]){overflow:hidden}
  .tilda h2,.clean-price h2{font-size:clamp(27px,7.5vw,40px)}
  .template-actions a{font-size:14px}.template-actions .buy{padding:10px 12px}
 }
+
+.rate summary span{font-variant-numeric:tabular-nums;text-wrap:balance;line-height:1.35}
+.rate summary strong,.rate summary span{min-width:0;overflow-wrap:anywhere}
+@media(min-width:681px){.rate summary{grid-template-columns:16% minmax(0,1fr) 30% 26px}}

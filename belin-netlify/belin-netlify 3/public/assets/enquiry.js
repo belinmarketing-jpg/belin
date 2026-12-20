@@ -4,6 +4,10 @@
   const params = new URLSearchParams(location.search);
   const template = params.get('template')?.slice(0,100);
   const service = params.get('service')?.slice(0,100);
+  const reference=params.get('reference');
+  if (reference && /^[a-z0-9-]{1,84}$/.test(reference) && !template && !service && !form.elements.message.value){
+    form.elements.message.value='Хочу обсудить проект по примеру https://belin.su/cases/'+reference+'. ';
+  }
   const choice = template || service;
   if (choice) {
     const value = (template ? 'Шаблон: ' : 'Услуга: ') + choice;

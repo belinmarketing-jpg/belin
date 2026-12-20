@@ -122,7 +122,7 @@ test('Reviewed portfolio shows independent concepts and keeps the paths storyboa
 });
 test('Public portfolio contains reviewed stories and keeps withdrawn and confidential records private',()=>{
  const api=summaries(seed.visible);
- assert.deepEqual(api.filter(x=>x.featured).map(x=>x.slug),['inzheks','chvch','scanplan','warehouse-saas']);
+ assert.deepEqual(api.filter(x=>x.featured).map(x=>x.slug),['inzheks','people','scanplan','warehouse-saas']);
  assert.equal(new Set(api.map(x=>x.slug)).size,api.length);
  for(const slug of ['belin-platform','belin-ai-free-search','belin-display','people','warehouse-saas']){
    assert.equal(api.filter(x=>x.slug===slug).length,1);
@@ -138,7 +138,7 @@ test('Public portfolio contains reviewed stories and keeps withdrawn and confide
  assert.doesNotMatch(demo,/outline-106|class="pf-paths"/);
 });
 
-test('Inzheks replaces only the first slot and has independent screens and a real purchase path',()=>{
+test('Inzheks leads with eight real product screens while the storefront is closed',()=>{
  const projects=summaries(seed.visible);
  const shop=projects[0],kris=projects.find(c=>c.slug==='kris-clean');
  assert.equal(shop.slug,'inzheks');
@@ -148,8 +148,8 @@ test('Inzheks replaces only the first slot and has independent screens and a rea
  assert.equal(d.querySelectorAll('[data-zoom]').length,8);
  assert.match(d.querySelector('.pf-imac .pf-display').getAttribute('src'),/inzheks-desktop/);
  assert.match(d.querySelector('.pf-iphone .pf-display').getAttribute('src'),/inzheks-mobile/);
- assert.equal(d.querySelector('.pf-final a').getAttribute('href'),'https://inzheks.ru/');
- assert.ok(d.querySelector('a[href^="https://inzheks.ru/product-category/"]'));
+ assert.equal(d.querySelectorAll('a[href^="https://inzheks.ru"]').length,0);
+ assert.ok(d.querySelector('.pf-final p').textContent.includes('корзину'));
 });
 test('MindShift computes linked hourly, shift, team and pay totals from the example only',()=>{
  const page=result('/cases/warehouse-saas').body;

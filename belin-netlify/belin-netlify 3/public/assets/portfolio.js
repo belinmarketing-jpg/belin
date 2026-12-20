@@ -4,14 +4,14 @@
  if(filters){
    const cards=[...page.querySelectorAll('.pf-card')],buttons=[...filters.querySelectorAll('[data-filter]')];
    const select=filters.elements.kind;
-   const available=(card,filter,kind)=>(!filter||JSON.parse(card.dataset.category).includes(filter))&&(!kind||card.dataset.kind===kind);
+   const available=(card,filter,kind)=>(!filter||JSON.parse(card.dataset.category).includes(filter))&&(!kind||card.dataset.group===kind);
    let active='';
    function update(push=false){
      const u=new URL(location.href);
      if(!push){
        const f=u.searchParams.get('category'),k=u.searchParams.get('kind');
        active=buttons.some(b=>b.dataset.filter===f)?f:'';
-       select.value=[...select.options].some(o=>o.value===k)?k:'';
+       select.value=[...select.options].some(o=>o.value===k)?k:cards.find(c=>c.dataset.kind===k)?.dataset.group||'';
      }
      let kind=select.value;
      if(!cards.some(c=>available(c,active,kind))){
@@ -194,6 +194,7 @@
     const h=article.querySelector('h1'),title=h?.textContent;
     if(h){const h2=document.createElement('h2');h2.textContent=title;h2.className='case-title';h.replaceWith(h2)}
     box.setAttribute('aria-label',title||'Кейс');
+    document.dispatchEvent(new CustomEvent('belin:case',{detail:a.pathname}));
     panel.replaceChildren(article,...doc.querySelectorAll('.pf-lightbox,.pf-invite'));
     panel.removeAttribute('aria-busy');setup(panel);
    }catch{if(box.open)location.assign(a.href)}

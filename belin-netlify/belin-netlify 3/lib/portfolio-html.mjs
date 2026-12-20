@@ -21,10 +21,17 @@ function visual(c,first=false){
     ${pair?`<div class="pf-devices">${device('imac',c.cover,c.alt)}${device('iphone',c.mobile,'Мобильная версия '+c.client)}</div>`:media(c.cover,c.alt,first,'pf-poster')}
   </div>`;
 }
-const call=`<section class="pf-invite"><div><p class="pf-label">BELIN / Обсудить проект</p><h2>Что вы хотите<br>запустить?</h2></div>
-  <div><p>Расскажите о задаче и покажите, что уже есть. Вместе определим первый шаг.</p><a class="pf-action" href="/#contacts">Обсудить проект ${arrow}</a></div></section>`;
+const call=c=>`<section class="pf-invite"><div><p class="pf-label">BELIN / Обсудить проект</p><h2>Что вы хотите<br>запустить?</h2></div>
+  <div><p>Расскажите о задаче и покажите, что уже есть. Вместе определим первый шаг.</p><a class="pf-action" href="${c?esc('/?'+new URLSearchParams({reference:c.slug})+'#contacts'):'/#contacts'}">${c?'Обсудить похожий проект':'Обсудить проект'} ${arrow}</a></div></section>`;
+function group(c){
+ if(c.slug==='warehouse-saas')return 'Закрытые проекты';
+ if(['clean','sloy','rosa','belin-platform','belin-ai-free-search'].includes(c.slug)||c.kind==='Продукт студии')return 'Продукты студии';
+ if(c.kind==='Запуск')return 'Клиентские проекты';
+ if(['Прототип','Концепт','Шрифтовой эксперимент'].includes(c.kind))return 'Концепции и эксперименты';
+ return c.kind;
+}
 function card(c,i){
-  return `<article class="pf-card" data-category="${esc(JSON.stringify(c.categories))}" data-kind="${esc(c.kind)}">
+  return `<article class="pf-card" data-category="${esc(JSON.stringify(c.categories))}" data-kind="${esc(c.kind)}" data-group="${esc(group(c))}">
    <a href="${esc(path(c))}" aria-label="Открыть кейс ${esc(c.client)} — ${esc(c.title)}">
     <div class="pf-picture">${workArt(c,i<2)}<span class="pf-chip">${esc(c.kind)}</span><span class="pf-arrow">${arrow}</span></div>
     <div class="pf-cardline"><h2>${esc(c.client)}</h2><span>${esc(c.categories[0])}</span></div>
@@ -32,13 +39,13 @@ function card(c,i){
    </a></article>`;
 }
 function index(items){
- const kinds=[...new Set(items.map(c=>c.kind))];
+ const groups=[...new Set(items.map(group))];
  const categories=[...new Set(items.flatMap(c=>c.categories))];
  return `<div class="pf-intro"><div><p class="pf-label">BELIN / Портфолио</p><h1>Кейсы</h1></div>
-  <p>Сайты в работе, фирменные стили и прототипы. Внутри — исходная задача, ход работы и решения на реальных примерах.</p></div>
+  <p>Разбираем, как покупатель находит нужную деталь, заказчик рассчитывает уборку, а бригадир видит результат смены.</p></div>
   <form class="pf-filters" aria-label="Фильтры портфолио" hidden>
     <div role="group" aria-label="Направление работы">${['',...categories].map(c=>`<button type="button" aria-pressed="${!c}" data-filter="${esc(c)}">${esc(c||'Все проекты')}<sup>${c?items.filter(x=>x.categories.includes(c)).length:items.length}</sup></button>`).join('')}</div>
-    <label class="pf-select"><span class="pf-sr">Формат проекта</span><select name="kind"><option value="">Все форматы</option>${kinds.map(t=>`<option>${esc(t)}</option>`).join('')}</select>${chevron}</label>
+    <label class="pf-select"><span class="pf-sr">Формат проекта</span><select name="kind"><option value="">Все форматы</option>${groups.map(t=>`<option>${esc(t)}</option>`).join('')}</select>${chevron}</label>
   </form>
   <div class="pf-options" hidden><button type="button" aria-pressed="false">Показать списком</button></div><span class="pf-sr" role="status" id="pf-count">${count(items.length)}</span>
   <div class="pf-grid">${items.map(card).join('')}</div><p id="pf-empty" ${items.length?'hidden':''}>Пока нет опубликованных проектов.</p>`;
@@ -84,6 +91,8 @@ export function html(items,slug='',preview){
  const canonical=root+(c?path(c):'/cases');
  const picture=absolute(c?.ogImage||c?.cover||items[0]?.cover||'/assets/belin-chrome-hero.webp');
  const organization={'@type':'Organization','@id':root+'/#organization',name:'BELIN',url:root,logo:root+logo};
+ const crumbs=[['BELIN','/'],['Кейсы','/cases'],...(c?[[c.client||c.title,path(c)]]:[])];
+ const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:root+url}))};
  const schema={'@context':'https://schema.org',name:title,description,url:canonical,image:picture,
    ...(c?{'@type':'CreativeWork',creator:organization,keywords:[...c.categories,...c.tags].join(', ')}:
    {'@type':'CollectionPage',publisher:organization,mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((item,i)=>({'@type':'ListItem',position:i+1,name:item.client,url:root+path(item)}))}})};
@@ -93,18 +102,19 @@ export function html(items,slug='',preview){
  <meta property="og:type" content="${c?'article':'website'}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="BELIN">
  <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">
  <meta property="og:image" content="${esc(picture)}"><meta property="og:image:alt" content="${esc(c?.alt||title)}"><meta name="twitter:card" content="summary_large_image">
- <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`}
+ <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+ <script type="application/ld+json">${JSON.stringify(breadcrumb).replaceAll('<','\\u003c')}</script>`}
  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
  <link rel="stylesheet" href="/assets/fonts/onest.css"><link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/work-art.css">
  <link rel="stylesheet" href="/assets/portfolio.css"></head><body class="creative">
  <a class="pf-skip" href="#portfolio">К содержанию</a>
  ${header}
- <main id="portfolio" class="cr-wrap">${missing?'<div class="pf-error"><h1>Кейс не найден</h1><a href="/cases" class="pf-link">Вернуться к проектам</a></div>':c?story(c,next):index(items)}${call}</main>
+ <main id="portfolio" class="cr-wrap">${missing?'<div class="pf-error"><h1>Кейс не найден</h1><a href="/cases" class="pf-link">Вернуться к проектам</a></div>':c?story(c,next):index(items)}${call(c)}</main>
  ${footer}
  ${preview?'':'<script src="/assets/public-data.js" defer></script><script src="/site-shell.js" defer></script><script src="/assets/portfolio.js" defer></script>'}
  </body></html>`;
 }
 export function sitemap(items){
-  const urls=['/','/services','/templates','/templates/clean/','/cases',...items.map(path)];
+  const urls=['/','/studio','/services','/templates','/templates/clean/','/cases',...items.map(path)];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+esc(root+u)+'</loc></url>').join('\n')+'\n</urlset>';
 }

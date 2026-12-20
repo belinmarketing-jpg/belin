@@ -38,3 +38,24 @@
   }
   window.BELIN_PUBLIC_DATA?.then(data => document.dispatchEvent(new CustomEvent('belin:data',{detail:data}))).catch(()=>{});
 })();
+
+// Local conversion signals only. The optional analytics adapter must not receive form data.
+(() => {
+  const track = action => document.dispatchEvent(new CustomEvent('belin:goal',{detail:{action}}));
+  if(document.querySelector('.pf-story'))track('case_view');
+  document.addEventListener('belin:case',()=>track('case_view'));
+  document.addEventListener('belin:submitted',()=>track('lead_success'));
+  document.addEventListener('toggle',event=>{
+    if(event.target.matches?.('details.rate[open]'))track('service_open');
+  },true);
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a[href]');
+    if(!a)return;
+    if(a.protocol==='tel:')track('phone_click');
+    else if(a.protocol==='mailto:')track('email_click');
+    else if(a.hostname==='t.me'||a.protocol==='tg:')track('telegram_click');
+    else if(a.origin===location.origin && /^\/templates\/[^/]+\/demo\/?$/.test(a.pathname))track('template_demo_click');
+  });
+  const form=document.querySelector('#lead-form');
+  form?.addEventListener('input',()=>track('enquiry_start'),{once:true});
+})();

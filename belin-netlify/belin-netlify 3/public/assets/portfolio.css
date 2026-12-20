@@ -262,7 +262,8 @@ body:has(.pf-lightbox[open]){overflow:hidden}
  :is(#portfolio,.reader-content) .pf-intro>p{font-size:15px}
  .pf-intro .pf-label{display:none}
  .pf-filters{margin-top:16px}
- .pf-select{margin-right:auto;max-width:53%}
+ .pf-filters>div{display:flex;flex:0 0 100%;gap:0 14px}
+ .pf-select{margin-right:auto;max-width:calc(100% - 132px)}
  .pf-select select{max-width:100%;text-overflow:ellipsis;padding-right:24px;padding-left:0}
  .pf-select svg{right:4px}
  .pf-options{position:relative;margin:-52px 0 0 auto;width:fit-content}

@@ -144,7 +144,7 @@ function openEditor(id) {
     const features = Array.isArray(row.features) ? row.features.join('\n') : '';
     fields = [field('Название шаблона','title',row.title||''),field('Ниша / категория','category',row.category||''),field('Краткое описание','description',row.description||'','textarea',true),field('Цена','price',row.price||''),field('Скриншот (HTTPS URL)','image',row.image||''),field('Загрузить превью','imageUpload','','file'),field('Ссылка на живое демо (HTTPS)','demo_url',row.demo_url||''),field('Что входит (по строкам)','featuresText',features,'textarea',true),field('Порядок','sort',row.sort||0,'number'),field('Опубликовать','published',id?row.published:true,'checkbox')];
   } else {
-    fields = [field('Имя','name',row.name||''),field('Должность / компания','role',row.role||''),field('Текст отзыва','body',row.body||'','textarea',true),field('Опубликовать','published',id?row.published:true,'checkbox')];
+    fields = [field('Имя','name',row.name||''),field('Должность · компания. Для привязки кейса добавьте в конце | /cases/slug','role',row.role||'','text',true),field('Текст отзыва','body',row.body||'','textarea',true),field('Публикация текста и подписи согласована с автором','published',id?row.published:false,'checkbox',true)];
   }
   $('#editor-fields').innerHTML = fields.join('');
   $('#modal').classList.remove('hidden');

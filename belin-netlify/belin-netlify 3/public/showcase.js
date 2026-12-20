@@ -1,3 +1,4 @@
+import {serviceDisplay} from './assets/service-display.mjs';
 import {mergeTemplates,escapeHTML as esc,safeURL,enquiryURL} from './assets/storefront.mjs';
 const get=id=>document.getElementById(id);
 const service=!!get('catalog-grid');
@@ -10,13 +11,13 @@ const query=new URLSearchParams(location.search);
 const text=(el,selector)=>el.querySelector(selector)?.textContent.trim();
 const fallback=[...grid.children].map(el=>service?
  {category:text(el,'.catalog-card-top span'),title:text(el,'h3'),description:text(el,'p'),price:text(el,'strong')}:
- {category:text(el,'small'),title:text(el,'h3'),description:text(el,'p'),price:text(el,'.template-price'),image:el.querySelector('img')?.getAttribute('src'),details_url:el.querySelector('[data-template-details]')?.getAttribute('href'),demo_url:el.querySelector('[target=_blank]')?.getAttribute('href')});
+ {category:text(el,'small'),title:text(el,'h2'),description:text(el,'p'),price:text(el,'.template-price'),image:el.querySelector('img')?.getAttribute('src'),details_url:el.querySelector('[data-template-details]')?.getAttribute('href'),demo_url:el.querySelector('[target=_blank]')?.getAttribute('href')});
 let rows=service?fallback:mergeTemplates(fallback), category=query.get('category')||'',limit=12, offline=false;
 search.value=query.get('q')||'';
 function product(x) {
  const details=safeURL(x.details_url),demo=safeURL(x.demo_url),src=safeURL(x.preview_base?x.preview_base+'desktop.webp':x.image);
  const img=src?`<img src="${esc(src)}" width="1000" height="650" alt="${esc(x.title)}" loading="lazy">`:'';
- return `<article class="template-card"><div class="template-preview">${details?`<a data-template-details href="${esc(details)}" aria-label="Открыть шаблон ${esc(x.title)}">${img}</a>`:img}</div><div class="template-body"><small>${esc(x.category)}</small><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><div class="template-price">${esc(x.price||'По запросу')}</div><div class="template-actions">
+ return `<article class="template-card"><div class="template-preview">${details?`<a data-template-details href="${esc(details)}" aria-label="Открыть шаблон ${esc(x.title)}">${img}</a>`:img}</div><div class="template-body"><small>${esc(x.category)}</small><h2>${esc(x.title)}</h2><p>${esc(x.description)}</p><div class="template-price">${esc(x.price||'По запросу')}</div><div class="template-actions">
  ${details&&details!==demo?`<a data-template-details href="${esc(details)}">Подробнее</a>`:''}
  ${demo?`<a href="${esc(demo)}" target="_blank" rel="noopener noreferrer">Открыть демо ↗</a>`:''}<a class="buy" href="${esc(enquiryURL('template',x.title))}">Заказать ↗</a></div></div></article>`;
 }
@@ -28,11 +29,11 @@ function render(reset=true){
   const prices=new Map(rows.map(x=>[x.title,x.price]));
   for(const node of document.querySelectorAll('#direction-grid [data-price]')){
     const name=node.previousElementSibling.textContent;
-    if(prices.has(name))node.textContent=prices.get(name)||'По запросу';
+    node.textContent=prices.get(name)||'По запросу';
   }
   const names=['Лендинг на Tilda','Продающий лендинг на Tilda','Креативный лендинг на Tilda'];
   document.querySelectorAll('.tilda article strong').forEach((node,i)=>{
-    if(prices.has(names[i]))node.textContent=prices.get(names[i])||'По запросу';
+    node.textContent=prices.get(names[i])||'По запросу';
   });
  }
  const q=search.value.toLocaleLowerCase('ru').trim();
@@ -43,7 +44,10 @@ function render(reset=true){
  }
  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.cat===category));
  const total=get('direction-count');if(total)total.textContent=String(rows.length);
- const results=rows.filter(x=>(!category||(x.category||'Другое')===category)&&(!q||[x.title,x.category,x.description].join(' ').toLocaleLowerCase('ru').includes(q)));
+ const matches=rows.filter(x=>(!category||(x.category||'Другое')===category)&&(!q||[x.title,x.category,x.description].join(' ').toLocaleLowerCase('ru').includes(q)));
+ // A title match should always precede incidental mentions in descriptions.
+ const byName=x=>x.title.toLocaleLowerCase('ru').includes(q);
+ const results=q?[...matches.filter(byName),...matches.filter(x=>!byName(x))]:matches;
  count.textContent=(offline?'Показана последняя сохранённая версия. ':'')+(service?'Найдено услуг: '+results.length:(!results.length||q||category?'Найдено сайтов: '+results.length:''));
  const shown=service?results.slice(0,limit):results;
  if(more)more.hidden=shown.length>=results.length;
@@ -64,7 +68,7 @@ window.BELIN_PUBLIC_DATA.then(data=>{
  const list=data[service?'services':'templates'];
  if(!Array.isArray(list))throw Error();
  const live=list.filter(x=>x.published!==false);
- rows=service?live:mergeTemplates(live);
+ rows=service?live.map(serviceDisplay):mergeTemplates(live);
  const expanded=[...grid.querySelectorAll('details[open] strong')].map(e=>e.textContent);
  render(false);
  for(const d of grid.querySelectorAll('details'))if(expanded.includes(text(d,'strong')))d.open=true;
