@@ -1,4 +1,3 @@
-import {publishedService,storePublishedPrice} from '../../lib/catalog-prices.mjs';
 import {readPortfolio,savePortfolio,normalize,summaries} from '../../lib/portfolio.mjs';
 import {html as portfolioPreview} from '../../lib/portfolio-html.mjs';
 
@@ -158,7 +157,7 @@ export const handler = async (event) => {
         settings,
         projects: summaries(projects.visible),
         testimonials,
-        services: services.map(row=>publishedService(row)),
+        services,
         templates,
         leadConfig,
       }, 200, 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
@@ -224,7 +223,7 @@ export const handler = async (event) => {
         projects: projects.entries,
         portfolioVersion: projects.version,
         testimonials,
-        services: services.map(row=>publishedService(row,true)),
+        services,
         templates,
         settings: Object.fromEntries(
           (settingsResult.data || []).map((item) => [
@@ -360,10 +359,6 @@ export const handler = async (event) => {
         return json({ ok: true });
       }
 
-      if (method==='PUT' && table==='services' && id && body.syncPublishedPrice===true) {
-        const saved=await storePublishedPrice(db,Number(id),body.price);
-        return saved ? json({ok:true}) : fail('Услуга уже изменилась. Обновите список.',409);
-      }
 
       // Создание или редактирование
 

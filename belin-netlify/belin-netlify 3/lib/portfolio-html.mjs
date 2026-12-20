@@ -1,12 +1,12 @@
 import {shiftDemo} from './shift-demo.mjs';
-import {workArt} from '../public/assets/work-art.mjs';
+import {workArt,dimensions} from '../public/assets/work-art.mjs';
 import {header,footer} from './chrome.mjs';
 const root='https://belin.su', logo='/assets/belin-logo-dark.svg';
 const esc=v=>String(v??'').replace(/[<>"'&]/g,s=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[s]));
 const arrow='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg>';
 const chevron='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg>';
 const tags=c=>`<ul class="pf-tags">${c.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
-const media=(src,alt,first=false,cls='')=>src?`<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" ${first?'loading="eager"':'loading="lazy"'} decoding="async">`:'';
+const media=(src,alt,first=false,cls='')=>src?`<img class="${cls}" src="${esc(src)}"${dimensions(src)} alt="${esc(alt)}" ${first?'loading="eager"':'loading="lazy"'} decoding="async">`:'';
 const path=c=>'/cases/'+c.slug;
 const absolute=s=>new URL(s||logo,root).href;
 const count=n=>n+' '+(n%100>=11&&n%100<=14?'проектов':n%10===1?'проект':n%10>=2&&n%10<=4?'проекта':'проектов');
@@ -70,6 +70,25 @@ function block(b){
 const cabinets=`<div class="ms-opens" hidden>
       <a href="/cases/warehouse-saas#worker" data-prototype="worker" aria-haspopup="dialog">Кабинет кладовщика ${arrow}</a>
       <a href="/cases/warehouse-saas#lead" data-prototype="lead" aria-haspopup="dialog">Кабинет бригадира ${arrow}</a></div>`;
+const linksByProject=new Map([
+ ['inzheks',['Интернет-магазин на WordPress и WooCommerce','Состав работ и стоимость магазина','Интернет-магазин на WordPress']],
+ ['people',['Логотип и фирменный стиль','Сравнить пакеты брендинга',null,'brand']],
+ ['warehouse-saas',['Веб-сервис с личными кабинетами','Условия индивидуальной разработки','CUSTOM']],
+ ['tehsnabstroy',['Сайт поставщика','Сравнить варианты корпоративного сайта',null,'sites']],
+ ['kadro',['Сайт для агентства','Сравнить варианты лендинга',null,'tilda']],
+ ['kris-clean',['Сайт клининговой компании','Посмотреть готовый сайт Clean',null,null,'/templates/clean/']],
+ ['clean',['Готовый сайт с калькулятором','Стоимость запуска и сопровождения Clean',null,null,'/templates/clean/']],
+ ['rosa',['Интернет-магазин для цветочной студии','Посмотреть шаблон и демонстрацию','РОСА',null,'/templates?q=РОСА#template-catalog']],
+ ['sloy',['Сайт мебельной мастерской','Посмотреть шаблон и демонстрацию','СЛОЙ',null,'/templates?q=СЛОЙ#template-catalog']],
+ ['belin-platform',['Готовые сайты','Сравнить шаблоны для разных задач',null,null,'/templates']]
+]);
+function projectService(slug){
+ const info=linksByProject.get(slug);
+ if(!info)return '';
+ const [label,action,q,compare,target]=info;
+ const url=target||(compare?'/services?compare='+compare+'#solutions':'/services?'+new URLSearchParams({q})+'#catalog');
+ return '<aside class="pf-related" aria-label="Связанная услуга"><span>'+esc(label)+'</span><a class="pf-link" href="'+esc(url)+'">'+esc(action)+' '+arrow+'</a></aside>';
+}
 function story(c,next){
   return `<article class="pf-story"><a class="pf-return" href="/cases">${arrow} Все кейсы</a>
     <div class="pf-heading"><div><p class="pf-label">${esc(c.kind)} / ${esc(c.categories.join(' · '))}</p><h1>${esc(c.client||c.title)}</h1>${c.slug==='warehouse-saas'?cabinets:''}</div>
@@ -78,6 +97,7 @@ function story(c,next){
     ${c.theme==='tss'?'<p class="pf-note">На мониторе — архив 2025 года. На телефоне — отдельная концепция обновления.</p>':''}
     <div class="pf-body">${c.blocks.map((b,i)=>block(b)+(i===0&&c.slug==='warehouse-saas'?shiftDemo:'')).join('')}
     ${c.result||c.url?`<section class="pf-row pf-final"><h2>Результат</h2><div><p>${esc(c.result)}</p>${c.url?`<a class="pf-link" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${c.kind==='Демо'?'Открыть демо':'Перейти на сайт'} ${arrow}</a>`:''}</div></section>`:''}</div>
+    ${projectService(c.slug)}
     </article>
     ${next?`<a class="pf-next" href="${esc(path(next))}"><div><p class="pf-label">Следующий проект</p><h2>${esc(next.client)} ${arrow}</h2><p>${esc(next.title)}</p></div>${workArt(next)}</a>`:''}
     <dialog class="pf-lightbox" aria-label="Просмотр изображения"><form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form><img alt=""><p></p></dialog>`;

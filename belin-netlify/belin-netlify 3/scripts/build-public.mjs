@@ -1,3 +1,4 @@
+import {measureAssets} from './measure-assets.mjs';
 import {offerData,comparisonHTML} from '../public/assets/service-comparison.mjs';
 import {serviceDisplay} from '../public/assets/service-display.mjs';
 import {studio} from '../lib/studio.mjs';
@@ -6,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 import {parseHTML} from 'linkedom';
 import {escapeHTML as esc,mergeTemplates,enquiryURL,safeURL} from '../public/assets/storefront.mjs';
+const measured=await measureAssets();
 const root=new URL('../',import.meta.url), file=p=>new URL(p,root);
 let catalog=JSON.parse(await readFile(file('data/public-catalog.json'),'utf8'));
 // Refresh public catalog on hosted builds. Keep the reviewed fallback if an upstream outage occurs.
@@ -62,6 +64,13 @@ for(const [path,url,title,description,style] of pages){
  for(const old of document.head.querySelectorAll('script[type="application/ld+json"]'))old.remove();const ld=document.createElement('script');ld.type='application/ld+json';ld.setAttribute('data-belin-seo','');ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');document.head.append(ld);
  // Public navigation works for crawlers and clients without JavaScript, too.
  const header=document.querySelector('[data-site-header]');if(header&&!header.querySelector('a'))header.innerHTML='<div class="shell-bar"><a class="belin-brand shell-logo" href="/" aria-label="BELIN — главная"><img class="belin-brand-full" src="/assets/belin-logo-dark.svg" width="132" height="47" alt="BELIN"></a><nav class="seo-navigation" aria-label="Навигация"><a href="/services">Услуги</a><a href="/templates">Шаблоны</a><a href="/#contacts">Контакты</a><a href="/dashboard/">Кабинет</a></nav></div>';
+ for(const img of document.querySelectorAll('img[src]')){
+   const pair=measured[img.getAttribute('src')];
+   if(!Array.isArray(pair)||img.hasAttribute('width')&&img.hasAttribute('height'))continue;
+   img.setAttribute('width',String(pair[0]));
+   img.setAttribute('height',String(pair[1]));
+   if(img.closest('.studio-sign, .product-pair, .clean-screen'))img.style.height='auto';
+ }
  await writeFile(file('public/'+path),'<!doctype html>'+document.documentElement.outerHTML.replace(/^<!doctype html>/i,''));
 }
 console.log(`SEO HTML ready: ${services.length} services, ${templates.length} templates, ${pages.length} pages`);

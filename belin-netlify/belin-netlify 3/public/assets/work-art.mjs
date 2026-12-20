@@ -1,8 +1,13 @@
 // The same art direction for editorial cards and server-rendered case pages.
+import {sizes} from './image-sizes.mjs';
+export function dimensions(src){
+ const pair=Object.hasOwn(sizes,src)?sizes[src]:null;
+ return pair?' width="'+pair[0]+'" height="'+pair[1]+'"':'';
+}
 const escape=s=>String(s??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
 export function workArt(c,first=false){
  const key=escape(c.slug);
- const img=(src,cls,alt='')=>`<img class="${cls}" alt="${escape(alt)}" src="${escape(src)}" loading="${first?'eager':'lazy'}" decoding="async">`;
+ const img=(src,cls,alt='')=>`<img class="${cls}" alt="${escape(alt)}" src="${escape(src)}"${dimensions(src)} loading="${first?'eager':'lazy'}" decoding="async">`;
  const main=img(c.cover||c.image,'work-main',c.alt);
  const phone=c.mobile?img(c.mobile,'work-mob'):'';
  const extra=(asset,cls='work-inset')=>img('/assets/cases/'+asset,cls);

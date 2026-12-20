@@ -5,7 +5,6 @@ import catalog from '../data/public-catalog.json' with {type:'json'};
 import feed from '../public/catalog.json' with {type:'json'};
 import {serviceDisplay} from '../public/assets/service-display.mjs';
 import {offerData,comparisonHTML,planCards} from '../public/assets/service-comparison.mjs';
-import {publishedService,storePublishedPrice} from '../lib/catalog-prices.mjs';
 
 const rows=catalog.services.map(serviceDisplay);
 const replace=(id,change)=>rows.map(x=>x.id===id?{...x,...change}:x);
@@ -22,47 +21,13 @@ const original={
   46:["154 000 ₽","135 000 ₽"],
   52:["65 000 ₽ / мес","57 000 ₽ / мес"]
 };
-const oldRow=id=>({...catalog.services.find(x=>x.id===id),price:original[id][0],created_at:'2026-10-10T18:40:34.9987+00:00'});
-
-test('Reviewed prices cover only the eleven exact source records and never increase',()=>{
+test('The approved rates are stored in the catalogue',()=>{
   const values=s=>s.split('₽')[0].split(' — ').map(n=>Number(n.replace(/\D/g,'')));
   for(const [key,[prev,next]] of Object.entries(original)){
-    const id=Number(key),old=oldRow(id);
     assert.ok(values(prev).every(n=>n>values(next)[0]));
-    assert.deepEqual(publishedService(old),{...old,price:next});
-    assert.equal(publishedService(old,true).storedPrice,prev);
-    for(const patch of [{price:next},{price:'100 ₽'},{price_note:'особые условия'},{title:'Другое'},{category:'Другое'},{published:false},{created_at:''}]){
-      const changed={...old,...patch};
-      assert.equal(publishedService(changed),changed);
-    }
+    assert.equal(catalog.services.find(x=>x.id===Number(key)).price,next);
   }
   assert.equal(Object.keys(original).length,11);
-  for(const row of catalog.services)assert.equal(publishedService(row),row);
-});
-
-test('Admin sync only changes the exact old price, a racing edit is preserved',async()=>{
-  let originalRow=oldRow(41);
-  const db={from(table){
-    assert.equal(table,'services');
-    const clauses=[];
-    return {
-      update(changes){assert.deepEqual(changes,{price:'44 000 ₽'});this.changes=changes;return this},
-      eq(k,v){clauses.push([k,v]);return this},
-      select(fields){assert.equal(fields,'id,price');return this},
-      async maybeSingle(){
-        if (!clauses.every(([k,v])=>originalRow[k]===v))return {data:null};
-        originalRow={...originalRow,...this.changes};return {data:originalRow};
-      }
-    };
-  }};
-  assert.equal(await storePublishedPrice(db,41,'100 ₽'),false);
-  assert.equal(await storePublishedPrice(db,71,'44 000 ₽'),false);
-  assert.equal(await storePublishedPrice(db,41,'44 000 ₽'),true);
-  assert.deepEqual(originalRow,{...oldRow(41),price:'44 000 ₽'});
-  assert.equal(await storePublishedPrice(db,41,'44 000 ₽'),false);
-  originalRow={...oldRow(41),price:'40 000 ₽'};
-  assert.equal(await storePublishedPrice(db,41,'44 000 ₽'),false);
-  assert.equal(originalRow.price,'40 000 ₽');
 });
 
 test('Export uses current public services and price formatting',()=>{
