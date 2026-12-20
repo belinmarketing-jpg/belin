@@ -64,6 +64,12 @@ for(const [path,url,title,description,style] of pages){
  for(const old of document.head.querySelectorAll('script[type="application/ld+json"]'))old.remove();const ld=document.createElement('script');ld.type='application/ld+json';ld.setAttribute('data-belin-seo','');ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');document.head.append(ld);
  // Public navigation works for crawlers and clients without JavaScript, too.
  const header=document.querySelector('[data-site-header]');if(header&&!header.querySelector('a'))header.innerHTML='<div class="shell-bar"><a class="belin-brand shell-logo" href="/" aria-label="BELIN — главная"><img class="belin-brand-full" src="/assets/belin-logo-dark.svg" width="132" height="47" alt="BELIN"></a><nav class="seo-navigation" aria-label="Навигация"><a href="/services">Услуги</a><a href="/templates">Шаблоны</a><a href="/#contacts">Контакты</a><a href="/dashboard/">Кабинет</a></nav></div>';
+ for(const nav of document.querySelectorAll('header nav, footer nav')){
+   const after=nav.querySelector('a[href="/studio"]');
+   if(after&&!nav.querySelector('a[href="/blog"]')){
+     const link=document.createElement('a'); link.href='/blog'; link.textContent='Журнал'; after.after(link);
+   }
+ }
  for(const img of document.querySelectorAll('img[src]')){
    const pair=measured[img.getAttribute('src')];
    if(!Array.isArray(pair)||img.hasAttribute('width')&&img.hasAttribute('height'))continue;

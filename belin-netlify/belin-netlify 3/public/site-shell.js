@@ -13,7 +13,7 @@
   };
   const preview=document.createElement('img');
   preview.className='menu-preview';preview.alt='';menu.append(preview);
-  const pictures=['/assets/cases/people-team.webp','/assets/cases/kadro-desktop.jpg','/assets/clean-preview-desktop.webp','/assets/studio-form-480.webp','/assets/cases/platform-editor.webp'];
+  const pictures=['/assets/cases/people-team.webp','/assets/cases/kadro-desktop.jpg','/assets/clean-preview-desktop.webp','/assets/studio-form-480.webp','/assets/journal/budget-720.webp','/assets/cases/platform-editor.webp'];
   menu.querySelectorAll('a').forEach((a,i)=>{
     const update=()=>{if(head.classList.contains('expanded')&&!compact.matches)preview.src=pictures[i]||pictures[0]};
     a.addEventListener('focus',update);a.addEventListener('pointerenter',update);

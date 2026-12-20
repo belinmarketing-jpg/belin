@@ -1,6 +1,6 @@
 const $ = (q) => document.querySelector(q);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const names = {leads:'Заявки',projects:'Кейсы',testimonials:'Отзывы',services:'Услуги',templates:'Шаблоны',settings:'Настройки',privacy:'Политика'};
+const names = {leads:'Заявки',projects:'Кейсы',journal:'BELIN Journal',testimonials:'Отзывы',services:'Услуги',templates:'Шаблоны',settings:'Настройки',privacy:'Политика'};
 let state = null, tab = 'leads', editing = null, supabase = null, session = null;
 function flash(message) { $('#feedback').textContent = message; setTimeout(() => $('#feedback').textContent = '', 5000); }
 async function initAuth() {
@@ -65,6 +65,10 @@ function render() {
   if (!state) return;
   $('#page-title').textContent = names[tab];
   const box = $('#content');
+  if(tab==='journal'){
+    window.belinJournalAdmin({box,api,esc,flash,uploadImage});
+    return;
+  }
   if (tab==='projects') {
     window.belinPortfolioAdmin({box,rows:state.projects,version:state.portfolioVersion,api,reload,flash,esc});
     return;

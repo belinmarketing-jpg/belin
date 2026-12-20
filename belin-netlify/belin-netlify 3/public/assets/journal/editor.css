@@ -1,0 +1,35 @@
+.editor-list,.je{overflow-wrap:anywhere;min-width:0}
+.editor-list .item-head,.editor-list .item-actions,.je .item-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.editor-list .item-head>div{min-width:0}
+.editor-list a.btn{text-decoration:none}
+.je,.je-preview{color:#f3f6fe;background:#101b2b;border:1px solid #405470;border-radius:14px;width:min(940px,96vw);max-width:96vw;padding:0;max-height:94dvh;color-scheme:dark}
+body:has(.je[open]){overflow:hidden}
+.je::backdrop,.je-preview::backdrop{background:#010a18c9}
+.je-preview{width:min(1520px,96vw)}
+.je-preview[open]{display:flex;flex-direction:column;height:94dvh}
+.je-preview iframe{flex:1;display:block;width:100%;border:0;background:#fff}
+.je-top,.je-bottom{position:sticky;z-index:2;background:#101b2b;padding:15px 24px}
+.je-top{top:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2e435e;gap:12px}
+.je-top h2,.je-bottom p{margin:0}
+.je-body{padding:10px 24px}
+.je-body [hidden]{display:none}
+.je-body .field{margin:8px 0}
+.je-body .notice{font-size:14px;color:#b8c5d6}
+.je-format{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.je-format button{background:#263f63;color:#fff;padding:9px 12px;border:0;border-radius:6px;cursor:pointer}
+.je-format button:hover{background:#2555ed}
+.je textarea.je-text{font:16px/1.6 Onest,Arial,sans-serif;resize:vertical;min-height:280px;width:100%;color:#eaf1ff;background:#081324;border:1px solid #354969;padding:16px;border-radius:9px}
+.je summary{padding:14px 0;cursor:pointer}
+.je-bottom{bottom:0;border-top:1px solid #2e435e}
+.je-bottom p:not(:empty){padding-bottom:10px;color:#cddffc}
+.je-bottom .item-actions{justify-content:flex-end}
+@media(max-width:680px){
+ .je-top,.je-bottom,.je-body{padding:12px}
+ .je .btn,.je-preview .btn{font-size:13px;padding:10px}
+ .je-top h2{font-size:17px}
+ .je .fields{display:block}
+ .je .field input,.je .field textarea,.je .field select{font-size:16px}
+ .je-bottom .item-actions{gap:6px}
+ .je-bottom button{flex:auto}
+ .je-bottom p{font-size:13px}
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3962" height="760" viewBox="140 32 3962 760" role="img" aria-labelledby="title"><title id="title">belin. journal</title>
+
+<path id="b"  fill="#151515" fill-rule="evenodd" d="M388 220 H420 A192 192 0 1 1 228 412 V380 H294 V412 A126 126 0 1 0 420 286 H388 Z"/>
+<path id="e" transform="translate(-48 0)" fill="#151515" fill-rule="evenodd" d="M1084 443 H750 C765 501 815 538 884 538 C936 538 977 514 1002 476 H1074 C1039 555 972 604 884 604 C768 604 684 521 684 410 C684 299 768 216 884 216 C1002 216 1084 304 1084 420 Z M750 377 H1018 C1003 320 952 282 884 282 C816 282 765 320 750 377 Z"/>
+<path id="l" transform="translate(-48 0)" fill="#151515" fill-rule="evenodd" d="M1112 68 H1178 V600 H1112 Z"/>
+<path id="i-dot" transform="translate(-48 0)" fill="#151515" fill-rule="evenodd" d="M1287 160 A44 44 0 1 1 1199 160 A44 44 0 1 1 1287 160 Z"/>
+<path id="i" transform="translate(-48 0)" fill="#151515" fill-rule="evenodd" d="M1210 224 H1276 V600 H1210 Z"/>
+<path id="n" transform="translate(-48 0)" fill="#151515" fill-rule="evenodd" d="M1304 600 V416 C1304 298 1388 216 1512 216 C1636 216 1720 298 1720 416 V600 H1654 V416 C1654 333 1599 282 1512 282 C1425 282 1370 333 1370 416 V600 Z"/>
+<path id="b-accent"  fill="#0055FF" fill-rule="evenodd" d="M171 103 L433 365 V485 L171 223 Z"/>
+<path id="period" transform="translate(-48 0)" fill="#0055FF" fill-rule="evenodd" d="M1752 512 H1840 V600 H1752 Z"/>
+<!-- Journal shares the 66-unit stem, 44-unit dot and circular counters of the studio mark. -->
+<g fill="#0055ff" fill-rule="evenodd">
+  <circle cx="1985" cy="160" r="44"/>
+  <path d="M1952 224 H2018 V581 C2018 697 1951 758 1833 758 V692 C1916 692 1952 656 1952 581 Z"/>
+  <path d="M2434 410 A194 194 0 1 1 2046 410 A194 194 0 1 1 2434 410 Z M2368 410 A128 128 0 1 0 2112 410 A128 128 0 1 0 2368 410 Z"/>
+  <path d="M2462 224 H2528 V406 C2528 489 2583 540 2670 540 C2757 540 2812 489 2812 406 V224 H2878 V406 C2878 524 2794 606 2670 606 C2546 606 2462 524 2462 406 Z"/>
+  <path d="M2910 600 V412 C2910 293 2993 216 3112 216 V282 C3028 282 2976 332 2976 412 V600 Z"/>
+  <path d="M3140 600 V416 C3140 298 3224 216 3348 216 C3472 216 3556 298 3556 416 V600 H3490 V416 C3490 333 3435 282 3348 282 C3261 282 3206 333 3206 416 V600 Z"/>
+  <path d="M3972 410 V600 H3906 V553 C3874 586 3826 604 3778 604 A194 194 0 1 1 3972 410 Z M3906 410 A128 128 0 1 0 3650 410 A128 128 0 1 0 3906 410 Z"/>
+  <path d="M4004 68 H4070 V600 H4004 Z"/>
+</g></svg>

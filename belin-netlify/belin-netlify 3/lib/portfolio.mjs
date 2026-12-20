@@ -1,3 +1,4 @@
+import {journalRow} from './journal.mjs';
 import {randomUUID} from 'node:crypto';
 import catalog from '../data/cases.mjs';
 import outlines from '../data/case-outlines.json' with {type:'json'};
@@ -93,7 +94,7 @@ export function collection(rows){
     }
     map.set(d.id,{kind:'',sort:1000+index*10,categories:[],tags:[],blocks:[],slug:'',...d,published:false});
   }
-  for(const row of rows)if(Number(row.id)!==journalId){
+  for(const row of rows)if(Number(row.id)!==journalId&&Number(row.id)!==journalRow){
     const c=legacy(row);map.set(c.id,c);
   }
   for(const [id,value] of Object.entries(changes)){
@@ -112,7 +113,7 @@ export function collection(rows){
   return {version:journal?.sort||0,changes,entries,visible};
 }
 export async function readPortfolio(db){
-  const {data,error}=await db.from('projects').select('id,title,category,description,image,url,sort,published').order('id');
+  const {data,error}=await db.from('projects').select('id,title,category,description,image,url,sort,published').neq('id',journalRow).order('id');
   if(error)throw error;
   return collection(data||[]);
 }

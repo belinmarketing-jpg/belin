@@ -1,3 +1,5 @@
+import {readJournal,writeJournal,topics,normalizeArticle} from '../../lib/journal.mjs';
+import {journalHTML} from '../../lib/journal-html.mjs';
 import {readPortfolio,savePortfolio,normalize,summaries} from '../../lib/portfolio.mjs';
 import {html as portfolioPreview} from '../../lib/portfolio-html.mjs';
 
@@ -188,6 +190,18 @@ export const handler = async (event) => {
       );
     }
 
+    if(method==='GET' && path==='admin/journal'){
+      const {entries,version}=await readJournal(db);
+      return json({entries,version,topics});
+    }
+    if(method==='POST' && path==='admin/journal/preview'){
+      const item=normalizeArticle(parse(event).item);
+      const today=new Date().toISOString().slice(0,10);
+      return json({html:journalHTML([], '', {...item,slug:item.slug||'preview',publishedAt:today,updatedAt:today})});
+    }
+    if(method==='POST' && path==='admin/journal'){
+      return json(await writeJournal(db,parse(event)));
+    }
     if (method === 'POST' && path === 'admin/cases/preview') {
       return json({html:portfolioPreview([], '', normalize(parse(event).item || {}, 'preview', true))});
     }
@@ -588,6 +602,7 @@ export const handler = async (event) => {
 
     return fail('Маршрут не найден', 404);
   } catch (error) {
+    if(error.journalStatus)return fail(error.message,error.journalStatus);
     if(error.caseStatus)return fail(error.message,error.caseStatus);
     console.error('belin api error:', error.code || error.name);
 

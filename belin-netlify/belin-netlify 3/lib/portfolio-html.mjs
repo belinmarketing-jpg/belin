@@ -134,7 +134,7 @@ export function html(items,slug='',preview){
  ${preview?'':'<script src="/assets/public-data.js" defer></script><script src="/site-shell.js" defer></script><script src="/assets/portfolio.js" defer></script>'}
  </body></html>`;
 }
-export function sitemap(items){
-  const urls=['/','/studio','/services','/templates','/templates/clean/','/cases',...items.map(path)];
+export function sitemap(items,articles=[]){
+  const urls=['/','/studio','/services','/templates','/templates/clean/','/cases',...items.map(path),'/blog',...articles.map(a=>'/blog/'+a.slug)];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+esc(root+u)+'</loc></url>').join('\n')+'\n</urlset>';
 }

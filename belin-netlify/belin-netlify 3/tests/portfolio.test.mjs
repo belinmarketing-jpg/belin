@@ -66,7 +66,7 @@ test('real projects schema supports guarded revisions, add, publish, reorder, un
  const sql=async(q,args=[])=>({data:(await pg.query(q,args)).rows.map(r=>({...r,id:Number(r.id)}))});
  const db={from(table){
    assert.equal(table,'projects');return {
-     select:()=>({order:()=>sql('select * from projects order by id')}),
+     select:()=>({neq:(field,id)=>{assert.equal(field,'id');return {order:()=>sql('select * from projects where id<>$1 order by id',[id])}}}),
      insert:r=>({select:()=>sql('insert into projects(id,title,description,sort,published) values ($1,$2,$3,$4,$5) returning id',[r.id,r.title,r.description,r.sort,r.published])}),
      update(r){
        const filters=[];

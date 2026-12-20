@@ -9,6 +9,24 @@
 [functions]
   node_bundler = "esbuild"
 [[redirects]]
+  from = "/journal"
+  to = "/blog"
+  status = 301
+[[redirects]]
+  from = "/journal/*"
+  to = "/blog/:splat"
+  status = 301
+[[redirects]]
+  from = "/blog"
+  to = "/.netlify/functions/journal"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/blog/*"
+  to = "/.netlify/functions/journal/:splat"
+  status = 200
+  force = true
+[[redirects]]
   from = "/cases/belin-merch"
   to = "/cases"
   status = 301
