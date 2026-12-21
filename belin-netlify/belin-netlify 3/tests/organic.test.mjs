@@ -13,7 +13,7 @@ import catalog from '../data/public-catalog.json' with {type:'json'};
 const {visible}=collection([]);
 const base=new URL('../public/',import.meta.url);
 test('The browser receives dimensions for bundled images including lazy galleries',async()=>{
- const pages=await Promise.all(['index','services','templates','templates/clean/index','studio'].map(n=>readFile(new URL(n+'.html',base),'utf8')));
+ const pages=await Promise.all(['index','services','services/ecommerce','templates','templates/clean/index','studio'].map(n=>readFile(new URL(n+'.html',base),'utf8')));
  for(const slug of ['',...visible.map(c=>c.slug)])pages.push(html(visible,slug));
  pages.push(summaries(visible).filter(c=>c.featured).map(c=>workArt(c)).join(''));
  const sizes=new Map();
@@ -42,7 +42,8 @@ test('Contextual links are useful with scripts disabled and target available off
    count++;
    const target=new URL(a.getAttribute('href'),'https://belin.su');
    assert.equal(target.origin,'https://belin.su');
-   assert(['/services','/templates','/templates/clean/'].includes(target.pathname));
+   if(c.slug==='inzheks')assert.equal(target.pathname,'/services/ecommerce');
+   else assert(['/services','/templates','/templates/clean/'].includes(target.pathname));
    assert.ok(a.textContent.trim().length>12);
    const term=target.searchParams.get('q');
    const group=target.searchParams.get('compare');

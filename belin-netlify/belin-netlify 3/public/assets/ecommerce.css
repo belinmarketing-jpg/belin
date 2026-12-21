@@ -1,0 +1,112 @@
+/* Store development. Typographic scale, navigation and enquiry belong to BELIN. */
+.shop{--copy:clamp(16px,1.3vw,21px)}
+.shop h2{font-size:clamp(38px,4.6vw,80px);line-height:1.07}
+.shop h3{line-height:1.17}
+.shop-crumb,.shop-actions,.shop-extra,.case-choices{display:flex;align-items:center;flex-wrap:wrap}
+.shop-crumb{gap:9px 14px;padding-top:clamp(24px,2.4vw,48px);font-size:14px;color:var(--mute)}
+.shop-crumb a:after{content:"/";color:#afb6c4;margin-left:14px}
+.shop-crumb a:hover,.shop-actions .stroke:hover,.shop-extra a:hover,.shop-reading a:hover,.shop-case .stroke,.shop-faq p a{color:var(--blue)}
+.shop-lead{display:grid;grid-template-columns:58% 42%;align-items:center;padding:clamp(18px,2vw,40px) 0 clamp(42px,4vw,78px)}
+.shop-lead h1{font-size:clamp(40px,5.25vw,96px);line-height:1.06;font-weight:595}
+.shop-lead img{width:100%;height:auto;max-height:680px;object-fit:contain}
+.shop-lead p{font-size:clamp(17px,1.5vw,25px);max-width:29em;margin:1.15em 6% 1.12em 0;line-height:1.44;color:var(--mute);text-wrap:pretty}
+.shop-lead strong{display:block;color:var(--blue);font-size:clamp(27px,2.8vw,48px);font-weight:550;line-height:1.16}
+.shop-actions{gap:14px 2vw;margin-top:clamp(20px,2vw,36px)}
+.shop-actions .cut span,.shop-calc .cut span{font-size:1.3em;line-height:1}
+.shop-case,.shop-budget,.shop-faq{display:grid;align-items:start;gap:4%}
+.shop-case{grid-template-columns:36% minmax(0,1fr);padding-top:clamp(30px,3.8vw,66px);border-top:1px solid var(--line)}
+.shop-case h2,.shop-notes h2{margin:.45em 0 .35em}
+.shop-body,.shop-notes p:not(.label),.shop-steps p,.shop-shots figcaption{font-size:var(--copy);color:var(--mute);line-height:1.48;text-wrap:pretty}
+.shop-shots figure>a{display:grid;place-items:center;position:relative;background:#e8efff;clip-path:polygon(0 0,95% 0,100% 8%,100% 100%,0 100%);padding:6%}
+.shop-shots figure>a>span{display:grid;place-content:center;position:absolute;bottom:0;right:0;background:var(--blue);color:white;width:44px;height:44px;font-size:24px}
+.shop-shots img{width:100%;height:auto;aspect-ratio:1.56;object-fit:contain;background:white;box-shadow:0 12px 30px #15234817}
+.shop-shots figcaption{font-size:clamp(15px,1.13vw,20px);margin-top:16px;max-width:47em}
+.case-choices{flex-direction:column;align-items:stretch;margin:clamp(20px,2.3vw,44px) 0 1.35em}
+.case-choices button{font-size:clamp(18px,1.65vw,28px);display:flex;align-items:baseline;text-align:left;border-bottom:1px solid var(--line);padding:.6em 0;gap:7%}
+.case-choices button span{font-size:14px;color:var(--mute)}
+.case-choices button:after{content:"→";margin-left:auto;visibility:hidden}
+.case-choices button[aria-pressed=true]:after{visibility:visible}
+.case-choices button[aria-pressed=true],.case-choices button[aria-pressed=true] span,.case-choices button:hover{color:var(--blue);border-color:var(--blue)}
+.shop-budget,.shop-steps,.shop-faq,.shop-links{margin-top:var(--space);border-top:1px solid var(--line);padding-top:clamp(32px,3.7vw,68px)}
+.shop-budget{grid-template-columns:43% minmax(0,1fr);gap:8%}
+.shop-notes h3{margin:1.28em 0 .34em;font-size:clamp(20px,1.6vw,28px)}
+.shop-calc{padding:clamp(26px,3.3vw,63px);background:#eff3ff;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);font-size:var(--copy);font-variant-numeric:tabular-nums}
+.shop-calc label{display:block;font-size:.9em;margin:1.25em 0 .45em}
+.shop-calc select,.stepper{width:100%;height:52px;color:var(--ink);border:1px solid #c1ccdf;background:white;border-radius:0}
+.shop-calc select{padding:0 12px}
+#fill-help,#shop-limit{margin-top:11px;line-height:1.45;font-size:clamp(14px,1.05vw,17px);color:var(--mute)}
+.stepper{display:flex}
+.stepper button{width:54px;color:var(--blue);font-size:25px}
+.stepper button:disabled{color:#878e9d;cursor:default}
+.stepper button:enabled:hover{color:white;background:var(--blue)}
+.stepper input{width:1%;flex:1;background:transparent;border:0;text-align:center;appearance:textfield;font-size:1.14em}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#count-alert:not(:empty){font-size:15px;margin-top:6px;color:#a5192c}
+.shop-calc dl{padding-bottom:1.15em;margin:1.4em 0 1.15em;border-bottom:1px solid #b1c1df;font-size:.94em}
+.shop-calc dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.shop-calc dl div+div{margin-top:10px}
+.shop-calc dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}
+.shop-total output{display:block;color:var(--blue);font-size:clamp(31px,3.36vw,58px);font-weight:600;line-height:1.2;margin-top:.18em}
+.shop-calc a{margin-top:24px;min-width:55%}
+.shop-steps ol{padding:0;list-style:none;margin-top:clamp(22px,3vw,55px)}
+.shop-steps li{display:grid;grid-template-columns:8% 35% minmax(0,1fr);gap:0 3%;padding:clamp(20px,2.1vw,38px) 0;border-top:1px solid var(--line)}
+.shop-steps li span{font-size:var(--copy);color:var(--blue)}
+.shop-faq{grid-template-columns:38% minmax(0,1fr)}
+.shop-faq .questions summary{font-size:clamp(21px,1.88vw,34px)}
+.shop-faq .questions summary i{width:21px}
+.shop-reading{margin-top:clamp(24px,3vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
+.shop-reading a{display:grid;align-items:center;grid-template-columns:34% minmax(0,1fr);gap:5%;font-size:clamp(20px,1.85vw,32px);line-height:1.22}
+.shop-reading img{width:100%;height:auto;clip-path:var(--cut)}
+.shop-reading small{display:block;color:var(--mute);font-size:15px;margin-bottom:12px}
+.shop-extra{gap:12px 3vw;margin-top:36px;font-size:var(--copy);padding-top:22px;border-top:1px solid var(--line)}
+.shop-extra a{padding:8px 0}
+#shop-attachment{display:flex;align-items:flex-start;gap:10px;padding-block:12px;cursor:pointer}
+#shop-attachment small{display:block;font-size:14px;margin-top:4px}
+#shop-attachment input{width:21px;height:21px;flex-shrink:0;margin:0;accent-color:var(--ink)}
+@media(max-width:1000px){
+ .shop-lead{grid-template-columns:59% 41%;padding-top:30px}
+ .shop-lead h1{font-size:5.35vw}
+ .shop-actions{font-size:14px;gap:14px}.shop-actions a{gap:7px}.shop-actions .cut{padding:13px;min-height:48px}
+ .shop-case{grid-template-columns:40% minmax(0,1fr)}
+ .shop-budget{gap:5%;grid-template-columns:43% minmax(0,1fr)}
+ .shop-reading a{grid-template-columns:32% auto}
+}
+@media(max-width:760px){
+ .shop-case,.shop-faq,.shop-reading{grid-template-columns:100%;gap:24px}
+ .shop-budget{grid-template-columns:100%;gap:28px}
+ .shop-case h2,.shop-notes h2{margin:.45em 0}
+ .case-choices{flex-direction:row;gap:0 4vw;margin:14px 0 0}
+ .case-choices button{font-size:15px;min-height:44px}
+ .case-choices button span,.case-choices button:after{display:none}
+ .shop-case>div{display:contents}
+ .shop-case{gap:0}
+ .shop-case .stroke{order:2;margin-top:13px}
+ .shop-shots{margin-top:16px}
+ .shop-shots figure>a>span{width:33px;height:33px;font-size:20px}
+ .shop-steps li{grid-template-columns:10% minmax(0,1fr);gap:12px 3%}
+ .shop-steps li p{grid-column:2}
+ .shop-steps h3{font-size:21px}
+ .shop-reading a{grid-template-columns:28% auto}
+ .shop-extra{gap:4px}
+ .shop-extra a{width:100%;padding:10px 0}
+}
+@media(max-width:680px){
+ .shop-crumb{font-size:12px;gap:8px;padding-top:20px}.shop-crumb a:after{margin-left:8px}
+ .shop-lead{grid-template-columns:100%;padding:26px 0 25px;gap:22px}
+ .shop-lead h1{font-size:min(9.38vw,55px)}
+ .shop-lead p{font-size:16px;margin:17px 0}
+ .shop-lead img{width:min(65vw,306px);justify-self:center}
+ .shop-actions{justify-content:flex-start;gap:10px 4vw}
+ .shop-actions .cut{padding:11px 13px}.shop-actions a{font-size:clamp(12px,3.45vw,16px);gap:7px}
+ .shop h2{font-size:clamp(32px,8.35vw,46px)}
+ .shop-calc{padding:26px 18px;clip-path:var(--cut)}.shop-calc select{padding:0 7px}
+ .shop-calc .cut{width:100%;min-height:49px;gap:16px}
+ .shop-calc dl{font-size:14px}
+ .shop-faq .questions summary{font-size:19px}
+ .shop-faq .questions summary i{width:17px}
+ .shop-reading a{font-size:18px}
+ .shop-reading small{font-size:13px;margin-bottom:7px}
+ .shop-links,.shop-budget,.shop-faq,.shop-steps{margin-top:54px}
+ .shop #contacts{margin-top:48px}
+}
+@media(max-width:370px){.case-choices{gap:10px}.case-choices button{font-size:13px}.shop-calc select{font-size:15px}}

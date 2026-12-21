@@ -1,13 +1,15 @@
 import {measureAssets} from './measure-assets.mjs';
 import {offerData,comparisonHTML} from '../public/assets/service-comparison.mjs';
 import {serviceDisplay} from '../public/assets/service-display.mjs';
+import {ecommerce,ecommerceMeta} from '../lib/ecommerce.mjs';
+import {shopPath,shopName,isShop} from '../public/assets/shop-estimate.mjs';
 import {studio} from '../lib/studio.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 import {parseHTML} from 'linkedom';
 import {escapeHTML as esc,mergeTemplates,enquiryURL,templateCard,safeURL} from '../public/assets/storefront.mjs';
-const measured=await measureAssets();
+
 const root=new URL('../',import.meta.url), file=p=>new URL(p,root);
 let catalog=JSON.parse(await readFile(file('data/public-catalog.json'),'utf8'));
 // Refresh public catalog on hosted builds. Keep the reviewed fallback if an upstream outage occurs.
@@ -17,15 +19,20 @@ if(process.env.SUPABASE_URL&&process.env.SUPABASE_SERVICE_ROLE_KEY&&process.env.
 }
 const services=catalog.services.map(serviceDisplay),templates=mergeTemplates(catalog.templates);
 const offers=offerData(services);
+const shop=ecommerce(services,await readFile(file('public/index.html'),'utf8'));
+await mkdir(file('public/services/'),{recursive:true});
+const measured=await measureAssets(shop);
 // Keep the old public feed URL, without the blanket markdown in the legacy export.
 const items=services.map(({id,category,title:name,price,description})=>({id,category,name,price,description}));
 await writeFile(file('public/catalog.json'),JSON.stringify({discount:0,items,source:'https://belin.su/services'},null,2)+'\n');
 await mkdir(file('public/assets/optimized'),{recursive:true});
 const styles={studio:['assets/fonts/onest.css','assets/studio.css','assets/team.css'],home:['assets/fonts/onest.css','assets/studio.css','assets/work-art.css','assets/portfolio.css','assets/home.css'],catalog:['assets/fonts/onest.css','assets/studio.css','assets/market.css']};const css={};
+styles.ecommerce=['assets/fonts/onest.css','assets/studio.css','assets/home.css','assets/ecommerce.css'];
 styles.services=[...styles.catalog,'assets/plans.css'];
 for(const [key,paths] of Object.entries(styles)){const source=(await Promise.all(paths.map(p=>readFile(file('public/'+p),'utf8')))).join('\n');const r=await build({stdin:{contents:source,resolveDir:file('public/').pathname,loader:'css'},bundle:true,external:['/assets/*','/templates/*'],minify:true,write:false,logLevel:'silent'});const buf=r.outputFiles[0].contents;const hash=createHash('sha256').update(buf).digest('hex').slice(0,12);css[key]='/assets/optimized/'+key+'-'+hash+'.css';await writeFile(file('public'+css[key]),buf);}
 const origin='https://belin.su',organization={'@type':'Organization','@id':origin+'/#organization',name:'BELIN',url:origin+'/',logo:origin+'/assets/belin-logo-dark.svg',email:'belin@belin.su',telephone:'+79000758850'};
 const pages=[
+ ['services/ecommerce.html',...ecommerceMeta,'ecommerce'],
  ['studio.html','/studio','Команда BELIN — дизайн, разработка и маркетинг','Кто работает над сайтами, магазинами и приложениями BELIN. Роли в студии и этапы работы на примерах Пипл, Инжекса и MindShift.','studio'],
  ['index.html','/','BELIN — студия дизайна и разработки сайтов','Студия дизайна и разработки BELIN. Создаём сайты, фирменный стиль, веб-приложения и сервисы автоматизации. Портфолио, услуги и цены.','home'],
  ['services.html','/services','Разработка сайтов, дизайн и digital-услуги — BELIN','Услуги BELIN для бизнеса: сайты, брендинг, дизайн, SEO, реклама, боты и автоматизация. Описания, цены и обсуждение задачи со студией.','services'],
@@ -33,7 +40,7 @@ const pages=[
  ['templates/clean/index.html','/templates/clean/','Clean — шаблон сайта клининга с редактором','Шаблон сайта клининга Clean: услуги, калькулятор, заявки и редактор. 7 000 ₽, домен и хостинг на первый год; адаптация и настройка +5 000 ₽.','catalog']
 ];
 for(const [path,url,title,description,style] of pages){
- const {document}=parseHTML(url==='/studio'?studio:await readFile(file('public/'+path),'utf8'));
+ const {document}=parseHTML(url===shopPath?shop:url==='/studio'?studio:await readFile(file('public/'+path),'utf8'));
  function meta(name,content,property=false){let q=property?'property':'name',e=document.head.querySelector(`meta[${q}="${name}"]`);if(!e){e=document.createElement('meta');e.setAttribute(q,name);document.head.append(e)}e.setAttribute('content',content)}
  document.title=title;meta('description',description);meta('theme-color','#ffffff');meta('robots','index, follow, max-image-preview:large');
  let canonical=document.head.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical)}canonical.href=origin+url;
@@ -54,12 +61,17 @@ for(const [path,url,title,description,style] of pages){
    gain.hidden=!gain.textContent;
  }
  const total=document.querySelector('#direction-count');if(total)total.textContent=services.length;
- const list=document.querySelector('#catalog-grid');if(list){list.innerHTML=services.map(x=>`<article class="catalog-card" data-service-id="${esc(x.id)}" data-note="${esc(x.price_note)}"><div class="catalog-card-top"><span>${esc(x.category)}</span><span>#${esc(x.id)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description||'Обсудим состав работ.')}</p><div class="catalog-card-bottom"><strong>${esc(x.price||'По запросу')}</strong><a href="${esc(enquiryURL('service',x.title))}">Обсудить ↗</a></div></article>`).join('');const count=document.querySelector('#catalog-count');if(count)count.textContent='Найдено услуг: '+services.length;}
+ const list=document.querySelector('#catalog-grid');if(list){list.innerHTML=services.map(x=>`<article class="catalog-card" data-service-id="${esc(x.id)}" data-note="${esc(x.price_note)}"><div class="catalog-card-top"><span>${esc(x.category)}</span><span>#${esc(x.id)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description||'Обсудим состав работ.')}</p><div class="catalog-card-bottom"><strong>${esc(x.price||'По запросу')}</strong><a href="${isShop(x)?shopPath:esc(enquiryURL('service',x.title))}">${isShop(x)?'Состав и расчёт':'Обсудить'} ↗</a></div></article>`).join('');const count=document.querySelector('#catalog-count');if(count)count.textContent='Найдено услуг: '+services.length;}
  const tg=document.querySelector('#template-grid');if(tg)tg.innerHTML=templates.map(templateCard).join('');
  const graph=[organization,{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'BELIN',inLanguage:'ru-RU',publisher:{'@id':organization['@id']}},{'@type':['/services','/templates'].includes(url)?'CollectionPage':'WebPage','@id':origin+url+'#webpage',url:origin+url,name:title,description,inLanguage:'ru-RU',isPartOf:{'@id':origin+'/#website'}}];
- if(url!=='/')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'BELIN',item:origin+'/'},{'@type':'ListItem',position:2,name:url==='/studio'?'Студия':url.startsWith('/templates/')?'Шаблоны':url==='/services'?'Услуги':'Шаблоны',item:origin+(url.startsWith('/templates/')?'/templates':url)},...(url.startsWith('/templates/')?[{'@type':'ListItem',position:3,name:'Clean',item:origin+url}]:[])]});
+ if(url===shopPath){
+   const id=origin+url+'#service';
+   graph[2].mainEntity={'@id':id};
+   graph.push({'@type':'Service','@id':id,name:shopName,serviceType:'Разработка интернет-магазинов',url:origin+url,description,provider:{'@id':organization['@id']}});
+   graph.push({'@type':'BreadcrumbList',itemListElement:[['BELIN','/'],['Услуги','/services'],['Интернет-магазины',url]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:origin+path}))});
+ }else if(url!=='/')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'BELIN',item:origin+'/'},{'@type':'ListItem',position:2,name:url==='/studio'?'Студия':url.startsWith('/templates/')?'Шаблоны':url==='/services'?'Услуги':'Шаблоны',item:origin+(url.startsWith('/templates/')?'/templates':url)},...(url.startsWith('/templates/')?[{'@type':'ListItem',position:3,name:'Clean',item:origin+url}]:[])]});
  if(url==='/studio'){graph[2]['@type']='AboutPage';graph[2].about={'@id':organization['@id']};organization.founder={'@type':'Person',name:'Тимофей Белин'};}
- if(url==='/services')graph.push({'@type':'ItemList',name:'Услуги BELIN',numberOfItems:services.length,itemListElement:services.map((x,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Service',name:x.title,description:x.description,provider:{'@id':organization['@id']}}}))});
+ if(url==='/services')graph.push({'@type':'ItemList',name:'Услуги BELIN',numberOfItems:services.length,itemListElement:services.map((x,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Service',name:x.title,description:x.description,...(isShop(x)?{url:origin+shopPath}:{}),provider:{'@id':organization['@id']}}}))});
  if(url==='/templates')graph.push({'@type':'ItemList',name:'Шаблоны',numberOfItems:templates.length,itemListElement:templates.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.title,url:new URL(safeURL(x.details_url)||safeURL(x.demo_url)||'/templates',origin).href}))});
  for(const old of document.head.querySelectorAll('script[type="application/ld+json"]'))old.remove();const ld=document.createElement('script');ld.type='application/ld+json';ld.setAttribute('data-belin-seo','');ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');document.head.append(ld);
  // Public navigation works for crawlers and clients without JavaScript, too.

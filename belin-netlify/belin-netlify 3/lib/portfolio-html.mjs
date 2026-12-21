@@ -71,7 +71,7 @@ const cabinets=`<div class="ms-opens" hidden>
       <a href="/cases/warehouse-saas#worker" data-prototype="worker" aria-haspopup="dialog">Кабинет кладовщика ${arrow}</a>
       <a href="/cases/warehouse-saas#lead" data-prototype="lead" aria-haspopup="dialog">Кабинет бригадира ${arrow}</a></div>`;
 const linksByProject=new Map([
- ['inzheks',['Интернет-магазин на WordPress и WooCommerce','Состав работ и стоимость магазина','Интернет-магазин на WordPress']],
+ ['inzheks',['Интернет-магазин на WordPress и WooCommerce','Состав работ и стоимость магазина',null,null,'/services/ecommerce']],
  ['people',['Логотип и фирменный стиль','Сравнить пакеты брендинга',null,'brand']],
  ['warehouse-saas',['Веб-сервис с личными кабинетами','Условия индивидуальной разработки','CUSTOM']],
  ['tehsnabstroy',['Сайт поставщика','Сравнить варианты корпоративного сайта',null,'sites']],
@@ -135,6 +135,6 @@ export function html(items,slug='',preview){
  </body></html>`;
 }
 export function sitemap(items,articles=[]){
-  const urls=['/','/studio','/services','/templates','/templates/clean/','/cases',...items.map(path),'/blog',...articles.map(a=>'/blog/'+a.slug)];
+  const urls=['/','/studio','/services','/services/ecommerce','/templates','/templates/clean/','/cases',...items.map(path),'/blog',...articles.map(a=>'/blog/'+a.slug)];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+esc(root+u)+'</loc></url>').join('\n')+'\n</urlset>';
 }

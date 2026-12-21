@@ -6,7 +6,7 @@ import {html} from '../lib/portfolio-html.mjs';
 import {studio} from '../lib/studio.mjs';
 
 // Measure local, publicly referenced media only. Never fetch user-supplied URLs.
-export async function measureAssets(){
+export async function measureAssets(shop){
   const local=new URL('../public/',import.meta.url), paths=new Set();
   const collect=markup=>{
     const {document}=parseHTML(markup);
@@ -18,6 +18,7 @@ export async function measureAssets(){
   const {visible}=collection([]);
   for(const slug of ['',...visible.map(c=>c.slug)])collect(html(visible,slug));
   collect(studio);
+  if(shop)collect(shop);
   for(const name of ['index','services','templates','templates/clean/index']){
     collect(await readFile(new URL(name+'.html',local),'utf8'));
   }

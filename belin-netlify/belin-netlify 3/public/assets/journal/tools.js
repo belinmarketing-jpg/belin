@@ -1,6 +1,7 @@
 if(document.querySelector(".receipt")){
 const by=id=>document.getElementById(id);
-let plan=new URLSearchParams(location.search).get('plan')==='template'?0:1;
+const requestedPlan=new URLSearchParams(location.search).get('plan');
+let plan=requestedPlan==='template'?0:requestedPlan==='shop'?2:1;
 function fmt(n){return n.toLocaleString('ru-RU',{useGrouping:'always'})+' ₽'}
 function calc(){
 const units=by('units').valueAsNumber,option=Number(by('term').value),adapt=by('custom').checked;

@@ -59,3 +59,5 @@
   .plan h3{font-size:25px;margin-top:8px}
   .plan ul{padding:14px 0 18px;gap:8px}
 }
+#direction-grid .shop-inline{display:inline-block;max-width:100%;color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#direction-grid .shop-inline:hover{color:var(--ink)}

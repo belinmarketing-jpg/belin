@@ -1,3 +1,4 @@
+import {isShop,shopPath} from './assets/shop-estimate.mjs';
 import {offerData,comparisonHTML,planCards} from './assets/service-comparison.mjs';
 import {serviceDisplay} from './assets/service-display.mjs';
 import {setupTemplateDialog} from './assets/template-dialog.js';
@@ -62,7 +63,7 @@ const saving=x=>{
  const note=offers.notes.get(x.id);
  return note?'<b class="rate-gain">'+esc(note.value)+'</b>':'';
 };
-const row=x=>`<details class="rate"><summary><small>${esc(x.category)}</small><strong>${esc(x.title)}</strong><span>${esc(x.price||'По запросу')}${saving(x)}</span><i></i></summary><div><p>${esc(x.description||'Согласуем состав работ до старта.')}</p>${x.price_note?'<p>'+esc(x.price_note)+'</p>':''}<a class="stroke" href="${esc(enquiryURL('service',x.title))}">Обсудить услугу ↗</a></div></details>`;
+const row=x=>`<details class="rate"><summary><small>${esc(x.category)}</small><strong>${esc(x.title)}</strong><span>${esc(x.price||'По запросу')}${saving(x)}</span><i></i></summary><div><p>${esc(x.description||'Согласуем состав работ до старта.')}</p>${x.price_note?'<p>'+esc(x.price_note)+'</p>':''}<a class="stroke" href="${isShop(x)?shopPath:esc(enquiryURL('service',x.title))}">${isShop(x)?'Состав и расчёт':'Обсудить услугу'} ↗</a></div></details>`;
 function render(reset=true){
  if(reset)limit=12;
  if(!service)tabs.closest('.shop-tools').hidden=!rows.length&&!search.value&&!category;
