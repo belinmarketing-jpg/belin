@@ -38,7 +38,7 @@ window.belinJournalAdmin=async({box,api,esc,flash,uploadImage})=>{
       ${field('Адрес после /blog/','slug',90,0,false,'kak-vybrat-sait')}
       <label class="field">Рубрика<select name="category">${opts(edition.topics.map(t=>[t,t]),'category')}</select></label>
       ${field('Автор','author',90)}
-      <label class="field">Интерактивный блок<select name="widget">${opts([['','Без блока'],['budget','Калькулятор первого года · 20.12.2026'],['platform','Выбор платформы'],['leads','Проверка заявок']],'widget')}</select></label>
+      <label class="field">Интерактивный блок<select name="widget">${opts([['','Без блока'],['budget','Калькулятор первого года · 20.12.2026'],['platform','Выбор платформы'],['leads','Проверка заявок'],['cities','Реклама хоккейной школы в двух городах']],'widget')}</select></label>
       ${field('Вводный абзац и текст в ленте','intro',480,3,true)}
       ${field('Описание для поиска и соцсетей','description',290,2,true)}
       ${field('Адрес обложки','cover',1024)}${field('Что изображено на обложке','alt',200)}
@@ -48,9 +48,9 @@ window.belinJournalAdmin=async({box,api,esc,flash,uploadImage})=>{
       <input type="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden></div>
      </div>
      <label class="field">Текст статьи</label>
-     <div class="je-format">${[['Раздел','## Название раздела'],['Подзаголовок','### Подзаголовок'],['Ссылка','[Текст ссылки](/services)'],['Выделение','**Важная мысль**'],['Врезка','> Примечание'],['Список','1. Первый пункт\n2. Второй пункт'],['Таблица','| Название | Цена |\n| Услуга | Сумма |'],['Подпись','~ Источник снимка']].map(([label,v])=>`<button type="button" data-insert="${esc(v)}">${label}</button>`).join('')}</div>
+     <div class="je-format">${[['Раздел','## Название раздела'],['Подзаголовок','### Подзаголовок'],['Ссылка','[Текст ссылки](/services)'],['Выделение','**Важная мысль**'],['Врезка','> Примечание'],['Список','1. Первый пункт\n2. Второй пункт'],['Таблица','| Название | Цена |\n| Услуга | Сумма |'],['Подпись','~ Источник снимка'],['Место практикума','[[практикум]]']].map(([label,v])=>`<button type="button" data-insert="${esc(v)}">${label}</button>`).join('')}</div>
      <textarea aria-label="Текст статьи" class="je-text" name="body" rows="16" maxlength="48000" placeholder="## Заголовок раздела">${esc(item.body)}</textarea>
-     <p class="notice">Каждая строка — отдельный абзац. Оглавление собирается из строк с ##. Для встроенных практикумов сохраняйте порядок разделов. Виджет расчёта использует цены на дату статьи.</p>
+     <p class="notice">Каждая строка — отдельный абзац. Оглавление собирается из строк с ##. Кнопка «Место практикума» вставляет выбранный блок в текст. Без метки он появится в начале. Для встроенных практикумов сохраняйте порядок разделов. Виджет расчёта использует цены на дату статьи.</p>
      <details><summary>Предложение студии в конце материала</summary><div class="fields">
        ${field('Заголовок','ctaTitle',105,0,true)}${field('Пояснение','ctaText',360,2,true)}
        ${field('Текст кнопки','ctaAction',64)}${field('Путь на сайте','ctaURL',500,0,false,'/#contacts')}

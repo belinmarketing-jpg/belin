@@ -15,7 +15,7 @@ const conflict=e=>e.journalStatus===409;
 
 test('journal renders complete HTML and navigation without JavaScript',async()=>{
  assert.equal(topics.length,8);
- assert.equal(articles.length,3);
+ assert.ok(articles.some(a=>a.slug==='reklama-na-urale'));
  const paths=['/blog',...articles.map(pathFor)];
  for(const article of articles)assert.equal(normalizeArticle(article,true).slug,article.slug);
  for(const [i,path] of paths.entries()){
@@ -44,16 +44,43 @@ test('journal renders complete HTML and navigation without JavaScript',async()=>
      assert.equal(d.querySelector('h1').textContent,articles[i-1].title);
      assert.equal(d.querySelectorAll('.side a[href^="#part-"]').length,d.querySelectorAll('h2[id^=part-]').length);
    }else{
-     assert.equal(d.querySelectorAll('[data-story]').length,3);
-     assert.match(d.querySelector('.feature').getAttribute('data-search'),/магазин/);
+     assert.equal(d.querySelectorAll('[data-story]').length,articles.length);
+     assert.equal(d.querySelector('.feature').getAttribute('data-story'),articles[0].slug);
+     assert.match(d.querySelector('[data-story="stoimost-saita"]').getAttribute('data-search'),/магазин/);
    }
  }
+});
+
+test('cultural marketing article keeps the four comparisons inline without a pitch',async()=>{
+ const story=articles.find(a=>a.slug==='reklama-na-urale');
+ assert.equal(story.category,'Маркетинг');
+ const {document:d}=parseHTML(page(pathFor(story)).body);
+ const prose=d.querySelector('.prose');
+ assert.ok(prose.textContent.includes('Вавилена Татарского'));
+ assert.doesNotMatch(prose.textContent,/шаблон|\[\[практикум\]\]/i);
+ assert.equal(d.querySelectorAll('.reader .cta,.reader a[href^="/services"],main a[href^="/templates"]').length,0);
+ assert.equal(prose.querySelectorAll('#interactive').length,1);
+ assert.equal(prose.querySelectorAll('.sample').length,4);
+ assert.equal(prose.querySelectorAll('input[checked]').length,2);
+ for(const place of ['mos','che'])for(const channel of ['feed','search']){
+   assert.equal(prose.querySelectorAll('[data-place="'+place+'"][data-channel="'+channel+'"]').length,1);
+ }
+ const links=[...d.querySelectorAll('.side .chapters a')].map(a=>a.getAttribute('href'));
+ assert.deepEqual(links,[...prose.querySelectorAll('h2[id],#interactive')].map(a=>'#'+a.id));
+ assert.ok(links.indexOf('#interactive')>0);
+ assert.match(d.querySelector('.opening img').getAttribute('srcset'),/ural-720\.webp/);
+ assert.equal(d.querySelector('link[href$="cities.css"]').getAttribute('href'),'/assets/journal/cities.css');
+ assert.ok(prose.querySelectorAll('a[href^="https://"]').length>=10);
+ const preview=journalHTML(articles,'',{...story,body:story.body+'\n[[практикум]]'});
+ assert.equal(parseHTML(preview).document.querySelectorAll('#interactive').length,1);
+ const noTool=journalHTML(articles,'',{...story,widget:''});
+ assert.ok(!noTool.includes('[[практикум]]')&&!noTool.includes('id="interactive"'));
 });
 
 test('feed, HEAD, alternate function path, empty issue, missing stories and methods',async()=>{
  const feed=page('/blog/feed.xml');
  assert.equal(feed.statusCode,200);
- assert.equal(feed.body.split('<item>').length-1,3);
+ assert.equal(feed.body.split('<item>').length-1,articles.length);
  assert.match(feed.headers['Content-Type'],/^application\/rss\+xml/);
  assert.equal(page('/blog',articles,'HEAD').body,'');
  assert.equal(page('/.netlify/functions/journal/'+first.slug+'/').body,page(pathFor(first)).body);

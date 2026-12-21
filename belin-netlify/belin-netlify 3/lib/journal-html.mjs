@@ -16,8 +16,8 @@ const icon=(name)=>`<svg class="ic ic-${name}" width="22" height="22" viewBox="0
 const num=i=>String(i).padStart(2,'0');
 const date=v=>new Intl.DateTimeFormat('ru-RU',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(v)).replace(/\sг\.$/,'');
 const time=a=>Math.max(1,Math.ceil(a.body.replace(/\]\([^)]*\)/g,']').split(/\s+/).length/175));
-const toolNames={budget:'Калькулятор',platform:'Практикум',leads:'Диагностика'};
-const useTool={budget:'Рассчитать бюджет',platform:'Подобрать платформу',leads:'Проверить заявку'};
+const toolNames={budget:'Калькулятор',platform:'Практикум',leads:'Диагностика',cities:'Два города'};
+const useTool={budget:'Рассчитать бюджет',platform:'Подобрать платформу',leads:'Проверить заявку',cities:'Сравнить тексты'};
 const word=`<a class="brand" href="/blog" aria-label="BELIN Journal — главная"><img src="${assets}wordmark.svg" height="760" width="3962" alt="belin. journal"></a>`;
 const header=article=>`<header class="mast" id="top"><div class="wrap mast-in">${word}
   <nav aria-label="Меню журнала"><a class="about-link" href="#about">О журнале</a>
@@ -29,7 +29,7 @@ const footer=`<footer id="about"><div class="wrap"><div class="foot-top"><div>${
   <div class="fine"><span>© BELIN ${new Date().getUTCFullYear()}</span><a href="/privacy">Политика обработки данных</a><a href="#top">Наверх ↑</a></div></div></footer>
   <div hidden class="notify" role="status" aria-live="polite"></div>`;
 const cover=(a,first=false)=>{
-  const src=picture(a.cover)||assets+'platform.webp',responsive=/^\/assets\/journal\/(budget|leads|platform)\.webp$/.test(src);
+  const src=picture(a.cover)||assets+'platform.webp',responsive=/^\/assets\/journal\/(budget|leads|platform|ural)\.webp$/.test(src);
   return `<img src="${esc(src)}" alt="${esc(a.alt)}" width="1536" height="1024" ${responsive?'srcset="'+src.replace('.webp','-720.webp')+' 720w, '+src+' 1536w" sizes="(max-width:760px) 94vw, (max-width:1500px) 51vw, 810px"':''} decoding="async" ${first?'fetchpriority="high"':'loading="lazy"'}>`;
 };
 const bookmark=(a)=>`<button type="button" class="bookmark tool" data-save="${esc(a.slug)}" aria-label="Сохранить статью" aria-pressed="false" title="Сохранить статью">${icon('save')}</button>`;
@@ -73,12 +73,19 @@ function inline(value,articles){
  return html+esc(value.slice(pos));
 }
 const cells=line=>line.replace(/^\|\s*|\s*\|$/g,'').split(/\s*\|\s*/);
-export function formatBody(body,articles){
+export function formatBody(body,articles,toolHTML=''){
+ let toolAt=0;
  const toc=[],parts=[],lines=body.split('\n').map(l=>l.trim()).filter(Boolean),format=t=>inline(t,articles);
  for(let i=0;i<lines.length;i++){
    const line=lines[i],rows=[line];
    function more(re){while(i+1<lines.length&&re.test(lines[i+1]))rows.push(lines[++i])}
-   if(/^## /.test(line)){
+   if(line==='[[практикум]]'){
+     if(toolHTML){
+       toolAt=toc.length;
+       parts.push(toolHTML);
+       toolHTML='';
+     }
+   }else if(/^## /.test(line)){
      const title=line.slice(3);
      toc.push(title);
      parts.push(`<h2 id="part-${toc.length}">${esc(title)}</h2>`);
@@ -105,13 +112,17 @@ export function formatBody(body,articles){
      }else parts.push('<p>'+format(line)+'</p>');
    }
  }
- return {toc,bodyHTML:parts.join('\n')};
+ return {toc,toolAt,bodyHTML:toolHTML+parts.join('\n')};
 }
 
 function article(a,items,templates){
- const {toc,bodyHTML}=formatBody(a.body,items);
- const next=items.filter(x=>x.slug!==a.slug).sort((x,y)=>Number(y.category===a.category)-Number(x.category===a.category)).slice(0,2);
- const chapter=`<nav class="chapters" aria-label="Разделы статьи">${a.widget?'<a href="#interactive">'+toolNames[a.widget]+'</a>':''}${toc.map((t,i)=>`<a href="#part-${i+1}">${esc(t)}</a>`).join('')}</nav>`;
+ const tool=a.widget?'<div id="interactive">'+(a.widget==='budget'?budgetWidget(templates):widgets[a.widget])+'</div>':'';
+ const {toc,toolAt,bodyHTML}=formatBody(a.body,items,tool);
+ // Keep recommendations for editorial features within the same section.
+ const next=items.filter(x=>x.slug!==a.slug && (a.ctaURL||x.category===a.category)).sort((x,y)=>Number(y.category===a.category)-Number(x.category===a.category)).slice(0,2);
+ const links=toc.map((t,i)=>`<a href="#part-${i+1}">${esc(t)}</a>`);
+ if(tool)links.splice(toolAt,0,'<a href="#interactive">'+toolNames[a.widget]+'</a>');
+ const chapter='<nav class="chapters" aria-label="Разделы статьи">'+links.join('')+'</nav>';
  return `<main class="wrap"><article class="reader">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href="/blog">${icon('back')} Все материалы</a><a href="/blog?topic=${encodeURIComponent(a.category)}">${esc(a.category)}</a></nav>
   <div class="opening"><div class="opening-copy">${kicker(a)}
@@ -122,7 +133,6 @@ function article(a,items,templates){
   </div><div class="artwork">${cover(a,true)}</div></div>
   <div class="reading" id="reading"><aside class="side"><div><h2>Содержание</h2>${chapter}<a class="upward" href="#top">Наверх ↑</a></div></aside>
     <div class="prose"><details class="contents"><summary>Содержание</summary>${chapter}</details>
-    ${a.widget?'<div id="interactive">'+(a.widget==='budget'?budgetWidget(templates):widgets[a.widget])+'</div>':''}
     ${bodyHTML||'<p>Здесь появится текст статьи.</p>'}
     ${a.updatedAt!==a.publishedAt?'<p class="caption">Обновлено '+date(a.updatedAt)+'</p>':''}
     <div class="end"><a href="/blog">${icon('back')} Все материалы</a><button type="button" data-copy>${icon('copy')} Скопировать ссылку</button></div>
@@ -152,7 +162,7 @@ export function journalHTML(items,slug='',preview=null,templates=[]){
  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:image" content="${esc(image)}">
  <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="BELIN Journal">
  <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/fonts/onest.css">
- <link rel="stylesheet" href="${assets}journal.css">${a?.widget?'<link rel="stylesheet" href="'+assets+'tools.css"><script defer src="'+assets+'tools.js"></script>':''}
+ <link rel="stylesheet" href="${assets}journal.css">${a?.widget==='cities'?'<link rel="stylesheet" href="'+assets+'cities.css">':a?.widget?'<link rel="stylesheet" href="'+assets+'tools.css"><script defer src="'+assets+'tools.js"></script>':''}
  <script defer src="${assets}journal.js"></script></head><body${preview?' data-preview':''}>
  ${header(!!a)}${missing?'<main class="wrap blank"><h1>Материал не найден</h1><a href="/blog">К журналу ↗</a></main>':a?article(a,items,templates):front(items)}${footer}</body></html>`;
 }
