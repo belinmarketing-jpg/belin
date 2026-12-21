@@ -163,3 +163,4 @@ html:has([data-site-header].expanded),html:has(dialog.case-reader[open]){overflo
  .expanded #primary{justify-content:flex-start}
  .expanded #primary a,.expanded #primary a:last-of-type{font-size:clamp(25px,7vh,46px)}
 }
+.expanded #primary .template-menu-mark{object-fit:contain;background:#eef3ff;padding:3%}

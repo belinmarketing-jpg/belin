@@ -6,7 +6,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 import {parseHTML} from 'linkedom';
-import {escapeHTML as esc,mergeTemplates,enquiryURL,safeURL} from '../public/assets/storefront.mjs';
+import {escapeHTML as esc,mergeTemplates,enquiryURL,templateCard,safeURL} from '../public/assets/storefront.mjs';
 const measured=await measureAssets();
 const root=new URL('../',import.meta.url), file=p=>new URL(p,root);
 let catalog=JSON.parse(await readFile(file('data/public-catalog.json'),'utf8'));
@@ -29,7 +29,7 @@ const pages=[
  ['studio.html','/studio','Команда BELIN — дизайн, разработка и маркетинг','Кто работает над сайтами, магазинами и приложениями BELIN. Роли в студии и этапы работы на примерах Пипл, Инжекса и MindShift.','studio'],
  ['index.html','/','BELIN — студия дизайна и разработки сайтов','Студия дизайна и разработки BELIN. Создаём сайты, фирменный стиль, веб-приложения и сервисы автоматизации. Портфолио, услуги и цены.','home'],
  ['services.html','/services','Разработка сайтов, дизайн и digital-услуги — BELIN','Услуги BELIN для бизнеса: сайты, брендинг, дизайн, SEO, реклама, боты и автоматизация. Описания, цены и обсуждение задачи со студией.','services'],
- ['templates.html','/templates','Готовые сайты для бизнеса | BELIN','Шаблоны сайтов для бизнеса с редактором и личным кабинетом. Выберите готовое решение, обсудите адаптацию и запуск.','catalog'],
+ ['templates.html','/templates','Шаблоны сайтов для бизнеса — BELIN template','Выберите шаблон сайта по задаче, сравните примеры для разных отраслей, посмотрите демоверсии на телефоне и компьютере и уточните стоимость запуска.','catalog'],
  ['templates/clean/index.html','/templates/clean/','Clean — шаблон сайта клининга с редактором','Шаблон сайта клининга Clean: услуги, калькулятор, заявки и редактор. 7 000 ₽, домен и хостинг на первый год; адаптация и настройка +5 000 ₽.','catalog']
 ];
 for(const [path,url,title,description,style] of pages){
@@ -55,15 +55,22 @@ for(const [path,url,title,description,style] of pages){
  }
  const total=document.querySelector('#direction-count');if(total)total.textContent=services.length;
  const list=document.querySelector('#catalog-grid');if(list){list.innerHTML=services.map(x=>`<article class="catalog-card" data-service-id="${esc(x.id)}" data-note="${esc(x.price_note)}"><div class="catalog-card-top"><span>${esc(x.category)}</span><span>#${esc(x.id)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description||'Обсудим состав работ.')}</p><div class="catalog-card-bottom"><strong>${esc(x.price||'По запросу')}</strong><a href="${esc(enquiryURL('service',x.title))}">Обсудить ↗</a></div></article>`).join('');const count=document.querySelector('#catalog-count');if(count)count.textContent='Найдено услуг: '+services.length;}
- const tg=document.querySelector('#template-grid');if(tg)tg.innerHTML=templates.map(x=>`<article class="template-card"><div class="template-preview">${x.preview_base&&safeURL(x.details_url)?`<a href="${esc(safeURL(x.details_url))}" aria-label="Открыть шаблон ${esc(x.title)}" data-template-details><img src="${esc(safeURL(x.image))}" width="800" height="500" loading="lazy" alt=""></a>`:safeURL(x.image)?`<img src="${esc(safeURL(x.image))}" width="800" height="500" loading="lazy" alt="${esc(x.title)}">`:''}</div><div class="template-body"><small>${esc(x.category||'Готовый сайт')}</small><h2>${esc(x.title)}</h2><p>${esc(x.description)}</p><div class="template-price">${esc(x.price||'После обсуждения')}</div><div class="template-actions">${safeURL(x.details_url)?`<a href="${esc(safeURL(x.details_url))}" data-template-details>Подробнее</a>`:''}${safeURL(x.demo_url)?`<a href="${esc(safeURL(x.demo_url))}" target="_blank" rel="noopener noreferrer">Живое демо ↗</a>`:''}<a class="buy" href="${esc(enquiryURL('template',x.title))}">Обсудить шаблон ↗</a></div></div></article>`).join('');
+ const tg=document.querySelector('#template-grid');if(tg)tg.innerHTML=templates.map(templateCard).join('');
  const graph=[organization,{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'BELIN',inLanguage:'ru-RU',publisher:{'@id':organization['@id']}},{'@type':['/services','/templates'].includes(url)?'CollectionPage':'WebPage','@id':origin+url+'#webpage',url:origin+url,name:title,description,inLanguage:'ru-RU',isPartOf:{'@id':origin+'/#website'}}];
- if(url!=='/')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'BELIN',item:origin+'/'},{'@type':'ListItem',position:2,name:url==='/studio'?'Студия':url.includes('clean')?'Шаблоны':url==='/services'?'Услуги':'Шаблоны',item:origin+(url.includes('clean')?'/templates':url)},...(url.includes('clean')?[{'@type':'ListItem',position:3,name:'Clean',item:origin+url}]:[])]});
+ if(url!=='/')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'BELIN',item:origin+'/'},{'@type':'ListItem',position:2,name:url==='/studio'?'Студия':url.startsWith('/templates/')?'Шаблоны':url==='/services'?'Услуги':'Шаблоны',item:origin+(url.startsWith('/templates/')?'/templates':url)},...(url.startsWith('/templates/')?[{'@type':'ListItem',position:3,name:'Clean',item:origin+url}]:[])]});
  if(url==='/studio'){graph[2]['@type']='AboutPage';graph[2].about={'@id':organization['@id']};organization.founder={'@type':'Person',name:'Тимофей Белин'};}
  if(url==='/services')graph.push({'@type':'ItemList',name:'Услуги BELIN',numberOfItems:services.length,itemListElement:services.map((x,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Service',name:x.title,description:x.description,provider:{'@id':organization['@id']}}}))});
- if(url==='/templates')graph.push({'@type':'ItemList',name:'Шаблоны',numberOfItems:templates.length,itemListElement:templates.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.title,...(safeURL(x.details_url)?{url:new URL(x.details_url,origin).href}:{})}))});
+ if(url==='/templates')graph.push({'@type':'ItemList',name:'Шаблоны',numberOfItems:templates.length,itemListElement:templates.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.title,url:new URL(safeURL(x.details_url)||safeURL(x.demo_url)||'/templates',origin).href}))});
  for(const old of document.head.querySelectorAll('script[type="application/ld+json"]'))old.remove();const ld=document.createElement('script');ld.type='application/ld+json';ld.setAttribute('data-belin-seo','');ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');document.head.append(ld);
  // Public navigation works for crawlers and clients without JavaScript, too.
  const header=document.querySelector('[data-site-header]');if(header&&!header.querySelector('a'))header.innerHTML='<div class="shell-bar"><a class="belin-brand shell-logo" href="/" aria-label="BELIN — главная"><img class="belin-brand-full" src="/assets/belin-logo-dark.svg" width="132" height="47" alt="BELIN"></a><nav class="seo-navigation" aria-label="Навигация"><a href="/services">Услуги</a><a href="/templates">Шаблоны</a><a href="/#contacts">Контакты</a><a href="/dashboard/">Кабинет</a></nav></div>';
+ if(url==='/templates'||url.startsWith('/templates/')){
+   const mark=header.querySelector('.wordmark');
+   mark.classList.add('template-mark');
+   mark.innerHTML='<img src="/assets/template-wordmark.svg" width="4670" height="760" alt="BELIN template">';
+ }
+ const samples=document.querySelector('#template .template-samples');
+ if(samples)samples.innerHTML=templates.filter(x=>safeURL(x.image)).slice(0,3).map(t=>`<img loading="lazy" src="${esc(safeURL(t.image))}" width="1280" height="790" alt="">`).join('');
  for(const nav of document.querySelectorAll('header nav, footer nav')){
    const after=nav.querySelector('a[href="/studio"]');
    if(after&&!nav.querySelector('a[href="/blog"]')){
@@ -75,7 +82,7 @@ for(const [path,url,title,description,style] of pages){
    if(!Array.isArray(pair)||img.hasAttribute('width')&&img.hasAttribute('height'))continue;
    img.setAttribute('width',String(pair[0]));
    img.setAttribute('height',String(pair[1]));
-   if(img.closest('.studio-sign, .product-pair, .clean-screen'))img.style.height='auto';
+   if(img.closest('.studio-sign, .product-pair, .template-screen'))img.style.height='auto';
  }
  await writeFile(file('public/'+path),'<!doctype html>'+document.documentElement.outerHTML.replace(/^<!doctype html>/i,''));
 }

@@ -131,3 +131,9 @@
 .advice a{margin-top:9px}
 .route .stamp{font-size:11px}
 }
+.template-calc .choices select{min-width:0;width:59%;text-overflow:ellipsis}
+#interactive #template-catalog-link{display:inline-block;font-size:15px;line-height:1.35;color:white;border-color:#ffffff88;margin-bottom:8px}
+#interactive .receipt .row span{min-width:0;overflow-wrap:anywhere}
+#interactive .receipt .row b{max-width:51%;text-align:right;white-space:normal;overflow-wrap:anywhere}
+#interactive .receipt [hidden]{display:none!important}
+@media(max-width:480px){.template-calc .choices:first-child{align-items:flex-start;flex-direction:column}.template-calc .choices select{width:100%;max-width:none}}

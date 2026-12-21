@@ -79,11 +79,11 @@ export const sizes = {
   "/assets/clean-preview-desktop.webp": [1280,790],
   "/assets/clean-preview-mobile.webp": [390,844],
   "/assets/optimized/belin-chrome-1200-db66ab4074.webp": [1200,431],
-  "/assets/rosa-preview-desktop.webp": [1200,850],
   "/assets/rosa-store-preview-desktop.webp": [1200,850],
   "/assets/rosa-store-preview-mobile.webp": [390,844],
   "/assets/sloy-preview-desktop.webp": [1200,850],
   "/assets/sloy-preview-mobile.webp": [390,844],
   "/assets/studio-form-480.webp": [480,480],
-  "/assets/studio-form-900.webp": [900,900]
+  "/assets/studio-form-900.webp": [900,900],
+  "/assets/template-wordmark.svg": [4670,760]
 };

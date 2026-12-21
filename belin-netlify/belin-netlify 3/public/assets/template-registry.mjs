@@ -1,0 +1,18 @@
+// Public catalog entries and provisioned customer sites have different lifecycles.
+// A product can be viewed and ordered without having a hosted editor.
+// Only explicitly registered renderers can handle publications and submissions.
+const registered=[
+  {key:'belin-clean',prefix:'clean',label:'Clean',editor:'/dashboard/editor/',
+    load:async()=>{
+      const {renderClean,normalizeContent,validatePublication,defaults}=await import('./clean.mjs');
+      return {render:renderClean,normalizeContent,validatePublication,defaults};
+    }},
+];
+export function siteTemplate(key){
+  return registered.find(template=>template.key===key);
+}
+export function templateForAddress(slug){
+  if(typeof slug!=='string')return;
+  const match=slug.match(/^([a-z0-9-]+)-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/);
+  if(match)return registered.find(template=>template.prefix===match[1]);
+}

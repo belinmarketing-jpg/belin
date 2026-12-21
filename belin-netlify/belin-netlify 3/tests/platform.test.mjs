@@ -74,3 +74,13 @@ test('the known demonstration site is noindex even when served by a function rew
  for(const path of ['site/clean-'+demo,'privacy/clean-'+demo]){const page=await f.handler(f.event(path));assert.equal(page.statusCode,200);assert.equal(page.headers['X-Robots-Tag'],'noindex, nofollow')}
  const normal=fixture();normal.site.status='published';normal.site.published_content=content();assert.equal((await normal.handler(normal.event('site/clean-'+id))).headers['X-Robots-Tag'],undefined);
 });
+
+test('unregistered products cannot use a different template for publication, viewing or leads',async()=>{
+ const f=fixture();
+ f.site.template_key='other-product';f.site.status='published';f.site.published_content=content();
+ assert.equal((await f.handler(f.event('site/clean-'+id))).statusCode,404);
+ assert.equal((await f.handler(f.event('site/other-'+id))).statusCode,404);
+ assert.equal((await f.handler(f.event('sites/'+id+'/publish','POST',{},'valid'))).statusCode,400);
+ assert.equal((await f.handler(f.event('sites/clean-'+id+'/leads','POST',{name:'Гость',contact:'example',message:'',consent:true}))).statusCode,404);
+ assert.deepEqual(f.calls,[]);
+});

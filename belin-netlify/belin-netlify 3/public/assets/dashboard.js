@@ -1,4 +1,5 @@
 (async()=>{
+  const {siteTemplate,templateForAddress}=await import('./template-registry.mjs');
   const status=document.getElementById('status'),sites=document.getElementById('sites'),inbox=document.getElementById('inbox');
   const element=(tag,text,className)=>{const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node};
   try{
@@ -11,8 +12,9 @@
     if(!data?.length)sites.append(element('p','У вас пока нет сайтов. После покупки сайт появится здесь.','empty'));
     for(const site of data||[]){
       const card=element('article','','site');const info=element('div','');info.append(element('h3',site.name||'Сайт'),element('p',site.status==='published'?'Опубликован':'Черновик','sub'));card.append(info);
-      if(site.template_key==='belin-clean'){const edit=element('a','Редактировать →');edit.href='/dashboard/editor/?id='+encodeURIComponent(site.id);card.append(edit)}
-      if(site.status==='published'&&/^clean-[0-9a-f-]{36}$/.test(site.slug||'')){const link=element('a','Открыть сайт ↗');link.href='/s/'+site.slug;link.target='_blank';link.rel='noopener';card.append(link)}
+      const template=siteTemplate(site.template_key);
+      if(template?.editor){const edit=element('a','Редактировать →');edit.href=template.editor+'?id='+encodeURIComponent(site.id);card.append(edit)}
+      if(site.status==='published'&&template&&templateForAddress(site.slug)===template){const link=element('a','Открыть сайт ↗');link.href='/s/'+site.slug;link.target='_blank';link.rel='noopener';card.append(link)}
       sites.append(card);
     }
     const siteNames=new Map((data||[]).map(site=>[site.id,site.name||'Сайт']));

@@ -1,5 +1,5 @@
 import {pathFor,picture,topics} from './journal.mjs';
-import {widgets} from './journal-tools.mjs';
+import {widgets,budgetWidget} from './journal-tools.mjs';
 import {sizes} from '../public/assets/image-sizes.mjs';
 import {safeURL,escapeHTML as esc} from '../public/assets/storefront.mjs';
 
@@ -108,7 +108,7 @@ export function formatBody(body,articles){
  return {toc,bodyHTML:parts.join('\n')};
 }
 
-function article(a,items){
+function article(a,items,templates){
  const {toc,bodyHTML}=formatBody(a.body,items);
  const next=items.filter(x=>x.slug!==a.slug).sort((x,y)=>Number(y.category===a.category)-Number(x.category===a.category)).slice(0,2);
  const chapter=`<nav class="chapters" aria-label="Разделы статьи">${a.widget?'<a href="#interactive">'+toolNames[a.widget]+'</a>':''}${toc.map((t,i)=>`<a href="#part-${i+1}">${esc(t)}</a>`).join('')}</nav>`;
@@ -122,7 +122,7 @@ function article(a,items){
   </div><div class="artwork">${cover(a,true)}</div></div>
   <div class="reading" id="reading"><aside class="side"><div><h2>Содержание</h2>${chapter}<a class="upward" href="#top">Наверх ↑</a></div></aside>
     <div class="prose"><details class="contents"><summary>Содержание</summary>${chapter}</details>
-    ${a.widget?'<div id="interactive">'+widgets[a.widget]+'</div>':''}
+    ${a.widget?'<div id="interactive">'+(a.widget==='budget'?budgetWidget(templates):widgets[a.widget])+'</div>':''}
     ${bodyHTML||'<p>Здесь появится текст статьи.</p>'}
     ${a.updatedAt!==a.publishedAt?'<p class="caption">Обновлено '+date(a.updatedAt)+'</p>':''}
     <div class="end"><a href="/blog">${icon('back')} Все материалы</a><button type="button" data-copy>${icon('copy')} Скопировать ссылку</button></div>
@@ -132,7 +132,7 @@ function article(a,items){
  ${next.length?`<section class="next"><div class="break"><h2>Читайте также</h2></div><div class="listing">${next.map(c=>card(c)).join('')}</div></section>`:''}</main>`;
 }
 
-export function journalHTML(items,slug='',preview=null){
+export function journalHTML(items,slug='',preview=null,templates=[]){
  const a=preview||items.find(item=>item.slug===slug),missing=!!slug&&!a;
  const url=origin+(a?pathFor(a):root);
  const title=missing?'Материал не найден':a?a.title+' — BELIN Journal':'BELIN Journal — журнал о дизайне, разработке и маркетинге';
@@ -154,7 +154,7 @@ export function journalHTML(items,slug='',preview=null){
  <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/fonts/onest.css">
  <link rel="stylesheet" href="${assets}journal.css">${a?.widget?'<link rel="stylesheet" href="'+assets+'tools.css"><script defer src="'+assets+'tools.js"></script>':''}
  <script defer src="${assets}journal.js"></script></head><body${preview?' data-preview':''}>
- ${header(!!a)}${missing?'<main class="wrap blank"><h1>Материал не найден</h1><a href="/blog">К журналу ↗</a></main>':a?article(a,items):front(items)}${footer}</body></html>`;
+ ${header(!!a)}${missing?'<main class="wrap blank"><h1>Материал не найден</h1><a href="/blog">К журналу ↗</a></main>':a?article(a,items,templates):front(items)}${footer}</body></html>`;
 }
 export function rss(items){
  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>BELIN Journal</title><link>${origin}/blog</link><description>Практика студии BELIN. Дизайн, разработка и маркетинг.</description><language>ru</language>

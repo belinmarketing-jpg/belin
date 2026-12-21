@@ -9,6 +9,10 @@
 [functions]
   node_bundler = "esbuild"
 [[redirects]]
+  from = "/template"
+  to = "/templates"
+  status = 301
+[[redirects]]
   from = "/journal"
   to = "/blog"
   status = 301
