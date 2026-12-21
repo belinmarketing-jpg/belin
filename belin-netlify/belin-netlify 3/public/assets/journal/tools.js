@@ -18,7 +18,7 @@ by('extra').hidden=true;
 const slip=document.querySelector('.slip');
 slip.hidden=plan===0&&!template.value;
 if(slip.hidden){
-  by('limit').textContent='Выберите вариант из каталога. У каждого шаблона свои условия запуска и поддержки.';
+  by('limit').textContent='Выберите шаблон. В расчёт войдут запуск и 12 месяцев сопровождения. Адаптацию можно добавить отдельно.';
   return;
 }
 if(plan===0&&!quoted){

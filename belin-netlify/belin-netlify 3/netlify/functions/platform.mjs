@@ -7,7 +7,7 @@ const hash=value=>createHash('sha256').update(value).digest('hex');
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const json=(body,statusCode=200)=>({statusCode,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'},body:JSON.stringify(body)});
 const fail=(message,status=400)=>json({error:message},status);
-const html=(body,noindex=false)=>({statusCode:200,headers:{...(noindex?{'X-Robots-Tag':'noindex, nofollow'}:{}),'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https:; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'"},body});
+const html=(body,noindex=false)=>({statusCode:200,headers:{...(noindex?{'X-Robots-Tag':'noindex, nofollow'}:{}),'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src https:; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'"},body});
 function readBody(event){
   if(!/^application\/json(?:;|$)/i.test(event.headers['content-type']||''))throw Error('Ожидается JSON');
   const raw=event.isBase64Encoded?Buffer.from(event.body||'','base64').toString('utf8'):event.body||'{}';
@@ -68,7 +68,7 @@ export function createPlatformHandler({client=createClient,env=process.env,logge
       if(leads){
         if(event.httpMethod!=='POST')return fail('Метод не поддерживается',405);
         const template=templateForAddress(leads[1]);
-        if(!template)return fail('Сайт не найден',404);
+        if(!template?.acceptsLeads)return fail('Сайт не найден',404);
         if(!sameOrigin(event))return fail('Недопустимый источник запроса',403);
         let body;try{body=readBody(event)}catch{return fail('Проверьте формат и размер запроса')}
         if(body.website)return json({ok:true},201);

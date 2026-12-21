@@ -133,6 +133,10 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 [[headers]]
+  for = "/templates/proem/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
   for = "/s/clean-43ae3143-207f-47a3-8c33-f85584a19efd*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"

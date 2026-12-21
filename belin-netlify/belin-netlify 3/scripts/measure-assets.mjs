@@ -19,7 +19,7 @@ export async function measureAssets(shop){
   for(const slug of ['',...visible.map(c=>c.slug)])collect(html(visible,slug));
   collect(studio);
   if(shop)collect(shop);
-  for(const name of ['index','services','templates','templates/clean/index']){
+  for(const name of ['index','services','templates','templates/clean/index','templates/proem/index']){
     collect(await readFile(new URL(name+'.html',local),'utf8'));
   }
   const sizes={};

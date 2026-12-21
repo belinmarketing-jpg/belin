@@ -14,7 +14,20 @@
     const option = document.createElement('option');
     option.value = value.slice(0,100); option.textContent = value;
     form.elements.service.append(option); form.elements.service.value = option.value;
-    if (!form.elements.message.value) form.elements.message.value = 'Интересует ' + (template ? 'шаблон ' : 'услуга ') + choice + '.';
+    const message = form.elements.message;
+    const initial = 'Интересует ' + (template ? 'шаблон ' : 'услуга ') + choice + '.';
+    if (!message.value) {
+      message.value = initial;
+      if (template) {
+        Promise.all([import('./storefront.mjs'), window.BELIN_PUBLIC_DATA?.catch(() => null)])
+          .then(([{mergeTemplates},data]) => {
+            const item = mergeTemplates(data?.templates).find(t => choice === t.title || choice === t.title + ' — BELIN');
+            if (item && message.value === initial && form.elements.service.value === option.value) {
+              message.value = initial + ' Запуск за ' + item.price + ', сопровождение ' + item.annual.monthly + ' ₽ в месяц.';
+            }
+          }).catch(() => {});
+      }
+    }
   }
   document.querySelectorAll('a[data-enquiry]').forEach(link => {
     link.addEventListener('click', () => {

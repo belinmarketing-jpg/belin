@@ -22,22 +22,23 @@ test('collection, filters and empty dialog have no product data outside catalog 
  }
  grid.remove();
  assert.ok(catalog.querySelector('#template-dialog'));
- assert.doesNotMatch(catalog.querySelector('main').outerHTML,/clean|329 ₽|7 000|клининг/i);
+ assert.doesNotMatch(catalog.querySelector('main').outerHTML,/clean|клининг/i);
+ for(const term of ['329 ₽','7 000 ₽','12 000 ₽','5 000 ₽'])assert.ok(catalog.querySelector('main').textContent.includes(term));
  const main=doc(await source('index.html'));
  assert.equal(main.querySelector('#template a').getAttribute('href'),'/templates');
  assert.equal(new Set([...main.querySelectorAll('#template img')].map(img=>img.getAttribute('src'))).size,3);
 });
 
-test('future public template can be quoted independently with or without a demo and without a ready renderer',()=>{
+test('future templates use the shared tariff without requiring a demo or registered renderer',()=>{
  const rows=mergeTemplates([{...live,published:false,title:'Черновик'},live]);
- assert.equal(rows.length,4);
+ assert.equal(rows.length,mergeTemplates().length+1);
  const item=rows.at(-1),d=doc(templateCard(item));
  assert.equal(item.title,live.title);
  assert.equal(d.querySelector('h2').textContent,live.title);
  assert.equal(d.querySelector('[data-template-demo]'),null);
  assert.equal(d.querySelector('img'),null);
- assert.equal(d.querySelector('.template-price').textContent,live.price);
- assert.doesNotMatch(templateCard(item),/clean|329|7 000/i);
+ assert.equal(d.querySelector('.template-price').textContent,'7 000 ₽');
+ assert.doesNotMatch(templateCard(item),/clean|329|18 000/i);
  assert.ok(d.querySelector('[data-template-details]'));
  assert.equal(new URL(d.querySelector('.buy').getAttribute('href'),'https://belin.su').searchParams.get('template'),live.title);
  const demo={...live,demo_url:'/templates/new/demo/',image:'/uploads/new.jpg'};
@@ -51,16 +52,16 @@ test('template calculator starts without a product and uses only the chosen rate
  assert.equal(widget.querySelector('[data-plan="0"]').textContent,'Шаблон');
  const list=[...widget.querySelectorAll('#template-model option')];
  assert.equal(list[0].getAttribute('value'),'');
- assert.deepEqual(list.slice(1).map(o=>o.textContent),['Clean','СЛОЙ','РОСА',live.title]);
- for(const el of list.slice(2)){
-   assert.equal(el.hasAttribute('data-start'),false);
-   assert.equal(el.hasAttribute('data-monthly'),false);
+ assert.deepEqual(list.slice(1).map(o=>o.textContent),['Clean','СЛОЙ','РОСА','Проём',live.title]);
+ for(const el of list.slice(1)){
+   const {start,monthly,adaptation}=el.dataset;
+   const year=el.textContent==='РОСА'?15948:10948;
+   assert.equal(+monthly,329);assert.equal(+adaptation,5000);
+   assert.equal(+start+12*monthly,year);assert.equal(+start+12*monthly+Number(adaptation),year+5000);
    assert.equal(new URL(el.dataset.url,'https://belin.su').searchParams.get('q'),el.textContent);
  }
- assert.equal(list.at(-1).dataset.cost,live.price);
- const {start,monthly,adaptation}=list[1].dataset;
- assert.equal(+start+12*monthly,10948);assert.equal(+start+12*monthly+Number(adaptation),15948);
- assert.equal(doc(budgetWidget([{title:'BELIN Clean',price:'По запросу'}])).querySelector('[data-monthly]'),null);
+ assert.equal(list.at(-1).dataset.cost,'7 000 ₽');
+ assert.equal(doc(budgetWidget([{title:'BELIN Clean',price:'По запросу'}])).querySelector('[data-monthly]').dataset.start,'7000');
 });
 
 test('customer template routing is explicit and preserves existing hosted sites',async()=>{

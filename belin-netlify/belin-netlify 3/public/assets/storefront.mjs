@@ -1,22 +1,37 @@
+// BELIN template pricing is based on format. A multi-page shop pays the supplement once.
+const baseFee=7000, supplement=5000, monthly=329, adaptation=5000;
+const rub=n=>n.toLocaleString('ru-RU',{useGrouping:'always'}).replace(/[\u00a0\u202f]/g,' ')+' ₽';
+export function templateTerms({format='single',multipage=false,shop=false}={}){
+  const extended=multipage||shop||format==='shop'||format==='multi';
+  const start=baseFee+(extended?supplement:0);
+  const includes='Домен и хостинг на первый год включены. Сопровождение оплачивается с запуска. Продление домена отдельно.';
+  const annual={start,monthly,adaptation,includes};
+  const setup='Домен и хостинг на первый год включены. Сопровождение с запуска — '+rub(monthly)+' в месяц. По желанию адаптируем под бренд за '+rub(adaptation)+'. Продление домена оплачивается отдельно.';
+  return {price:rub(start),setup,annual};
+}
+
 export const featuredTemplates = [{
   id: 'belin-clean', tone:'mint',
-  setup:'Домен и хостинг на первый год входят в стоимость. Сопровождение с запуска — 329 ₽ в месяц. По желанию адаптируем под бренд за 5 000 ₽. Продление домена оплачивается отдельно.',
-  annual:{start:7000,monthly:329,adaptation:5000,includes:'Домен и хостинг на первый год включены. Сопровождение оплачивается с момента запуска.'},
   title: 'Clean', category: 'Клининг',
   description: 'Клиент выбирает тип уборки, вводит площадь и видит расчёт. Владелец меняет услуги и цены в редакторе и получает заявки в кабинете.',
-  price: '7 000 ₽', image: '/assets/clean-preview-desktop.webp',
+  format:'single', image: '/assets/clean-preview-desktop.webp',
   demo_url: '/templates/clean/demo/', details_url: '/templates/clean/', preview_base: '/assets/clean-preview-', published: true
 }, {
   id: 'belin-sloy', tone:'sand', title: 'СЛОЙ', category: 'Мебель на заказ',
   description: 'Покупатель смотрит работы мастерской, выбирает тип мебели, указывает размеры и записывается на замер.',
-  price: 'По запросу', image: '/assets/sloy-preview-desktop.webp',
+  format:'single', image: '/assets/sloy-preview-desktop.webp',
   demo_url: '/templates/sloy/demo/', details_url: '/templates/sloy/demo/', preview_base: '/assets/sloy-preview-', published: true
 }, {
   id: 'belin-rosa', tone:'rose', title: 'РОСА', category: 'Цветы и подарки',
   description: 'Покупатель выбирает букет, добавляет открытку и оформляет заказ с доставкой или самовывозом.',
-  price: 'По запросу', image: '/assets/rosa-store-preview-desktop.webp',
+  format:'shop', image: '/assets/rosa-store-preview-desktop.webp',
   demo_url: '/templates/rosa/demo/', details_url: '/templates/rosa/demo/', preview_base: '/assets/rosa-store-preview-', published: true
-}];
+}, {
+  id:'belin-proem', tone:'lime', title:'Проём', category:'Ремонт квартир', format:'single',
+  description:'Клиент сравнивает интерьер до и после ремонта, выбирает отделку и получает расчёт работ и материалов по площади квартиры.',
+  image:'/assets/proem-preview-desktop.webp', preview_base:'/assets/proem-preview-',
+  demo_url:'/templates/proem/demo/', details_url:'/templates/proem/', published:true
+}].map(t=>({...t,...templateTerms(t)}));
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -32,7 +47,7 @@ export function enquiryURL(kind, title) {
 
 // Template metadata belongs to the individual product. A new public record does
 // not inherit another product's demo, price components or editor capabilities.
-const folded=value=>String(value??'').trim().normalize('NFC').toLocaleLowerCase('ru');
+const folded=value=>String(value??'').trim().normalize('NFC').toLocaleLowerCase('ru').replaceAll('ё','е');
 const bundled=new Map(featuredTemplates.map(t=>[folded(t.title),t]));
 export function mergeTemplates(rows = []) {
   const result=new Map(featuredTemplates.map(t=>[folded(t.title),{...t}]));
@@ -44,17 +59,15 @@ export function mergeTemplates(rows = []) {
     const row={...source,title};
     if(base){
       const entry={...base};
-      for(const field of ['category','description','price']){
+      for(const field of ['category','description']){
         if(typeof row[field]==='string'&&row[field].trim())entry[field]=row[field].trim();
-      }
-      if(entry.annual&&entry.price.replace(/\s/g,'')!==base.price.replace(/\s/g,'')){
-        delete entry.annual;
-        delete entry.setup;
       }
       result.set(key,entry);
     }else{
-      delete row.annual;delete row.setup;
-      result.set(key,row);
+      // The current admin schema stores the format selection in the price column.
+      const extended=String(row.price||'').replace(/[\s₽]/g,'')===String(baseFee+supplement);
+      const format=row.format||(row.shop?'shop':row.multipage||extended?'multi':'single');
+      result.set(key,{...row,format,...templateTerms({...row,format})});
     }
   }
   return [...result.values()];
@@ -67,7 +80,8 @@ export const templatePreview=(t,device='desktop')=>safeURL(t.preview_base?t.prev
 export function templateCard(t){
   const esc=escapeHTML,src=templatePreview(t),demo=safeURL(t.demo_url),details=safeURL(t.details_url)||demo||enquiryURL('template',t.title);
   const title=esc(t.title);
-  const preview=src?`<img src="${esc(src)}" width="1280" height="790" alt="" loading="lazy">`:`<span class="template-placeholder">${title}</span>`;
+  const dim=t.id==='belin-proem'?'width="1440" height="920"':'width="1280" height="790"';
+  const preview=src?`<img src="${esc(src)}" ${dim} alt="" loading="lazy">`:`<span class="template-placeholder">${title}</span>`;
   return `<article class="template-card" data-template="${esc(templateKey(t))}" data-tone="${esc(t.tone||'ice')}">
     <div class="template-preview"><a href="${esc(details)}" data-template-details aria-label="Открыть шаблон ${title}">${preview}</a></div>
     <div class="template-body"><small>${esc(t.category||'Готовый сайт')}</small><h2>${title}</h2><p>${esc(t.description)}</p>

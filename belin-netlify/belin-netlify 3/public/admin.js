@@ -1,5 +1,10 @@
 const $ = (q) => document.querySelector(q);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function templateRate(value){
+  const choices=[['7 000 ₽','Одностраничный'],['12 000 ₽','Многостраничный или магазин']];
+  const digits=String(value||'').replace(/[\s₽]/g,'');
+  return '<label class="field"><span>Формат и цена запуска</span><select name="price">'+choices.map(([price,label])=>'<option value="'+esc(price)+'" '+(digits===price.replace(/[\s₽]/g,'')?'selected':'')+'>'+label+' · '+esc(price)+'</option>').join('')+'</select></label>';
+}
 const names = {leads:'Заявки',projects:'Кейсы',journal:'BELIN Journal',testimonials:'Отзывы',services:'Услуги',templates:'Шаблоны',settings:'Настройки',privacy:'Политика'};
 let state = null, tab = 'leads', editing = null, supabase = null, session = null;
 function flash(message) { $('#feedback').textContent = message; setTimeout(() => $('#feedback').textContent = '', 5000); }
@@ -146,7 +151,7 @@ function openEditor(id) {
     ];
   } else if (tab === 'templates') {
     const features = Array.isArray(row.features) ? row.features.join('\n') : '';
-    fields = [field('Название шаблона','title',row.title||''),field('Ниша / категория','category',row.category||''),field('Краткое описание','description',row.description||'','textarea',true),field('Цена','price',row.price||''),field('Скриншот (HTTPS URL)','image',row.image||''),field('Загрузить превью','imageUpload','','file'),field('Ссылка на живое демо (HTTPS)','demo_url',row.demo_url||''),field('Что входит (по строкам)','featuresText',features,'textarea',true),field('Порядок','sort',row.sort||0,'number'),field('Опубликовать','published',id?row.published:true,'checkbox')];
+    fields = [field('Название шаблона','title',row.title||''),field('Ниша / категория','category',row.category||''),field('Краткое описание','description',row.description||'','textarea',true),templateRate(row.price),field('Скриншот (HTTPS URL)','image',row.image||''),field('Загрузить превью','imageUpload','','file'),field('Ссылка на живое демо (HTTPS)','demo_url',row.demo_url||''),field('Что входит (по строкам)','featuresText',features,'textarea',true),field('Порядок','sort',row.sort||0,'number'),field('Опубликовать','published',id?row.published:true,'checkbox')];
   } else {
     fields = [field('Имя','name',row.name||''),field('Должность · компания. Для привязки кейса добавьте в конце | /cases/slug','role',row.role||'','text',true),field('Текст отзыва','body',row.body||'','textarea',true),field('Публикация текста и подписи согласована с автором','published',id?row.published:false,'checkbox',true)];
   }

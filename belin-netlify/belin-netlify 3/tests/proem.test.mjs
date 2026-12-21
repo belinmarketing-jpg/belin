@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {parseHTML} from 'linkedom';
+import {templateForAddress,siteTemplate} from '../public/assets/template-registry.mjs';
+import {mergeTemplates,templateTerms} from '../public/assets/storefront.mjs';
+import {normalizeContent,validatePublication,editorFields,render,defaults} from '../public/assets/proem.mjs';
+
+const slug='proem-11111111-1111-4111-8111-111111111111';
+test('template formats share one tariff and a shop with multiple pages pays a single supplement',()=>{
+ const single=templateTerms(),extra=templateTerms({format:'multi'});
+ assert.equal(single.annual.start,7000);
+ assert.equal(extra.annual.start,12000);
+ assert.deepEqual(extra,templateTerms({shop:true,multipage:true}));
+ assert.deepEqual(extra,templateTerms({format:'shop'}));
+ assert.deepEqual({...single.annual,start:12000},extra.annual);
+ const rows=mergeTemplates([{title:'Проем',price:'35 000 ₽'},{title:'Ателье',price:'12 000 ₽'},{title:'Авто',multipage:true},{title:'Кофе'}]);
+ assert.deepEqual(rows.map(t=>t.annual.start),[7000,7000,12000,7000,12000,12000,7000]);
+ assert.equal(rows[3].title,'Проём');
+});
+test('renovation demo is reproducible and cannot send a request',async()=>{
+ const page=await readFile(new URL('../public/templates/proem/demo/index.html',import.meta.url),'utf8');
+ assert.equal(page,render(defaults,{demo:true}));
+ const {document}=parseHTML(page);
+ assert.match(document.querySelector('[name=robots]').content,/noindex/);
+ assert.equal(document.querySelector('form,[href^="mailto:"],[href^="tel:"]'),null);
+ assert.equal(document.querySelectorAll('input[name=work]').length,3);
+ assert.equal(document.querySelectorAll('input[name=finish]').length,3);
+ assert.equal(document.querySelectorAll('[data-line]').length,4);
+ assert.ok(document.querySelector('a[href="/templates/proem/"]'));
+ assert.equal(document.querySelectorAll('main [data-view]').length,2);
+});
+test('editor and hosted site use renovation content and reject invalid settings',async()=>{
+ const t=siteTemplate('belin-proem');
+ assert.equal(templateForAddress(slug),t);
+ assert.equal((await t.load()).render,render);
+ assert.match(editorFields('services',(_,key)=>key),/completeBase/);
+ assert.throws(()=>validatePublication(defaults));
+ for(const invalid of [{defaultArea:9},{defaultArea:301},{standard:0},{refresh:1.9},{deep:'red'},{heroImage:'javascript:void(0)'},{beforeImage:'http://example.org/a.png'}])assert.throws(()=>normalizeContent(invalid));
+ const d=normalizeContent({...defaults,phone:'+7 (000) 000-00-00',email:'qa@example.invalid',company:'<b>Дом</b>',complete:3450,privacyText:'Текст для проверки. '.repeat(8),operatorName:'Тест'});
+ assert.throws(()=>validatePublication({...d,heroImage:'https://example.org/img.webp'}));
+ assert.throws(()=>render(d,{slug:'clean-'+slug.slice(6)}));
+ const page=render(validatePublication(d),{slug});
+ const {document}=parseHTML(page);
+ assert.equal(document.querySelector('.brand').textContent,'<b>Дом</b>');
+ assert.equal(document.querySelector('.brand b'),null);
+ assert.equal(document.querySelector('[name=work][checked]').getAttribute('value'),'3450');
+ assert.ok(document.querySelector('[href="mailto:qa@example.invalid"]'));
+ assert.ok(document.querySelector('[href="tel:+70000000000"]'));
+ assert.doesNotMatch(render(d,{preview:true}),/mailto:|tel:/);
+});

@@ -2,7 +2,9 @@
 // A product can be viewed and ordered without having a hosted editor.
 // Only explicitly registered renderers can handle publications and submissions.
 const registered=[
-  {key:'belin-clean',prefix:'clean',label:'Clean',editor:'/dashboard/editor/',
+  {key:'belin-proem',prefix:'proem',label:'Проём',editor:'/dashboard/editor/',
+    load:()=>import('./proem.mjs')},
+  {key:'belin-clean',prefix:'clean',label:'Clean',acceptsLeads:true,editor:'/dashboard/editor/',
     load:async()=>{
       const {renderClean,normalizeContent,validatePublication,defaults}=await import('./clean.mjs');
       return {render:renderClean,normalizeContent,validatePublication,defaults};

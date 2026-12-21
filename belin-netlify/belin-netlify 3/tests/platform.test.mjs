@@ -84,3 +84,21 @@ test('unregistered products cannot use a different template for publication, vie
  assert.equal((await f.handler(f.event('sites/clean-'+id+'/leads','POST',{name:'Гость',contact:'example',message:'',consent:true}))).statusCode,404);
  assert.deepEqual(f.calls,[]);
 });
+
+test('renovation site publishes separately, with direct contact and no lead storage route',async()=>{
+ const f=fixture(),{defaults,normalizeContent}=await import('../public/assets/proem.mjs');
+ const url='proem-'+id;
+ f.site.template_key='belin-proem';f.site.slug=null;
+ f.site.content={...defaults,phone:'+7 (000) 000-00-00',email:'qa@example.invalid',operatorName:'Тест',privacyText:'Текст политики. '.repeat(8),company:'Бюро ремонта'};
+ const version=digest(JSON.stringify(normalizeContent(f.site.content)));
+ const result=await f.handler(f.event('sites/'+id+'/publish','POST',{expectedDraftVersion:version},'valid'));
+ assert.equal(result.statusCode,200);assert.equal(JSON.parse(result.body).url,'/s/'+url);
+ const page=await f.handler(f.event('site/'+url));
+ assert.equal(page.statusCode,200);assert.match(page.body,/Бюро ремонта/);
+ assert.match(page.body,/mailto:qa@example.invalid/);
+ assert.ok(page.headers['Content-Security-Policy'].includes("font-src 'self'"));
+ assert.equal((await f.handler(f.event('privacy/'+url))).statusCode,200);
+ assert.equal((await f.handler(f.event('site/clean-'+id))).statusCode,404);
+ assert.equal((await f.handler(f.event('sites/'+url+'/leads','POST',{}))).statusCode,404);
+ assert.equal(f.calls.filter(c=>c.rpc).length,0);
+});

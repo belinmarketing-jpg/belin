@@ -1,3 +1,4 @@
+import {render as renderProem,defaults as proemDefaults} from '../public/assets/proem.mjs';
 import {measureAssets} from './measure-assets.mjs';
 import {offerData,comparisonHTML} from '../public/assets/service-comparison.mjs';
 import {serviceDisplay} from '../public/assets/service-display.mjs';
@@ -31,7 +32,10 @@ styles.ecommerce=['assets/fonts/onest.css','assets/studio.css','assets/home.css'
 styles.services=[...styles.catalog,'assets/plans.css'];
 for(const [key,paths] of Object.entries(styles)){const source=(await Promise.all(paths.map(p=>readFile(file('public/'+p),'utf8')))).join('\n');const r=await build({stdin:{contents:source,resolveDir:file('public/').pathname,loader:'css'},bundle:true,external:['/assets/*','/templates/*'],minify:true,write:false,logLevel:'silent'});const buf=r.outputFiles[0].contents;const hash=createHash('sha256').update(buf).digest('hex').slice(0,12);css[key]='/assets/optimized/'+key+'-'+hash+'.css';await writeFile(file('public'+css[key]),buf);}
 const origin='https://belin.su',organization={'@type':'Organization','@id':origin+'/#organization',name:'BELIN',url:origin+'/',logo:origin+'/assets/belin-logo-dark.svg',email:'belin@belin.su',telephone:'+79000758850'};
+await mkdir(file('public/templates/proem/demo/'),{recursive:true});
+await writeFile(file('public/templates/proem/demo/index.html'),renderProem(proemDefaults,{demo:true}));
 const pages=[
+ ['templates/proem/index.html','/templates/proem/','Проём — шаблон сайта ремонта квартир с калькулятором','Одностраничный сайт для студии ремонта за 7 000 ₽. Сравнение интерьера до и после, расчёт стоимости работ и материалов, редактор и демоверсия.','catalog'],
  ['services/ecommerce.html',...ecommerceMeta,'ecommerce'],
  ['studio.html','/studio','Команда BELIN — дизайн, разработка и маркетинг','Кто работает над сайтами, магазинами и приложениями BELIN. Роли в студии и этапы работы на примерах Пипл, Инжекса и MindShift.','studio'],
  ['index.html','/','BELIN — студия дизайна и разработки сайтов','Студия дизайна и разработки BELIN. Создаём сайты, фирменный стиль, веб-приложения и сервисы автоматизации. Портфолио, услуги и цены.','home'],
@@ -69,7 +73,7 @@ for(const [path,url,title,description,style] of pages){
    graph[2].mainEntity={'@id':id};
    graph.push({'@type':'Service','@id':id,name:shopName,serviceType:'Разработка интернет-магазинов',url:origin+url,description,provider:{'@id':organization['@id']}});
    graph.push({'@type':'BreadcrumbList',itemListElement:[['BELIN','/'],['Услуги','/services'],['Интернет-магазины',url]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:origin+path}))});
- }else if(url!=='/')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'BELIN',item:origin+'/'},{'@type':'ListItem',position:2,name:url==='/studio'?'Студия':url.startsWith('/templates/')?'Шаблоны':url==='/services'?'Услуги':'Шаблоны',item:origin+(url.startsWith('/templates/')?'/templates':url)},...(url.startsWith('/templates/')?[{'@type':'ListItem',position:3,name:'Clean',item:origin+url}]:[])]});
+ }else if(url!=='/')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'BELIN',item:origin+'/'},{'@type':'ListItem',position:2,name:url==='/studio'?'Студия':url.startsWith('/templates/')?'Шаблоны':url==='/services'?'Услуги':'Шаблоны',item:origin+(url.startsWith('/templates/')?'/templates':url)},...(url.startsWith('/templates/')?[{'@type':'ListItem',position:3,name:templates.find(t=>t.details_url===url)?.title||title,item:origin+url}]:[])]});
  if(url==='/studio'){graph[2]['@type']='AboutPage';graph[2].about={'@id':organization['@id']};organization.founder={'@type':'Person',name:'Тимофей Белин'};}
  if(url==='/services')graph.push({'@type':'ItemList',name:'Услуги BELIN',numberOfItems:services.length,itemListElement:services.map((x,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Service',name:x.title,description:x.description,...(isShop(x)?{url:origin+shopPath}:{}),provider:{'@id':organization['@id']}}}))});
  if(url==='/templates')graph.push({'@type':'ItemList',name:'Шаблоны',numberOfItems:templates.length,itemListElement:templates.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.title,url:new URL(safeURL(x.details_url)||safeURL(x.demo_url)||'/templates',origin).href}))});

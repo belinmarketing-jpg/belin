@@ -82,6 +82,8 @@ export const sizes = {
   "/assets/journal/budget-720.webp": [720,480],
   "/assets/journal/platform-720.webp": [720,480],
   "/assets/optimized/belin-chrome-1200-db66ab4074.webp": [1200,431],
+  "/assets/proem-preview-desktop.webp": [1440,920],
+  "/assets/proem-preview-mobile.webp": [390,844],
   "/assets/rosa-store-preview-desktop.webp": [1200,850],
   "/assets/rosa-store-preview-mobile.webp": [390,844],
   "/assets/sloy-preview-desktop.webp": [1200,850],

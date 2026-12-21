@@ -74,7 +74,8 @@ function render(reset=true){
     node.textContent=prices.get(name)||'По запросу';
   }
  }
- const q=search.value.toLocaleLowerCase('ru').trim();
+ const normalized=s=>s.toLocaleLowerCase('ru').replaceAll('ё','е');
+ const q=normalized(search.value.trim());
  const groups=['',...new Set(rows.map(x=>x.category||'Другое'))];
  if(!groups.includes(category))category='';
  if(tabs.children.length!==groups.length||groups.some((g,i)=>tabs.children[i]?.dataset.cat!==g)){
@@ -82,9 +83,9 @@ function render(reset=true){
  }
  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.cat===category));
  const total=get('direction-count');if(total)total.textContent=String(rows.length);
- const matches=rows.filter(x=>(!category||(x.category||'Другое')===category)&&(!q||[x.title,x.category,x.description].join(' ').toLocaleLowerCase('ru').includes(q)));
+ const matches=rows.filter(x=>(!category||(x.category||'Другое')===category)&&(!q||normalized([x.title,x.category,x.description].join(' ')).includes(q)));
  // A title match should always precede incidental mentions in descriptions.
- const byName=x=>x.title.toLocaleLowerCase('ru').includes(q);
+ const byName=x=>normalized(x.title).includes(q);
  const results=q?[...matches.filter(byName),...matches.filter(x=>!byName(x))]:matches;
  count.textContent=(offline?'Показана последняя сохранённая версия. ':'')+(service?'Найдено услуг: '+results.length:(!results.length||q||category?'Найдено шаблонов: '+results.length:''));
  const shown=service?results.slice(0,limit):results;
