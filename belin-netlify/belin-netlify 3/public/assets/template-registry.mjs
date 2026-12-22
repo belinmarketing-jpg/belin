@@ -2,6 +2,8 @@
 // A product can be viewed and ordered without having a hosted editor.
 // Only explicitly registered renderers can handle publications and submissions.
 const registered=[
+  {key:'belin-krug',prefix:'krug',label:'Круг',editor:'/dashboard/editor/',
+    load:()=>import('./krug.mjs')},
   {key:'belin-hod',prefix:'hod',label:'Ход',editor:'/dashboard/editor/',
     load:()=>import('./hod.mjs')},
   {key:'belin-proem',prefix:'proem',label:'Проём',editor:'/dashboard/editor/',

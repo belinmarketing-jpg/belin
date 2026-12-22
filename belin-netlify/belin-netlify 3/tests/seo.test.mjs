@@ -5,7 +5,7 @@ import {parseHTML} from 'linkedom';
 const root=new URL('../',import.meta.url);
 test('public HTML has canonical URLs, unique metadata and parseable structured data before JavaScript',async()=>{
  const titles=new Set();
- for(const [path,url] of [['index.html','/'],['services.html','/services'],['services/ecommerce.html','/services/ecommerce'],['templates.html','/templates'],['templates/clean/index.html','/templates/clean/'],['templates/proem/index.html','/templates/proem/'],['templates/hod/index.html','/templates/hod/']]){
+ for(const [path,url] of [['index.html','/'],['services.html','/services'],['services/ecommerce.html','/services/ecommerce'],['templates.html','/templates'],['templates/clean/index.html','/templates/clean/'],['templates/proem/index.html','/templates/proem/'],['templates/hod/index.html','/templates/hod/'],['templates/krug/index.html','/templates/krug/']]){
   const {document}=parseHTML(await readFile(new URL('public/'+path,root),'utf8'));
   assert.equal(document.querySelectorAll('h1').length,1);
   assert.equal(document.querySelector('link[rel=canonical]').getAttribute('href'),'https://belin.su'+url);
