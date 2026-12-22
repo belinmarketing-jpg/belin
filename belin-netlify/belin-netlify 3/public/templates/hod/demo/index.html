@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ход — автосервис в Челябинске. Расчёт стоимости и времени · Демо</title>
+<meta name="description" content="Плановое ТО, замена колодок, проверка подвески и компьютерная диагностика. Составьте план визита с ценами на работы и запчасти."><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f8f8f6"><link rel="icon" href="/templates/hod/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/onest.css"><link rel="stylesheet" href="/templates/hod/style.css">
+<style>:root{--ink:#16171a;--red:#ed301f;--paper:#f8f8f6}</style>
+<script type="application/json" id="settings">{"book":[{"id":"sport","label":"Легковой","jobs":{"oil":{"title":"Масло и масляный фильтр","labour":1200,"parts":4200,"minutes":40},"filters":{"title":"Воздушный и салонный фильтры","labour":700,"parts":1600,"minutes":20},"pads":{"title":"Передние колодки","labour":2200,"parts":4800,"minutes":60},"chassis":{"title":"Проверка подвески","labour":1400,"parts":0,"minutes":30},"scan":{"title":"Компьютерная диагностика","labour":1700,"parts":0,"minutes":45}}},{"id":"cross","label":"Кроссовер","jobs":{"oil":{"title":"Масло и масляный фильтр","labour":1440,"parts":5040,"minutes":40},"filters":{"title":"Воздушный и салонный фильтры","labour":840,"parts":1920,"minutes":20},"pads":{"title":"Передние колодки","labour":2640,"parts":5760,"minutes":60},"chassis":{"title":"Проверка подвески","labour":1680,"parts":0,"minutes":30},"scan":{"title":"Компьютерная диагностика","labour":2040,"parts":0,"minutes":45}}},{"id":"suv","label":"Внедорожник","jobs":{"oil":{"title":"Масло и масляный фильтр","labour":1680,"parts":5880,"minutes":40},"filters":{"title":"Воздушный и салонный фильтры","labour":980,"parts":2240,"minutes":20},"pads":{"title":"Передние колодки","labour":3080,"parts":6720,"minutes":60},"chassis":{"title":"Проверка подвески","labour":1960,"parts":0,"minutes":30},"scan":{"title":"Компьютерная диагностика","labour":2380,"parts":0,"minutes":45}}}],"begin":9,"close":20,"offset":5,"regular":["oil","filters","chassis"],"company":"Ход","sample":true}</script>
+<script defer src="/templates/hod/site.js"></script></head>
+<body id="top">
+<header><div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Ход · Начало"><svg aria-hidden="true" viewBox="0 0 56 34" fill="currentColor"><path d="M0 34 15 0h12L12 34zm18 0L33 0h12L30 34zM42 20l5-11h9l-5 11z"/></svg><span>Ход</span></a>
+  <nav aria-label="Разделы" id="nav"><a href="#services">Услуги</a><a href="#plan">Расчёт</a><a href="#team">О сервисе</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+  <a class="city" href="#contacts"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.2 10c0 5-7.2 11.4-7.2 11.4S4.8 15 4.8 10a7.2 7.2 0 0 1 14.4 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Челябинск</a>
+  <a class="dark action" href="#plan">Выбрать время<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button class="toggle" type="button" aria-controls="nav" aria-label="Меню" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h20M2 16h20"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap intro">
+  <div class="pitch">
+    <p class="kicker"><i></i> Независимый автосервис</p>
+    <h1><span>Машина</span> <span>в порядке<i></i></span></h1>
+    <p class="lead">Ремонт и обслуживание автомобилей в Челябинске. Выберите работы и узнайте стоимость и время визита.</p>
+    <div class="actions"><a class="action" href="#plan">Рассчитать стоимость <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="more" href="#services">Услуги <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+  </div>
+  <div class="garage" role="group" aria-label="Выберите класс автомобиля">
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="cars"><img width="1672" height="836" src="/templates/hod/media/sport.webp" alt="Легковой" data-car="0" fetchpriority="high" srcset="/templates/hod/media/sport-s.webp 824w, /templates/hod/media/sport.webp 1672w" sizes="(max-width:760px) 96vw, 55vw"><img width="1672" height="941" src="/templates/hod/media/cross.webp" alt="Кроссовер" data-car="1" hidden fetchpriority="low" srcset="/templates/hod/media/cross-s.webp 824w, /templates/hod/media/cross.webp 1672w" sizes="(max-width:760px) 96vw, 55vw"><img width="1672" height="941" src="/templates/hod/media/suv.webp" alt="Внедорожник" data-car="2" hidden fetchpriority="low" srcset="/templates/hod/media/suv-s.webp 824w, /templates/hod/media/suv.webp 1672w" sizes="(max-width:760px) 96vw, 55vw"></div>
+    <div class="changer">
+      <button type="button" data-shift="-1" aria-label="Предыдущий класс"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+      <span aria-live="polite" aria-atomic="true"><small id="count">01 / 03</small><b id="model">Легковой</b></span>
+      <button type="button" data-shift="1" aria-label="Следующий класс"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+</section>
+<section class="wrap services" id="services">
+  <div class="heading"><h2>Услуги</h2><p class="sub">Демо · цены для примера</p></div>
+  <div class="tiles"><button class="tile" data-tile="regular" aria-haspopup="dialog">
+    <span>Плановое ТО</span><small data-price="regular">9 100 ₽</small>
+    <img width="470" height="470" src="/templates/hod/media/filter.webp" alt="" loading="lazy"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
+  </button><button class="tile" data-tile="brakes" aria-haspopup="dialog">
+    <span>Тормоза</span><small data-price="brakes">7 000 ₽</small>
+    <img width="470" height="470" src="/templates/hod/media/brake.webp" alt="" loading="lazy"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
+  </button><button class="tile" data-tile="gear" aria-haspopup="dialog">
+    <span>Подвеска</span><small data-price="gear">1 400 ₽</small>
+    <img width="470" height="470" src="/templates/hod/media/strut.webp" alt="" loading="lazy"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
+  </button><button class="tile" data-tile="electro" aria-haspopup="dialog">
+    <span>Диагностика</span><small data-price="electro">1 700 ₽</small>
+    <img width="470" height="470" src="/templates/hod/media/scanner.webp" alt="" loading="lazy"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
+  </button></div>
+</section>
+<section class="wrap plan" id="plan">
+  <p class="kicker"><i></i> Калькулятор</p>
+  <h2>План визита</h2>
+  <div class="split">
+    <div class="choices">
+      <fieldset><legend><em>01</em> Автомобиль</legend>
+        <div class="types"><label><input type="radio" name="car" value="0" checked><span>Легковой</span></label><label><input type="radio" name="car" value="1" ><span>Кроссовер</span></label><label><input type="radio" name="car" value="2" ><span>Внедорожник</span></label></div>
+      </fieldset>
+      <fieldset><legend><em>02</em> Что сделать</legend>
+        <div class="job"><label><input type="checkbox" name="job" value="regular"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>
+  <span>Плановое ТО<small data-info="regular"></small></span><b data-rate="regular">9 100 ₽</b></label>
+  <details><summary>Что входит</summary><p>Заменим масло и три фильтра, проверим подвеску. Расходники подберём по модели и двигателю.</p></details></div>
+        <div class="job"><label><input type="checkbox" name="job" value="oil"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>
+  <span>Масло и масляный фильтр<small data-info="oil"></small></span><b data-rate="oil">5 400 ₽</b></label>
+  <details><summary>Что входит</summary><p>Замена моторного масла и масляного фильтра. В расходниках учтены масло, фильтр и уплотнение.</p></details></div><div class="job"><label><input type="checkbox" name="job" value="filters"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>
+  <span>Воздушный и салонный фильтры<small data-info="filters"></small></span><b data-rate="filters">2 300 ₽</b></label>
+  <details><summary>Что входит</summary><p>Снимаем старые фильтры, очищаем посадочные места и устанавливаем два новых фильтра.</p></details></div><div class="job"><label><input type="checkbox" name="job" value="pads"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>
+  <span>Передние колодки<small data-info="pads"></small></span><b data-rate="pads">7 000 ₽</b></label>
+  <details><summary>Что входит</summary><p>Проверяем состояние дисков и направляющих, меняем колодки на передней оси. Диски и их замена в расчёт не входят.</p></details></div><div class="job"><label><input type="checkbox" name="job" value="chassis"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>
+  <span>Проверка подвески<small data-info="chassis"></small></span><b data-rate="chassis">1 400 ₽</b></label>
+  <details><summary>Что входит</summary><p>На подъёмнике проверяем люфты, состояние сайлентблоков, пыльников и амортизаторов. Обсуждаем, что требует внимания.</p></details></div><div class="job"><label><input type="checkbox" name="job" value="scan"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>
+  <span>Компьютерная диагностика<small data-info="scan"></small></span><b data-rate="scan">1 700 ₽</b></label>
+  <details><summary>Что входит</summary><p>Считываем коды ошибок, сверяем показания датчиков и разбираем результаты. Углублённый поиск неисправности согласуем отдельно.</p></details></div>
+        <label class="supplies"><input type="checkbox" id="own"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>Приеду со своими запчастями</label>
+      </fieldset>
+      <fieldset id="visit"><legend><em>03</em> Когда удобно</legend>
+        <div class="dates"><label>День<select id="day"></select></label><label>Начало<select id="time"></select></label></div>
+        <p id="hint" role="status">Время ориентировочное. Запись подтверждает мастер.</p>
+      </fieldset>
+    </div>
+    <aside id="bill" aria-label="Итог визита">
+      <div class="ticket-head"><svg aria-hidden="true" viewBox="0 0 56 34" fill="currentColor"><path d="M0 34 15 0h12L12 34zm18 0L33 0h12L30 34zM42 20l5-11h9l-5 11z"/></svg><strong>Ваш расчёт</strong><small id="bill-class"></small></div>
+      <div id="rows"></div>
+      <dl><div><dt>Работа</dt><dd id="labour">—</dd></div><div><dt>Запчасти</dt><dd id="parts">—</dd></div><div><dt>Время в сервисе</dt><dd id="duration">—</dd></div><div id="window" hidden><dt>Желаемый визит</dt><dd id="range"></dd></div></dl>
+      <div class="total" aria-live="polite" aria-atomic="true"><span>Итого</span><strong id="total">—</strong></div>
+      <p class="conditions">Предварительно. Демонстрационные цены. Записи в сервис нет.</p>
+      <button class="action" id="save" type="button" disabled>Скачать расчёт <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
+      <div class="extras"><button id="copy" type="button" disabled>Скопировать</button><button type="button" id="clear" disabled>Сбросить</button></div>
+      <p role="status" id="notice"></p><textarea id="manual" hidden readonly aria-label="Текст расчёта"></textarea>
+    </aside>
+  </div>
+  <a class="mini" href="#bill" hidden><span>К расчёту <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><b></b></a>
+</section>
+<section class="team" id="team"><div class="wrap workshop">
+  <img width="1320" height="825" src="/templates/hod/media/shop.webp" alt="Мастер осматривает тормозной узел автомобиля на подъёмнике" loading="lazy">
+  <div><p class="kicker"><i></i> О сервисе</p><h2>От приёмки<br>до ключей</h2>
+    <p>Перед началом сверяем список работ и согласуем цену. Если на подъёмнике замечаем другую проблему, показываем её и обсуждаем варианты с вами.</p><ol>
+    <li>Записываем, что вас беспокоит и когда проявляется проблема.</li>
+    <li>Отдельно считаем работу и запчасти. Перед заменой уточняем цену и срок.</li>
+    <li>При выдаче показываем снятые детали и объясняем, за чем следить дальше.</li>
+    </ol></div>
+</div></section>
+<section class="wrap faq" id="faq"><h2>Вопросы</h2><div>
+  <details><summary>Как узнать точную цену?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Выберите класс машины и работы. Сохраните расчёт, добавьте марку, модель, год выпуска и объём двигателя. Мастер уточнит совместимость и стоимость деталей.</p></details><details><summary>Можно приехать со своими запчастями?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Да. Включите эту опцию в расчёте, чтобы оставить только стоимость работ. До визита согласуйте с мастером артикулы и количество деталей.</p></details><details><summary>Что будет, если выбрать ТО и замену масла вместе?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Калькулятор учитывает каждую работу один раз. При выборе ТО отдельные позиции из комплекта отмечаются как включённые.</p></details><details><summary>Что означает выбранное время?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Это удобный для вас интервал с учётом длительности работ. В демоверсии он сохраняется только в расчёте. Реальное время не бронируется.</p></details>
+</div></section>
+</main>
+<footer id="contacts"><div class="wrap">
+  <div class="contact"><a class="brand" href="#top" aria-label="Ход · Начало"><svg aria-hidden="true" viewBox="0 0 56 34" fill="currentColor"><path d="M0 34 15 0h12L12 34zm18 0L33 0h12L30 34zM42 20l5-11h9l-5 11z"/></svg><span>Ход</span></a><div><b>Челябинск</b><p>Демонстрационный автосервис</p></div><div><b>Ежедневно</b><p>09:00–20:00</p></div>
+  <a class="action" href="#plan">Собрать план <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  <div class="fine"><p>Демо · цены для примера. Заявки не отправляются.</p><a href="/templates/hod/">О шаблоне и запуске сайта ↗</a><a href="#top">Наверх ↑</a></div>
+</div></footer>
+<dialog id="detail-regular" aria-labelledby="name-regular">
+  <button class="dismiss" aria-label="Закрыть" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <div class="cover"><img width="470" height="470" src="/templates/hod/media/filter.webp" alt="" loading="lazy"></div>
+  <div class="body"><h3 id="name-regular">Плановое ТО</h3>
+    <p>Заменим масло и три фильтра, проверим подвеску. Расходники подберём по модели и двигателю.</p>
+    <ul><li>Масло и масляный фильтр</li><li>Воздушный и салонный фильтры</li><li>Проверка подвески</li></ul>
+    <div class="meta"><span data-cost="regular"></span><span data-min="regular"></span></div>
+    <button class="action" data-add="regular">Добавить в план <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</dialog><dialog id="detail-brakes" aria-labelledby="name-brakes">
+  <button class="dismiss" aria-label="Закрыть" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <div class="cover"><img width="470" height="470" src="/templates/hod/media/brake.webp" alt="" loading="lazy"></div>
+  <div class="body"><h3 id="name-brakes">Тормоза</h3>
+    <p>Замена передних тормозных колодок с осмотром дисков и направляющих.</p>
+    <ul><li>Передние колодки</li></ul>
+    <div class="meta"><span data-cost="brakes"></span><span data-min="brakes"></span></div>
+    <button class="action" data-add="pads">Добавить в план <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</dialog><dialog id="detail-gear" aria-labelledby="name-gear">
+  <button class="dismiss" aria-label="Закрыть" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <div class="cover"><img width="470" height="470" src="/templates/hod/media/strut.webp" alt="" loading="lazy"></div>
+  <div class="body"><h3 id="name-gear">Подвеска</h3>
+    <p>Осмотр ходовой на подъёмнике. Проверим узлы, которые могут давать стук на неровностях.</p>
+    <ul><li>Проверка подвески</li></ul>
+    <div class="meta"><span data-cost="gear"></span><span data-min="gear"></span></div>
+    <button class="action" data-add="chassis">Добавить в план <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</dialog><dialog id="detail-electro" aria-labelledby="name-electro">
+  <button class="dismiss" aria-label="Закрыть" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <div class="cover"><img width="470" height="470" src="/templates/hod/media/scanner.webp" alt="" loading="lazy"></div>
+  <div class="body"><h3 id="name-electro">Диагностика</h3>
+    <p>Проверка электронных блоков сканером. Объясним, что означают коды ошибок и что проверить дальше.</p>
+    <ul><li>Компьютерная диагностика</li></ul>
+    <div class="meta"><span data-cost="electro"></span><span data-min="electro"></span></div>
+    <button class="action" data-add="scan">Добавить в план <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+</body></html>

@@ -79,6 +79,8 @@ export const sizes = {
   "/assets/cases/zarya-mobile.jpg": [390,844],
   "/assets/clean-preview-desktop.webp": [1280,790],
   "/assets/clean-preview-mobile.webp": [390,844],
+  "/assets/hod-preview-desktop.webp": [1440,920],
+  "/assets/hod-preview-mobile.webp": [390,844],
   "/assets/journal/budget-720.webp": [720,480],
   "/assets/journal/platform-720.webp": [720,480],
   "/assets/optimized/belin-chrome-1200-db66ab4074.webp": [1200,431],

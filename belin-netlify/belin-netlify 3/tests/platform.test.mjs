@@ -102,3 +102,20 @@ test('renovation site publishes separately, with direct contact and no lead stor
  assert.equal((await f.handler(f.event('sites/'+url+'/leads','POST',{}))).statusCode,404);
  assert.equal(f.calls.filter(c=>c.rpc).length,0);
 });
+
+test('workshop sites publish a per-owner copy without routing requests through Clean',async()=>{
+ const f=fixture(),{defaults,normalizeContent}=await import('../public/assets/hod.mjs');
+ const url='hod-'+id;
+ f.site.template_key='belin-hod';f.site.slug=null;
+ f.site.content={...defaults,phone:'+7 (000) 000-00-00',email:'qa@example.invalid',address:'Мастерская',operatorName:'Проверка',privacyText:'Проверка настроек. '.repeat(8),company:'Наш сервис'};
+ const version=digest(JSON.stringify(normalizeContent(f.site.content)));
+ const result=await f.handler(f.event('sites/'+id+'/publish','POST',{expectedDraftVersion:version},'valid'));
+ assert.equal(result.statusCode,200);assert.equal(JSON.parse(result.body).url,'/s/'+url);
+ const page=await f.handler(f.event('site/'+url));
+ assert.equal(page.statusCode,200);assert.match(page.body,/Наш сервис/);
+ assert.match(page.body,/mailto:qa@example.invalid/);
+ assert.equal((await f.handler(f.event('privacy/'+url))).statusCode,200);
+ assert.equal((await f.handler(f.event('site/proem-'+id))).statusCode,404);
+ assert.equal((await f.handler(f.event('sites/'+url+'/leads','POST',{}))).statusCode,404);
+ assert.equal(f.calls.filter(c=>c.rpc).length,0);
+});

@@ -1,3 +1,4 @@
+import {render as renderHod, defaults as hodDefaults} from '../public/assets/hod.mjs';
 import {render as renderProem,defaults as proemDefaults} from '../public/assets/proem.mjs';
 import {measureAssets} from './measure-assets.mjs';
 import {offerData,comparisonHTML} from '../public/assets/service-comparison.mjs';
@@ -32,9 +33,13 @@ styles.ecommerce=['assets/fonts/onest.css','assets/studio.css','assets/home.css'
 styles.services=[...styles.catalog,'assets/plans.css'];
 for(const [key,paths] of Object.entries(styles)){const source=(await Promise.all(paths.map(p=>readFile(file('public/'+p),'utf8')))).join('\n');const r=await build({stdin:{contents:source,resolveDir:file('public/').pathname,loader:'css'},bundle:true,external:['/assets/*','/templates/*'],minify:true,write:false,logLevel:'silent'});const buf=r.outputFiles[0].contents;const hash=createHash('sha256').update(buf).digest('hex').slice(0,12);css[key]='/assets/optimized/'+key+'-'+hash+'.css';await writeFile(file('public'+css[key]),buf);}
 const origin='https://belin.su',organization={'@type':'Organization','@id':origin+'/#organization',name:'BELIN',url:origin+'/',logo:origin+'/assets/belin-logo-dark.svg',email:'belin@belin.su',telephone:'+79000758850'};
-await mkdir(file('public/templates/proem/demo/'),{recursive:true});
-await writeFile(file('public/templates/proem/demo/index.html'),renderProem(proemDefaults,{demo:true}));
+for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',renderHod,hodDefaults]]){
+  const dir='public/templates/'+key+'/demo/';
+  await mkdir(file(dir),{recursive:true});
+  await writeFile(file(dir+'index.html'),render(defaults,{demo:true}));
+}
 const pages=[
+ ['templates/hod/index.html','/templates/hod/','Ход — шаблон сайта автосервиса с калькулятором | BELIN','Готовый сайт автосервиса за 7 000 ₽. Три класса машин, расчёт стоимости работ и запчастей, выбор времени визита и редактор тарифов. Откройте демо.','catalog'],
  ['templates/proem/index.html','/templates/proem/','Проём — шаблон сайта ремонта квартир с калькулятором','Одностраничный сайт для студии ремонта за 7 000 ₽. Сравнение интерьера до и после, расчёт стоимости работ и материалов, редактор и демоверсия.','catalog'],
  ['services/ecommerce.html',...ecommerceMeta,'ecommerce'],
  ['studio.html','/studio','Команда BELIN — дизайн, разработка и маркетинг','Кто работает над сайтами, магазинами и приложениями BELIN. Роли в студии и этапы работы на примерах Пипл, Инжекса и MindShift.','studio'],
