@@ -15,7 +15,7 @@ test('template formats share one tariff and a shop with multiple pages pays a si
  assert.deepEqual(extra,templateTerms({format:'shop'}));
  assert.deepEqual({...single.annual,start:12000},extra.annual);
  const rows=mergeTemplates([{title:'Проем',price:'35 000 ₽'},{title:'Ателье',price:'12 000 ₽'},{title:'Авто',multipage:true},{title:'Кофе'}]);
- assert.deepEqual(rows.map(t=>t.annual.start),[7000,7000,12000,7000,7000,7000,7000,7000,12000,12000,7000]);
+ assert.deepEqual(rows.map(t=>t.annual.start),[7000,7000,12000,7000,7000,7000,7000,7000,7000,12000,12000,7000]);
  assert.equal(rows[3].title,'Проём');
 });
 test('renovation demo is reproducible and cannot send a request',async()=>{

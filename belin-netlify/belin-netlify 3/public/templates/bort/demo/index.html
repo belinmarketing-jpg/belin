@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Борт — грузоперевозки по Челябинску и области · Демо</title>
+<meta name="description" content="Подберите машину по размерам и весу груза. Посмотрите раскладку в кузове и рассчитайте стоимость машины, грузчиков и выезда за город."><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fffaf0">
+<link rel="icon" href="/templates/bort/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/onest.css"><link rel="stylesheet" href="/templates/bort/style.css">
+<style>:root{--ink:#15202d;--paper:#fffaf0;--sky:#cbe9ff;--accent:#ff542a}</style>
+<script type="application/json" id="settings">{"trucks":[{"id":"s","name":"Каблук","length":180,"width":125,"height":115,"capacity":550,"rate":900,"minimum":2,"km":28},{"id":"m","name":"Фургон","length":310,"width":180,"height":185,"capacity":1200,"rate":1350,"minimum":2,"km":35},{"id":"l","name":"Удлинённый фургон","length":430,"width":204,"height":215,"capacity":1800,"rate":1800,"minimum":3,"km":46}],"presets":[["sofa","Диван",225,95,87,80,1],["fridge","Холодильник",72,70,202,85,1],["box","Коробки",60,40,40,12,8],["desk","Стол",145,80,76,37,1]],"company":"Борт","city":"Челябинск","mover":600,"sample":true}</script>
+<script defer src="/templates/bort/site.js"></script>
+</head>
+<body id="top">
+<header class="wrap"><a class="brand" href="#top"><svg width="50" height="38" viewBox="0 0 56 40" fill="currentColor" aria-hidden="true"><path d="M1 1h32l8 9H1zm8 14h35l8 5-8 5H9zm-8 15h40l-8 9H1z" transform="skewX(-11) translate(5 0)"/></svg><strong>Борт</strong></a><p class="city"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c3-4 8-9 8-13a8 8 0 0 0-16 0c0 4 5 9 8 13ZM9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>Челябинск</p>
+<nav id="links" aria-label="Меню сайта"><a href="#estimate">Расчёт</a><a href="#fleet">Машины</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+<a href="#estimate" class="nav-cta">Узнать цену <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+<button id="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="links"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 16 16M4 20 20 4"/></svg></button></header>
+<main>
+<section class="hero">
+<div class="land" aria-hidden="true"><svg viewBox="0 0 1500 200" preserveAspectRatio="none"><path fill="white" opacity=".53" d="M0 180Q210 80 500 141T1050 85Q1280 -36 1500 34V201H0Z"/><path fill="white" opacity=".84" d="M0 103Q160 78 450 140T1040 116Q1350 50 1500 109V200H0Z"/></svg></div>
+<div class="intro wrap"><div class="words">
+  <p class="eyebrow"><span class="dot"></span>По городу и области</p>
+  <h1>Переезд <span>по размеру<svg viewBox="0 0 430 25" preserveAspectRatio="none" aria-hidden="true"><path d="M4 21Q176 -6 424 12Q184 9 8 25Z" fill="currentColor"/></svg></span></h1>
+  <p class="lead">Укажите, что везёте. Покажем, как груз поместится в кузове и сколько будет стоить поездка.</p><a class="cta" href="#estimate">Рассчитать переезд <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</div><div class="truck">
+  <picture><source media="(max-width: 760px)" srcset="/templates/bort/media/compact.webp"><img src="/templates/bort/media/truck.webp" width="1460" height="973" alt="" fetchpriority="high"></picture>
+</div></div></section>
+<section class="wrap block" id="estimate">
+  <div class="title"><h2>Что везём?</h2><p>Демо · все тарифы приведены для примера</p></div>
+  <div class="grid">
+  <div class="controls">
+    <div class="presets" role="group" aria-label="Примеры груза"><button data-load="sofa" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V7q0-3 3-3h10q3 0 3 3v3M5 19v2m14-2v2M6 13h12v-1a2.5 2.5 0 0 1 5 0v4q0 3-3 3H4q-3 0-3-3v-4a2.5 2.5 0 0 1 5 0Z"/></svg>Диван</button><button data-load="fridge" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12q1 0 1 1v18q0 1-1 1H6q-1 0-1-1V3q0-1 1-1Zm0 13h12M8 9v3m0 5v2"/></svg>Холодильник</button><button data-load="box" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 6 10-5 10 5v12l-10 5-10-5Zm0 0 10 5 10-5M12 11v12M7 3.5l10 5v4"/></svg>Коробки</button><button data-load="desk" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h20v4H2ZM5 11v9m14-9v9M2 4h20"/></svg>Стол</button></div>
+    <p class="hint">Выберите пример или укажите свои размеры в упаковке. Для нескольких одинаковых предметов введите вес и габариты одного.</p>
+    <div class="fields"><label class="field" for="length">Длина<span><input id="length" type="number" inputmode="numeric" min="1" max="2000" step="1" value="225" required aria-label="Длина, см"><i>см</i></span></label><label class="field" for="width">Ширина<span><input id="width" type="number" inputmode="numeric" min="1" max="1000" step="1" value="95" required aria-label="Ширина, см"><i>см</i></span></label><label class="field" for="height">Высота<span><input id="height" type="number" inputmode="numeric" min="1" max="800" step="1" value="87" required aria-label="Высота, см"><i>см</i></span></label><label class="field" for="weight">Вес<span><input id="weight" type="number" inputmode="numeric" min="1" max="50000" step="1" value="80" required aria-label="Вес, кг"><i>кг</i></span></label></div>
+    <div class="adjust"><label for="pieces">Количество предметов</label><div><button type="button" aria-label="Уменьшить количество предметов" data-delta="-1" data-target="pieces"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/></svg></button><input id="pieces" type="number" inputmode="numeric" min="1" max="50" value="1" step="1" required><button type="button" aria-label="Увеличить количество предметов" data-delta="1" data-target="pieces"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></div></div>
+    <div class="sub"><h3>Машина и команда</h3><button id="reset">Сбросить</button></div>
+    <div class="adjust"><label for="hours">Часов на переезд</label><div><button type="button" aria-label="Уменьшить число часов" data-delta="-1" data-target="hours"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/></svg></button><input id="hours" type="number" inputmode="numeric" min="1" max="12" value="2" step="1" required><button type="button" aria-label="Увеличить число часов" data-delta="1" data-target="hours"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></div></div>
+    <div class="adjust"><label for="crew">Грузчиков</label><div><button type="button" aria-label="Уменьшить число грузчиков" data-delta="-1" data-target="crew"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/></svg></button><input id="crew" type="number" inputmode="numeric" min="0" max="4" value="2" step="1" required><button type="button" aria-label="Увеличить число грузчиков" data-delta="1" data-target="crew"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></div></div>
+    <div class="distance"><label class="field" for="km">Пробег за городом<span><input id="km" type="number" inputmode="numeric" min="0" max="3000" step="1" value="0" required aria-label="Пробег за городом, км"><i>км</i></span></label><p>Сложите километры за чертой города туда и обратно. Для поездки по городу оставьте 0.</p></div>
+    <a class="jump" href="#result">К расчёту <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    <noscript>Включите JavaScript для расчёта стоимости.</noscript>
+  </div>
+  <aside id="result" aria-label="Предварительный расчёт">
+    <div class="sheet">
+      <div class="stamp"><span>Схема загрузки</span><span>Вид сверху</span></div>
+      <div id="map" role="img" aria-label="План кузова"></div>
+      <div class="legend"><span id="size"></span><span id="mass"></span></div>
+      <div id="choices" role="group" aria-label="Сравнить машины"></div>
+      <div id="status" role="status"></div>
+      <div id="quote">
+        <h3 id="choice"></h3><p id="reason"></p>
+        <dl id="bill"></dl>
+        <div class="total" aria-live="polite"><span>Итого</span><strong id="sum"></strong></div>
+        <p class="fine">Демонстрационный расчёт. Заявки и оплата отключены.</p>
+
+        <button id="save">Скачать расчёт <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v12m-5-5 5 5 5-5M4 14v6h16v-6"/></svg></button>
+        <p id="feedback" role="status"></p><textarea id="manual" hidden readonly aria-label="Текст расчёта"></textarea>
+      </div>
+    </div>
+  </aside></div>
+</section>
+<section class="wrap block" id="fleet">
+ <div class="title"><h2>Наши машины</h2><p>Полезные размеры кузова · длина, ширина, высота</p></div>
+ <div class="cars"><article><svg viewBox="0 0 320 134" class="silhouette" aria-hidden="true">
+  <path fill="var(--sky)" d="M100 100V38H223v62z"/>
+  <path fill="var(--accent)" d="M229 100V41h28q6 0 10 7l19 32 14 6v14Z"/>
+  <path fill="var(--ink)" d="M236 49h22l15 28h-37zM100 99H300v8H100z"/>
+  <path d="M112 50h30m-30 6h24" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="131" cy="106" r="17" fill="var(--ink)"/><circle cx="131" cy="106" r="7" fill="var(--paper)"/><circle cx="262" cy="106" r="17" fill="var(--ink)"/><circle cx="262" cy="106" r="7" fill="var(--paper)"/></svg>
+ <div class="model"><b>S</b><h3>Каблук</h3></div>
+ <p>180 × 125 × 115 см · до 550 кг</p>
+ <strong>900 ₽/ч</strong><p>Минимум 2 ч · за городом 28 ₽/км</p>
+ <a href="#estimate" data-car="s">Проверить груз <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></article><article><svg viewBox="0 0 320 134" class="silhouette" aria-hidden="true">
+  <path fill="var(--sky)" d="M61 100V24H223v62z"/>
+  <path fill="var(--accent)" d="M229 100V41h28q6 0 10 7l19 32 14 6v14Z"/>
+  <path fill="var(--ink)" d="M236 49h22l15 28h-37zM61 99H300v8H61z"/>
+  <path d="M73 36h30m-30 6h24" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="92" cy="106" r="17" fill="var(--ink)"/><circle cx="92" cy="106" r="7" fill="var(--paper)"/><circle cx="262" cy="106" r="17" fill="var(--ink)"/><circle cx="262" cy="106" r="7" fill="var(--paper)"/></svg>
+ <div class="model"><b>M</b><h3>Фургон</h3></div>
+ <p>310 × 180 × 185 см · до 1200 кг</p>
+ <strong>1 350 ₽/ч</strong><p>Минимум 2 ч · за городом 35 ₽/км</p>
+ <a href="#estimate" data-car="m">Проверить груз <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></article><article><svg viewBox="0 0 320 134" class="silhouette" aria-hidden="true">
+  <path fill="var(--sky)" d="M10 100V10H223v62z"/>
+  <path fill="var(--accent)" d="M229 100V41h28q6 0 10 7l19 32 14 6v14Z"/>
+  <path fill="var(--ink)" d="M236 49h22l15 28h-37zM10 99H300v8H10z"/>
+  <path d="M22 22h30m-30 6h24" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="41" cy="106" r="17" fill="var(--ink)"/><circle cx="41" cy="106" r="7" fill="var(--paper)"/><circle cx="262" cy="106" r="17" fill="var(--ink)"/><circle cx="262" cy="106" r="7" fill="var(--paper)"/></svg>
+ <div class="model"><b>L</b><h3>Удлинённый фургон</h3></div>
+ <p>430 × 204 × 215 см · до 1800 кг</p>
+ <strong>1 800 ₽/ч</strong><p>Минимум 3 ч · за городом 46 ₽/км</p>
+ <a href="#estimate" data-car="l">Проверить груз <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></article></div>
+ <p class="hint">Работа грузчика — 600 ₽ за час на человека. Минимальный заказ машины не увеличивает оплачиваемые часы грузчиков.</p>
+</section>
+<section class="wrap block faq" id="faq"><h2>Вопросы</h2>
+<div><details><summary>Как измерить груз?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Измерьте крайние точки с упаковкой и выступающими деталями. Высоту укажите в том положении, в котором поедет вещь. Схема допускает поворот на полу и сохраняет верх груза сверху.</p></details><details><summary>Как вы выбираете машину?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Сравниваем высоту, общий вес и раскладку одинаковых предметов рядами в один слой. Из подходящих вариантов предлагаем самый выгодный по вашему тарифу. Можно выбрать другую машину и сравнить стоимость.</p></details><details><summary>Можно посчитать разные вещи вместе?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Схема рассчитана на один тип предметов за раз. Для смешанного груза, сложной формы, погрузки в несколько ярусов или нестандартного проёма нужна проверка диспетчера.</p></details><details><summary>Что входит в расчёт?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Учитываем полные часы работы машины и грузчиков, минимум заказа автомобиля и пробег за городом. Время в пути входит в выбранные часы. Упаковку, разборку мебели, подъём по лестнице и платные дороги согласуем отдельно.</p></details><details><summary>Расчёт уже оформляет заказ?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>В демо можно сохранить расчёт. Контакты не запрашиваем, заказ не создаётся.</p></details></div></section>
+</main>
+<footer id="contacts"><div class="wrap">
+ <div class="row"><a class="brand" href="#top"><svg width="50" height="38" viewBox="0 0 56 40" fill="currentColor" aria-hidden="true"><path d="M1 1h32l8 9H1zm8 14h35l8 5-8 5H9zm-8 15h40l-8 9H1z" transform="skewX(-11) translate(5 0)"/></svg><strong>Борт</strong></a><div><strong>Челябинск</strong><p>Демонстрационный сайт</p></div>
+ <a class="cta" href="#estimate">Рассчитать переезд <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
+ <div class="bottom"><span>Демо · заказ отключён</span>
+
+ <a href="/templates/bort/">О шаблоне «Борт» ↗</a></div>
+</div></footer>
+</body></html>

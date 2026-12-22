@@ -3,6 +3,8 @@ export const sizes = {
   "/assets/belin-cart-1200.webp": [1200,1200],
   "/assets/belin-logo-dark.svg": [1692,608],
   "/assets/belin-logo.svg": [1692,608],
+  "/assets/bort-preview-desktop.webp": [1440,920],
+  "/assets/bort-preview-mobile.webp": [390,844],
   "/assets/cases/2white-booking.webp": [1120,770],
   "/assets/cases/art-cars74-concept-desktop.webp": [960,540],
   "/assets/cases/art-cars74-concept-mobile.webp": [342,660],

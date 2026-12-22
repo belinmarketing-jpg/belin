@@ -1,3 +1,4 @@
+import {render as renderBort,defaults as bortDefaults} from '../public/assets/bort.mjs';
 import {render as renderDubl,defaults as dublDefaults} from '../public/assets/dubl.mjs';
 import {buildRosa} from './build-rosa.mjs';
 import {renderClean,demoClean} from '../public/assets/clean.mjs';
@@ -38,7 +39,7 @@ styles.ecommerce=['assets/fonts/onest.css','assets/studio.css','assets/home.css'
 styles.services=[...styles.catalog,'assets/plans.css'];
 for(const [key,paths] of Object.entries(styles)){const source=(await Promise.all(paths.map(p=>readFile(file('public/'+p),'utf8')))).join('\n');const r=await build({stdin:{contents:source,resolveDir:file('public/').pathname,loader:'css'},bundle:true,external:['/assets/*','/templates/*'],minify:true,write:false,logLevel:'silent'});const buf=r.outputFiles[0].contents;const hash=createHash('sha256').update(buf).digest('hex').slice(0,12);css[key]='/assets/optimized/'+key+'-'+hash+'.css';await writeFile(file('public'+css[key]),buf);}
 const origin='https://belin.su',organization={'@type':'Organization','@id':origin+'/#organization',name:'BELIN',url:origin+'/',logo:origin+'/assets/belin-logo-dark.svg',email:'belin@belin.su',telephone:'+79000758850'};
-for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',renderHod,hodDefaults],['krug',renderKrug,krugDefaults],['mimoza',renderMimoza,mimozaDefaults],['dubl',renderDubl,dublDefaults]]){
+for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',renderHod,hodDefaults],['krug',renderKrug,krugDefaults],['mimoza',renderMimoza,mimozaDefaults],['dubl',renderDubl,dublDefaults],['bort',renderBort,bortDefaults]]){
   const dir='public/templates/'+key+'/demo/';
   await mkdir(file(dir),{recursive:true});
   await writeFile(file(dir+'index.html'),render(defaults,{demo:true}));
@@ -46,6 +47,7 @@ for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',r
 await buildRosa();
 await writeFile(file('public/templates/clean/demo/index.html'),renderClean(demoClean,{preview:true,demo:true}));
 const pages=[
+ ['templates/bort/index.html','/templates/bort/','Борт — шаблон сайта грузоперевозок с калькулятором | BELIN','Готовый сайт грузоперевозок за 7 000 ₽. Подбор машины по габаритам и весу, схема загрузки кузова и расчёт цены поездки с грузчиками. Откройте демо.','catalog'],
  ['templates/dubl/index.html','/templates/dubl/','Дубль — шаблон сайта барбершопа с подбором времени на двоих | BELIN','Готовый сайт барбершопа за 7 000 ₽. Выбор услуг, подбор двух барберов на одно время, расчёт стоимости, редактор цен и смен. Попробуйте демо.','catalog'],
  ['templates/mimoza/index.html','/templates/mimoza/','Мимоза — шаблон сайта салона красоты с планированием визита | BELIN','Готовый сайт салона красоты за 7 000 ₽. Выбор мастеров и процедур, подбор времени по графику, расчёт стоимости и длительности визита. Попробуйте демо.','catalog'],
  ['templates/krug/index.html','/templates/krug/','Круг — шаблон сайта шиномонтажа с калькулятором | BELIN','Готовый сайт шиномонтажа за 7 000 ₽. Определение диаметра по маркировке, расчёт замены шин, балансировки и хранения, редактор цен. Откройте демо.','catalog'],
