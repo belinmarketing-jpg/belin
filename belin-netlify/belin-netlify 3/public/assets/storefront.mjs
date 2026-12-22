@@ -41,6 +41,11 @@ export const featuredTemplates = [{
   description:'Водитель вводит маркировку шин или выбирает диаметр диска. Сайт считает замену, балансировку и хранение на нужное число месяцев.',
   image:'/assets/krug-preview-desktop.webp', preview_base:'/assets/krug-preview-',
   demo_url:'/templates/krug/demo/', details_url:'/templates/krug/', published:true
+}, {
+  id:'belin-mimoza', tone:'rose', title:'Мимоза', category:'Салон красоты', format:'single',
+  description:'Клиент выбирает процедуры и мастеров. Сайт составляет план визита без пауз, показывает время окончания и общую стоимость.',
+  image:'/assets/mimoza-preview-desktop.webp', preview_base:'/assets/mimoza-preview-',
+  demo_url:'/templates/mimoza/demo/', details_url:'/templates/mimoza/', published:true
 }].map(t=>({...t,...templateTerms(t)}));
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -90,7 +95,7 @@ export const templatePreview=(t,device='desktop')=>safeURL(t.preview_base?t.prev
 export function templateCard(t){
   const esc=escapeHTML,src=templatePreview(t),demo=safeURL(t.demo_url),details=safeURL(t.details_url)||demo||enquiryURL('template',t.title);
   const title=esc(t.title);
-  const dim=['belin-proem','belin-hod','belin-krug'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
+  const dim=['belin-proem','belin-hod','belin-krug','belin-mimoza'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
   const preview=src?`<img src="${esc(src)}" ${dim} alt="" loading="lazy">`:`<span class="template-placeholder">${title}</span>`;
   return `<article class="template-card" data-template="${esc(templateKey(t))}" data-tone="${esc(t.tone||'ice')}">
     <div class="template-preview"><a href="${esc(details)}" data-template-details aria-label="Открыть шаблон ${title}">${preview}</a></div>
