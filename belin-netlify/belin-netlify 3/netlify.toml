@@ -129,6 +129,14 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 [[headers]]
+  for = "/templates/sloy/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/templates/rosa/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
   for = "/templates/clean/demo/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"

@@ -1,23 +1,111 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="СЛОЙ — мебель по размерам вашего дома. Шаблон BELIN Template."><title>СЛОЙ — мебель по вашему размеру</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Prata&amp;display=swap"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head><body>
-<header class="wrap top"><a class="logo" href="#">СЛОЙ<span>.</span></a><nav aria-label="Главная навигация"><a href="#services">Мебель</a><a href="#work">Проекты</a><a href="#steps">Этапы</a><a href="#contacts">Контакты</a></nav><button class="pill light" data-request="Консультация">Обсудить проект</button></header>
-<main><section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><p class="eyebrow">Мастерская корпусной мебели</p><h1>Каждой вещи&nbsp;—<br><em>своё место.</em></h1><p>Кухни, шкафы и системы хранения по размерам вашего дома. От первого эскиза до установки.</p><a class="pill" href="#estimate">Получить расчёт</a></div><figure class="hero-photo"><img src="media/hero.webp" width="1450" height="967" alt="Светлый интерьер с мебелью и натуральными фактурами" fetchpriority="high"></figure></div></section>
-<section class="wrap block" id="services"><p class="eyebrow">Что изготавливаем</p><h2>Мебель для каждой комнаты</h2><div class="products">
-<button data-furniture="Кухня"><img src="media/kitchen.webp" width="720" height="480" alt="" loading="lazy"><span>Кухни</span></button><button data-furniture="Шкаф"><img src="media/storage.webp" width="720" height="405" alt="" loading="lazy"><span>Шкафы</span></button><button data-furniture="Тумба"><img src="media/living.webp" width="720" height="540" alt="" loading="lazy"><span>Тумбы и консоли</span></button><button data-furniture="Детская"><img src="media/kids.webp" width="720" height="720" alt="" loading="lazy"><span>Детские</span></button><button data-furniture="Ванная"><img src="media/bath.webp" width="720" height="480" alt="" loading="lazy"><span>Ванные</span></button>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#302218">
+<meta name="description" content="Кухни и системы хранения по вашим размерам. Посмотрите проекты, измените эскиз и рассчитайте стоимость. Демоверсия BELIN template.">
+<title>СЛОЙ — мебель по вашим меркам</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="/assets/fonts/onest.css">
+<link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
+</head><body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+  <symbol id="stack" viewBox="0 0 42 36"><path fill="currentColor" d="M0 10 21 0l21 10-21 10Zm0 8 5-2.5L21 23l16-7.5 5 2.5-21 10Zm0 8 5-2.5L21 31l16-7.5 5 2.5-21 10Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M1 12h21M14 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.45"/></symbol>
+</svg>
+<header class="wrap top">
+  <a href="#top" class="brand"><svg aria-hidden="true"><use href="#stack"/></svg>СЛОЙ</a>
+  <nav id="nav" aria-label="Меню мастерской"><a href="#work">Проекты</a><a href="#estimate">Конструктор</a><a href="#steps">Этапы</a><a href="#contacts">Контакты</a></nav>
+  <button class="ask" data-request="Обсудить проект">Обсудить проект <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<main>
+<section class="hero" aria-label="Коллекция мастерской">
+  <picture><source media="(max-width: 700px)" srcset="media/walnut-s.webp"><img id="scene" src="media/walnut.webp" width="1672" height="941" alt="Кухня из ореха с рифлёным островом и светлой столешницей" fetchpriority="high"></picture>
+  <div class="wrap intro">
+    <p class="label">Мастерская корпусной мебели</p>
+    <h1>Мебель по<br>вашим меркам</h1>
+    <p class="lead">Кухни, шкафы и системы хранения на заказ. От первого эскиза до установки.</p>
+    <a class="button" href="#estimate" id="start">Собрать свой проект <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <div id="markers">
+    <button class="dot wood" data-info="wood" aria-label="О фасадах кухни" aria-expanded="false" aria-controls="detail"></button>
+    <button class="dot island" data-info="island" aria-label="Об отделке острова" aria-expanded="false" aria-controls="detail"></button>
+    <div id="detail" hidden><button aria-label="Закрыть подсказку">×</button><b></b><p></p></div>
+  </div>
+  <div class="wrap carousel">
+    <div class="counter"><span id="current">01</span><i></i>05</div>
+    <span id="caption" aria-live="polite">Кухня · Американский орех</span>
+    <button aria-label="Предыдущий проект" data-slide="-1"><svg aria-hidden="true"><use href="#right"/></svg></button>
+    <button aria-label="Следующий проект" data-slide="1"><svg aria-hidden="true"><use href="#right"/></svg></button>
+  </div>
+</section>
+<section class="wrap block" id="work">
+  <div id="services" class="line"><h2>Пять пространств</h2><p>Откройте проект и присмотритесь к деталям. Любую модель можно примерить к своей комнате.</p></div>
+  <div class="works">
+    <button data-photo="0"><img loading="lazy" src="media/walnut.webp" alt="Кухня с островом" width="1672" height="941"><span>Кухня <i>01</i></span></button>
+    <button data-photo="1"><img loading="lazy" src="media/wardrobe.webp" alt="Встроенный шкаф" width="600" height="600"><span>Шкаф <i>02</i></span></button>
+    <button data-photo="2"><img loading="lazy" src="media/console.webp" alt="Парящая консоль" width="600" height="600"><span>Тумба <i>03</i></span></button>
+    <button data-photo="3"><img loading="lazy" src="media/room.webp" alt="Хранение в детской" width="600" height="600"><span>Детская <i>04</i></span></button>
+    <button data-photo="4"><img loading="lazy" src="media/vanity.webp" alt="Подвесная тумба под раковиной" width="600" height="600"><span>Ванная <i>05</i></span></button>
+  </div>
+</section>
+<section id="estimate"><div class="wrap block">
+  <div class="line"><h2>Мебель в масштабе</h2><p>Укажите размеры в сантиметрах. Эскиз и стоимость изменятся сразу. В демо используются примерные цены.</p></div>
+  <div class="config">
+    <div class="board"><div class="legend"><span>Вид спереди</span><button id="inside" aria-pressed="false" type="button">Заглянуть внутрь</button></div>
+      <svg id="drawing" viewBox="0 0 600 432" role="img" aria-label="Эскиз мебели с размерами"></svg>
+      <div class="caption"><b id="model"></b><span id="dimensions"></span></div>
+    </div>
+    <div class="setup">
+      <label>Вид мебели<select id="kind"><option value="0">Кухня</option><option value="1">Шкаф</option><option value="2">Тумба</option><option value="3">Детская</option><option value="4">Ванная</option></select></label>
+      <div class="dims">
+        <label>Ширина, см<input type="number" aria-describedby="hint" id="width" inputmode="numeric" step="1" required></label>
+        <label>Высота, см<input type="number" aria-describedby="hint" id="height" inputmode="numeric" step="1" required></label>
+        <label>Глубина, см<input type="number" aria-describedby="hint" id="depth" inputmode="numeric" step="1" required></label>
+      </div>
+      <p class="hint" id="hint" role="status"></p>
+      <fieldset><legend>Отделка фасадов</legend>
+        <div class="finishes">
+          <button data-finish="0" aria-pressed="false"><i></i>Эмаль</button>
+          <button data-finish="1" aria-pressed="false"><i></i>Светлый дуб</button>
+          <button data-finish="2" aria-pressed="true"><i></i>Орех</button>
+        </div>
+      </fieldset>
+      <label class="install"><input type="checkbox" id="mount" checked>Добавить монтаж <b id="fee"></b></label>
+      <div class="result"><p>Предварительно</p><strong id="price" aria-live="polite"></strong></div>
+      <p class="hint" id="includes"></p>
+      <div class="actions"><button class="button dark" id="apply" data-request="Запись на замер">Записаться на замер <svg aria-hidden="true"><use href="#arrow"/></svg></button><button id="save">Скачать расчёт</button></div>
+      <p role="status" id="feedback"></p>
+    </div>
+  </div>
 </div></section>
-<section class="wrap block split"><div><p class="eyebrow">Подход мастерской</p><h2>Начинаем с того, как вы живёте</h2><p>Где лежит утренняя кружка? Что нужно спрятать в прихожей? Ответы помогают выбрать пропорции, механизмы и материалы, которыми удобно пользоваться каждый день.</p></div><dl><dt>Точные замеры</dt><dd>Учитываем ниши, розетки и открывание дверей.</dd><dt>Материалы вживую</dt><dd>Сравниваем фактуры при освещении вашей комнаты.</dd><dt>Удобство в мелочах</dt><dd>Подбираем высоту полок и внутреннее наполнение.</dd></dl></section>
-<section id="estimate" class="olive"><div class="wrap block split"><div><p class="eyebrow">Предварительный расчёт</p><h2>Что вы хотите изготовить?</h2><p>Четыре шага — и у мастера будет достаточно информации для первого разговора.</p></div><form id="quiz" class="quiz"><p id="progress" aria-live="polite">Шаг 1 из 4</p>
-<fieldset><legend>Вид мебели</legend><select name="furniture" required aria-label="Вид мебели"><option value="">Выберите вариант</option><option>Кухня</option><option>Шкаф</option><option>Тумба</option><option>Детская</option><option>Ванная</option></select></fieldset>
-<fieldset hidden><legend>Примерные размеры</legend><label>Ширина, см<input type="number" min="1" name="width"></label><label>Высота, см<input type="number" min="1" name="height"></label><label>Глубина, см<input type="number" min="1" name="depth"></label><small>Можно пропустить, если размеров пока нет.</small></fieldset>
-<fieldset hidden><legend>Детали проекта</legend><label>Что важно учесть?<textarea name="comment" rows="3" placeholder="Например, нужен шкаф до потолка"></textarea></label></fieldset>
-<fieldset hidden><legend>Как с вами связаться?</legend><label>Имя<input name="name" autocomplete="name" required></label><label>Телефон или мессенджер<input name="contact" required></label><small>Демо: данные остаются в браузере.</small></fieldset>
-<div class="controls"><button type="button" class="pill light" id="back" hidden>Назад</button><button type="submit" class="pill" id="next">Дальше</button></div><output aria-live="polite"></output></form></div></section>
-<section class="wrap block split about"><img src="media/workshop.webp" width="720" height="482" alt="Тёплые древесные фактуры и мебель в интерьере" loading="lazy"><div><p class="eyebrow">О мастерской</p><h2>Делаем мебель, с которой хорошо дома</h2><p>Показываем, как будет устроена мебель изнутри, до начала производства. На проекте видны стыки, проходы и открывание каждого фасада.</p></div></section>
-<section id="work" class="wrap block"><p class="eyebrow">Портфолио</p><h2>Интерьеры для вдохновения</h2><div class="gallery"><button data-photo="kitchen" aria-label="Увеличить фото кухни"><img src="media/kitchen.webp" width="720" height="480" alt="Кухня с островом" loading="lazy"></button><button data-photo="living" aria-label="Увеличить фото гостиной"><img src="media/living.webp" width="720" height="540" alt="Гостиная в светлых тонах" loading="lazy"></button><button data-photo="bath" aria-label="Увеличить фото ванной"><img src="media/bath.webp" width="720" height="480" alt="Интерьер ванной комнаты" loading="lazy"></button></div></section>
-<section class="olive"><div class="wrap block"><p class="eyebrow">Условия работы</p><h2>Договорённости до старта</h2><div class="cols"><article><h3>Смета по позициям</h3><p>Отдельно видны материалы, фурнитура, доставка и монтаж.</p></article><article><h3>Сроки в договоре</h3><p>Согласуем календарь производства и день установки.</p></article><article><h3>Приёмка после монтажа</h3><p>Проверяем фасады, ящики и крепления вместе с вами.</p></article></div></div></section>
-<section id="steps" class="wrap block"><p class="eyebrow">Этапы</p><h2>От замера до установки</h2><ol class="steps"><li><b>Замер</b><p>Записываем размеры и особенности помещения.</p></li><li><b>Проект</b><p>Утверждаем компоновку, образцы и смету.</p></li><li><b>Изготовление</b><p>Готовим детали и проверяем комплектацию.</p></li><li><b>Монтаж</b><p>Собираем мебель на месте и сдаём работу.</p></li></ol></section>
-<section class="wrap measure"><div><p class="eyebrow">Обмер помещения</p><h2>Пригласите мастера</h2><p>Обсудим помещение, ориентиры по бюджету и удобное время визита.</p><button class="pill" data-request="Запись на замер">Записаться на замер</button></div></section>
-<section class="wrap block"><p class="eyebrow">Отзывы · примеры для шаблона</p><h2>Что важно заказчикам</h2><div class="cols"><blockquote>«Наконец получилось использовать нишу в прихожей целиком».<footer>Анна · шкаф</footer></blockquote><blockquote>«На эскизе сразу стало понятно, как будет открываться угол кухни».<footer>Илья · кухня</footer></blockquote><blockquote>«Заранее согласовали каждый оттенок, поэтому тумба подошла к стенам».<footer>Мария · ванная</footer></blockquote></div></section>
-<section class="wrap block split"><div><p class="eyebrow">Частые вопросы</p><h2>Перед заказом</h2></div><div><details><summary>Можно прийти со своим эскизом?</summary><p>Да. Подойдёт рисунок, план комнаты или фотографии мебели, которая нравится.</p></details><details><summary>Когда согласуем итоговую цену?</summary><p>После замера и выбора комплектации. Запуск в работу согласуем по утверждённой смете.</p></details><details><summary>Что подготовить к монтажу?</summary><p>Освободите место установки и проход для крупных деталей. Особенности заноса обсудим заранее.</p></details><details><summary>Можно заказать только один предмет?</summary><p>Да. Можем спроектировать одну тумбу, отдельный шкаф или комплект мебели для комнаты.</p></details></div></section>
-<section class="wrap block split" id="contacts"><div><p class="eyebrow">Контакты</p><h2>Начнём с разговора</h2><p>Расскажите, для какой комнаты нужна мебель и когда планируете установку.</p></div><div><button class="pill" data-request="Вопрос мастерской">Задать вопрос</button><p class="demo">СЛОЙ — вымышленная мастерская. Контакты подключаются при установке шаблона.</p></div></section></main>
-<footer class="wrap bottom"><a class="logo" href="#">СЛОЙ<span>.</span></a><span>Демоверсия BELIN Template</span><a href="#contacts">Связаться</a></footer>
-<dialog id="request" aria-labelledby="request-title"><form id="lead"><button type="button" class="close" aria-label="Закрыть">×</button><h2 id="request-title"></h2><label>Имя<input name="name" autocomplete="name" required></label><label>Контакт<input name="contact" required></label><label>Комментарий<textarea name="message" rows="3"></textarea></label><p>Демо: данные остаются в браузере.</p><button class="pill">Проверить заявку</button><output aria-live="polite"></output></form></dialog><dialog id="photo" aria-label="Фотография проекта"><button class="close" aria-label="Закрыть">×</button><img alt=""></dialog></body></html>
+<section class="wrap block" id="steps">
+  <div class="line"><h2>От замера до установки</h2><button class="text-btn" data-request="Запись на замер">Пригласить мастера ↗</button></div>
+  <ol><li><b>Замер</b><p>Учитываем ниши, розетки, проходы и место для открывания дверей.</p></li><li><b>Проект</b><p>Примеряем образцы при вашем освещении. Согласуем чертёж, фурнитуру, стоимость и сроки.</p></li><li><b>Изготовление</b><p>Подбираем рисунок соседних фасадов, готовим детали и проверяем комплектацию.</p></li><li><b>Монтаж</b><p>Собираем мебель на месте. Вместе проверяем каждый стык, дверь и ящик.</p></li></ol>
+</section>
+<section class="wrap faq">
+  <h2>Перед заказом</h2>
+  <div>
+    <details><summary>Можно прийти со своим эскизом?</summary><p>Да. Подойдёт рисунок с размерами, план комнаты или фотографии мебели, которая нравится.</p></details>
+    <details><summary>Что входит в предварительный расчёт?</summary><p>Прямая секция мебели с фасадами и базовой фурнитурой. Стоимость зависит от размеров, материала и монтажа. Техника, сантехника, отдельный остров и доставка считаются отдельно.</p></details>
+    <details><summary>Когда согласуем итоговую цену?</summary><p>После замера и выбора комплектации. До подписания договора сверим все позиции сметы.</p></details>
+    <details><summary>Что подготовить к монтажу?</summary><p>Освободите место установки и проход для крупных деталей. Особенности заноса обсудим заранее.</p></details>
+  </div>
+</section>
+</main>
+<footer id="contacts"><div class="wrap">
+  <div class="line"><h2>Обсудим ваш проект?</h2><button class="button" data-request="Вопрос мастерской">Задать вопрос <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+  <div class="bottom"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#stack"/></svg>СЛОЙ</a><p>Демонстрационная мастерская · заявки не отправляются</p><a href="/templates?q=СЛОЙ#template-catalog">BELIN template ↗</a></div>
+</div></footer>
+<dialog id="photo" aria-labelledby="photo-title"><button class="close" aria-label="Закрыть">×</button><img alt=""><div><h2 id="photo-title"></h2><p></p><button class="button dark" id="configure">Изменить размеры <svg aria-hidden="true"><use href="#arrow"/></svg></button></div></dialog>
+<dialog id="request" aria-labelledby="request-title"><button class="close" aria-label="Закрыть">×</button><h2 id="request-title">Обсудить проект</h2>
+  <form method="dialog" id="lead">
+    <p id="project" hidden></p>
+    <label>Имя<input name="name" required pattern=".*\S.*" maxlength="80"></label>
+    <label>Телефон или почта<input name="contact" required pattern=".*\S.*" maxlength="120"></label>
+    <label>Комментарий<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+    <p class="hint">Демо · введите вымышленные контакты. Данные не отправляются.</p>
+    <button class="button dark">Проверить заявку</button><output role="status"></output>
+  </form>
+</dialog>
+</body></html>

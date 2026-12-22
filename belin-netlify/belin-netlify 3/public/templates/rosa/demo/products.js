@@ -4,7 +4,7 @@ export const products = {
     "name": "После дождя",
     "category": "signature",
     "price": 4590,
-    "image": "cloud",
+    "image": "rain",
     "description": "Сезонный микс в винных, розовых и сиреневых тонах. Состав меняется в зависимости от поставки.",
     "old": 5190
   },
@@ -13,7 +13,7 @@ export const products = {
     "name": "Розовое утро",
     "category": "mono",
     "price": 3290,
-    "image": "hero",
+    "image": "pink",
     "description": "Охапка розовых тюльпанов в лёгкой бумажной упаковке.",
     "old": 0
   },
@@ -31,7 +31,7 @@ export const products = {
     "name": "Сад в сумерках",
     "category": "arrangements",
     "price": 5490,
-    "image": "cloud",
+    "image": "box",
     "description": "Яркая сезонная композиция на флористической основе, готовая к вручению.",
     "old": 6290
   },
@@ -40,7 +40,7 @@ export const products = {
     "name": "Алоэ в кашпо",
     "category": "plants",
     "price": 1690,
-    "image": "plant",
+    "image": "aloe",
     "description": "Компактное растение в цветном кашпо. Подходит для светлого подоконника.",
     "old": 0
   },

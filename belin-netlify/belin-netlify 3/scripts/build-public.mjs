@@ -1,3 +1,5 @@
+import {buildRosa} from './build-rosa.mjs';
+import {renderClean,demoClean} from '../public/assets/clean.mjs';
 import {render as renderMimoza, defaults as mimozaDefaults} from '../public/assets/mimoza.mjs';
 import {render as renderKrug, defaults as krugDefaults} from '../public/assets/krug.mjs';
 import {render as renderHod, defaults as hodDefaults} from '../public/assets/hod.mjs';
@@ -40,6 +42,8 @@ for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',r
   await mkdir(file(dir),{recursive:true});
   await writeFile(file(dir+'index.html'),render(defaults,{demo:true}));
 }
+await buildRosa();
+await writeFile(file('public/templates/clean/demo/index.html'),renderClean(demoClean,{preview:true,demo:true}));
 const pages=[
  ['templates/mimoza/index.html','/templates/mimoza/','Мимоза — шаблон сайта салона красоты с планированием визита | BELIN','Готовый сайт салона красоты за 7 000 ₽. Выбор мастеров и процедур, подбор времени по графику, расчёт стоимости и длительности визита. Попробуйте демо.','catalog'],
  ['templates/krug/index.html','/templates/krug/','Круг — шаблон сайта шиномонтажа с калькулятором | BELIN','Готовый сайт шиномонтажа за 7 000 ₽. Определение диаметра по маркировке, расчёт замены шин, балансировки и хранения, редактор цен. Откройте демо.','catalog'],

@@ -13,17 +13,17 @@ export function templateTerms({format='single',multipage=false,shop=false}={}){
 export const featuredTemplates = [{
   id: 'belin-clean', tone:'mint',
   title: 'Clean', category: 'Клининг',
-  description: 'Клиент выбирает тип уборки, вводит площадь и видит расчёт. Владелец меняет услуги и цены в редакторе и получает заявки в кабинете.',
+  description: 'Клиент смотрит список работ по комнатам и считает стоимость уборки с допуслугами. Владелец меняет цены и получает заявки в кабинете.',
   format:'single', image: '/assets/clean-preview-desktop.webp',
   demo_url: '/templates/clean/demo/', details_url: '/templates/clean/', preview_base: '/assets/clean-preview-', published: true
 }, {
   id: 'belin-sloy', tone:'sand', title: 'СЛОЙ', category: 'Мебель на заказ',
-  description: 'Покупатель смотрит работы мастерской, выбирает тип мебели, указывает размеры и записывается на замер.',
+  description: 'Покупатель задаёт размеры и отделку, видит эскиз снаружи и внутри, скачивает расчёт и записывается на замер.',
   format:'single', image: '/assets/sloy-preview-desktop.webp',
   demo_url: '/templates/sloy/demo/', details_url: '/templates/sloy/demo/', preview_base: '/assets/sloy-preview-', published: true
 }, {
   id: 'belin-rosa', tone:'rose', title: 'РОСА', category: 'Цветы и подарки',
-  description: 'Покупатель выбирает букет, добавляет открытку и оформляет заказ с доставкой или самовывозом.',
+  description: 'Подбор букета по настроению и бюджету, каталог с сортировкой по цене, открытка с предпросмотром и выбор доставки.',
   format:'shop', image: '/assets/rosa-store-preview-desktop.webp',
   demo_url: '/templates/rosa/demo/', details_url: '/templates/rosa/demo/', preview_base: '/assets/rosa-store-preview-', published: true
 }, {

@@ -1,7 +1,8 @@
+import {freshClean} from './clean-fresh.mjs';
 import { template } from './clean-template.mjs';
 
 export const defaults = {
-  company:'Чисто.', headline:'Идеальная чистота.', highlight:'Без потери вашего времени.',
+  design:'fresh', company:'Чисто.', headline:'Дома чисто.', highlight:'А день ваш.',
   description:'Уборка квартир, домов и офисов. Рассчитайте стоимость и оставьте заявку.',
   primary:'#146e60', deep:'#0b4e43', background:'#f6f8f5', phone:'', email:'',
   heroImage:'', basePrice:2500, operatorName:'', privacyText:'',
@@ -19,6 +20,12 @@ const limits={company:100,headline:200,highlight:200,description:2000,phone:50,e
 export function normalizeContent(input) {
   if(!input || typeof input!=='object' || Array.isArray(input))throw Error('Настройки должны быть объектом');
   const output=structuredClone(defaults);
+  // Preserve the rendering and draft version of existing customer sites.
+  if(Object.keys(input).length&&input.design!=='fresh'){
+    delete output.design;
+    output.headline='Идеальная чистота.';
+    output.highlight='Без потери вашего времени.';
+  }
   for(const [key,max] of Object.entries(limits)){
     if(!(key in input))continue;
     if(typeof input[key]!=='string'||input[key].length>max)throw Error('Проверьте поле: '+key);
@@ -52,7 +59,7 @@ export function validatePublication(input){
   if(data.services.some(service=>!service.title||!service.price))throw Error('Заполните названия и цены услуг');
   return data;
 }
-export function renderClean(input,{slug='',preview=false,policyVersion=''}={}){
+export function renderClean(input,{slug='',preview=false,policyVersion='',demo=false}={}){
   const data=normalizeContent(input);
   if(!preview&&!/^clean-[0-9a-f-]{36}$/.test(slug))throw Error('Неверный адрес сайта');
   const values={...data,
@@ -63,7 +70,12 @@ export function renderClean(input,{slug='',preview=false,policyVersion=''}={}){
   data.services.forEach((service,i)=>{for(const key of ['title','description','price'])values['service'+i+key[0].toUpperCase()+key.slice(1)]=service[key]});
   const config=JSON.stringify({slug,preview,basePrice:data.basePrice,policyVersion}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
   values.runtime='<script type="application/json" id="clean-config">'+config+'</script><script src="/assets/clean-runtime.js" defer></script>';
+  if(data.design==='fresh')return freshClean(data,{preview,demo:preview&&demo,runtime:values.runtime,privacyUrl:values.privacyUrl,phoneHref:values.phoneHref},escapeHTML);
   let html=template.replace(/\{\{([a-zA-Z0-9]+)\}\}/g,(_,key)=>key==='runtime'?values.runtime:escapeHTML(values[key]));
   if(preview)html=html.replace('</body>','<section id="preview-policy" style="white-space:pre-wrap;padding:30px">'+escapeHTML(data.privacyText||'Здесь будет политика клиента.')+'</section></body>');
   return html;
 }
+
+export const demoClean={...defaults,company:'Clean',primary:'#087665',deep:'#063e37',background:'#ffffff',
+  description:'Выберите формат уборки и укажите площадь. Сразу покажем стоимость и список работ по комнатам.',
+  seoTitle:'Clean — уборка квартир и домов · Демо',seoDescription:'Выберите вид уборки, проверьте список работ в каждой комнате и рассчитайте предварительную стоимость.'};
