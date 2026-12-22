@@ -135,6 +135,6 @@ export function html(items,slug='',preview){
  </body></html>`;
 }
 export function sitemap(items,articles=[]){
-  const urls=['/','/studio','/services','/services/ecommerce','/templates','/templates/clean/','/templates/proem/','/templates/hod/','/templates/krug/','/templates/mimoza/','/cases',...items.map(path),'/blog',...articles.map(a=>'/blog/'+a.slug)];
+  const urls=['/','/studio','/services','/services/ecommerce','/templates','/templates/clean/','/templates/proem/','/templates/hod/','/templates/krug/','/templates/mimoza/','/templates/dubl/','/cases',...items.map(path),'/blog',...articles.map(a=>'/blog/'+a.slug)];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+esc(root+u)+'</loc></url>').join('\n')+'\n</urlset>';
 }
