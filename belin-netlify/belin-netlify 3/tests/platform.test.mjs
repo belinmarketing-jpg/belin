@@ -187,3 +187,20 @@ test('Bort customer publication uses the moving service renderer and its own pri
  assert.equal((await f.handler(f.event('sites/'+url+'/leads','POST',{}))).statusCode,404);
  assert.equal(f.calls.filter(c=>c.rpc).length,0);
 });
+
+test('Takt customer publication uses the window renderer and its own privacy route',async()=>{
+ const f=fixture(),{defaults,normalizeContent}=await import('../public/assets/takt.mjs');
+ const url='takt-'+id;
+ f.site.template_key='belin-takt';f.site.slug=null;
+ f.site.content={...defaults,phone:'+7 (000) 000-00-00',email:'qa@example.invalid',address:'Диспетчерская',operatorName:'Проверка',privacyText:'Проверка настроек. '.repeat(8),company:'Наши окна'};
+ const version=digest(JSON.stringify(normalizeContent(f.site.content)));
+ const result=await f.handler(f.event('sites/'+id+'/publish','POST',{expectedDraftVersion:version},'valid'));
+ assert.equal(result.statusCode,200);assert.equal(JSON.parse(result.body).url,'/s/'+url);
+ const page=await f.handler(f.event('site/'+url));
+ assert.equal(page.statusCode,200);assert.match(page.body,/Наши окна/);assert.match(page.body,/\/templates\/takt\/site\.js/);
+ assert.match(page.body,/mailto:qa@example.invalid/);
+ assert.equal((await f.handler(f.event('privacy/'+url))).statusCode,200);
+ assert.equal((await f.handler(f.event('site/hod-'+id))).statusCode,404);
+ assert.equal((await f.handler(f.event('sites/'+url+'/leads','POST',{}))).statusCode,404);
+ assert.equal(f.calls.filter(c=>c.rpc).length,0);
+});

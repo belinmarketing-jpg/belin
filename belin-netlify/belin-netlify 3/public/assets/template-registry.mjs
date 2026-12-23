@@ -2,6 +2,8 @@
 // A product can be viewed and ordered without having a hosted editor.
 // Only explicitly registered renderers can handle publications and submissions.
 const registered=[
+  {key:'belin-takt',prefix:'takt',label:'Такт',editor:'/dashboard/editor/',
+    load:()=>import('./takt.mjs')},
   {key:'belin-bort',prefix:'bort',label:'Борт',editor:'/dashboard/editor/',
     load:()=>import('./bort.mjs')},
   {key:'belin-dubl',prefix:'dubl',label:'Дубль',editor:'/dashboard/editor/',

@@ -40,6 +40,9 @@ const selector=(name,caption,choices)=>`<fieldset><legend class="visually-hidden
   `<label><input class="visually-hidden" type="radio" name="${name}" value="${value}" aria-controls="ad-samples" ${i?'':'checked'}><span>${label}</span></label>`
 ).join('')}</fieldset>`;
 export const widgets={
+  window:`<section aria-label="Задача на проверку сметы"><h3>Уложимся в 21 000 ₽?</h3>
+  <p>Размеры прежние. Обе створки должны открываться. Монтаж заказчик берёт на себя.</p>
+  <details><summary style="cursor:pointer;color:#0055db">Сверить ответ</summary><p>Да, останется 760 ₽. Рама стоит 13 440 ₽, две створки добавляют 6 800 ₽. Получается 20 240 ₽ без доставки и отделки.</p></details></section>`,
   cities:`<section class="cities" aria-label="Хоккей для взрослых. Сравнение объявлений">
     <div class="city-head"><b>Первая тренировка</b><span>Учебный пример</span></div>
     <div class="city-filters">

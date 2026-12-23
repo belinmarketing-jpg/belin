@@ -38,7 +38,7 @@ window.belinJournalAdmin=async({box,api,esc,flash,uploadImage})=>{
       ${field('Адрес после /blog/','slug',90,0,false,'kak-vybrat-sait')}
       <label class="field">Рубрика<select name="category">${opts(edition.topics.map(t=>[t,t]),'category')}</select></label>
       ${field('Автор','author',90)}
-      <label class="field">Интерактивный блок<select name="widget">${opts([['','Без блока'],['budget','Калькулятор первого года · 20.12.2026'],['platform','Выбор платформы'],['leads','Проверка заявок'],['cities','Реклама хоккейной школы в двух городах']],'widget')}</select></label>
+      <label class="field">Интерактивный блок<select name="widget">${opts([['','Без блока'],['budget','Калькулятор первого года · 20.12.2026'],['platform','Выбор платформы'],['leads','Проверка заявок'],['window','Проверка сметы окна'],['cities','Реклама хоккейной школы в двух городах']],'widget')}</select></label>
       ${field('Вводный абзац и текст в ленте','intro',480,3,true)}
       ${field('Описание для поиска и соцсетей','description',290,2,true)}
       ${field('Адрес обложки','cover',1024)}${field('Что изображено на обложке','alt',200)}

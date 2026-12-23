@@ -56,6 +56,11 @@ export const featuredTemplates = [{
   description:'Подбор машины по габаритам и весу. На схеме видно, как поместится груз, а в расчёте — сколько стоят машина, грузчики и выезд за город.',
   image:'/assets/bort-preview-desktop.webp', preview_base:'/assets/bort-preview-',
   demo_url:'/templates/bort/demo/', details_url:'/templates/bort/', published:true
+}, {
+  id:'belin-takt', tone:'sand', title:'Такт', category:'Окна', format:'single',
+  description:'Посетитель задаёт размеры окна, выбирает открывающиеся створки и видит, как меняются чертёж и цена. Смету можно скачать для замерщика.',
+  image:'/assets/takt-preview-desktop.webp', preview_base:'/assets/takt-preview-',
+  demo_url:'/templates/takt/demo/', details_url:'/templates/takt/', published:true
 }].map(t=>({...t,...templateTerms(t)}));
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -105,7 +110,7 @@ export const templatePreview=(t,device='desktop')=>safeURL(t.preview_base?t.prev
 export function templateCard(t){
   const esc=escapeHTML,src=templatePreview(t),demo=safeURL(t.demo_url),details=safeURL(t.details_url)||demo||enquiryURL('template',t.title);
   const title=esc(t.title);
-  const dim=['belin-proem','belin-hod','belin-krug','belin-mimoza','belin-dubl','belin-bort'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
+  const dim=['belin-proem','belin-hod','belin-krug','belin-mimoza','belin-dubl','belin-bort','belin-takt'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
   const preview=src?`<img src="${esc(src)}" ${dim} alt="" loading="lazy">`:`<span class="template-placeholder">${title}</span>`;
   return `<article class="template-card" data-template="${esc(templateKey(t))}" data-tone="${esc(t.tone||'ice')}">
     <div class="template-preview"><a href="${esc(details)}" data-template-details aria-label="Открыть шаблон ${title}">${preview}</a></div>

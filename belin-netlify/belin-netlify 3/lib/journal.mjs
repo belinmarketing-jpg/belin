@@ -34,7 +34,7 @@ export function normalizeArticle(value={},strict=false){
   }
   check(item.title,'Укажите заголовок статьи.');
   check(topics.includes(item.category),'Выберите рубрику.');
-  check(['','budget','platform','leads','cities'].includes(item.widget),'Выберите доступный интерактивный блок.');
+  check(['','budget','platform','leads','cities','window'].includes(item.widget),'Выберите доступный интерактивный блок.');
   check(!item.slug||slugOK(item.slug),'Используйте латинские буквы в нижнем регистре, цифры и дефисы.');
   check(!item.cover||picture(item.cover),'Используйте обложку из медиатеки BELIN.');
   check(!item.ctaURL||(safeURL(item.ctaURL)&&item.ctaURL.startsWith('/')),'Укажите путь страницы BELIN со знаком / в начале.');

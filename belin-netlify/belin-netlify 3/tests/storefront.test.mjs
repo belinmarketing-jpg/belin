@@ -6,7 +6,7 @@ test('catalog keeps Clean available with no database rows and keeps pricing cons
   assert.equal(mergeTemplates([])[0].title, 'Clean');
   const rows = mergeTemplates([{id:7,title:'BELIN Clean',price:'Цена из админки',published:true}]);
   assert.deepEqual(rows.map(x=>x.demo_url).sort(),[
-    '/templates/bort/demo/','/templates/clean/demo/','/templates/dubl/demo/','/templates/hod/demo/','/templates/krug/demo/','/templates/mimoza/demo/','/templates/proem/demo/','/templates/rosa/demo/','/templates/sloy/demo/'
+    '/templates/bort/demo/','/templates/clean/demo/','/templates/dubl/demo/','/templates/hod/demo/','/templates/krug/demo/','/templates/mimoza/demo/','/templates/proem/demo/','/templates/rosa/demo/','/templates/sloy/demo/','/templates/takt/demo/'
   ]);
   assert.equal(rows.filter(row=>row.title==='Clean').length,1); assert.equal(rows[0].price,'7 000 ₽');
   assert.equal(rows[0].details_url,'/templates/clean/');

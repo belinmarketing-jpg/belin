@@ -16,8 +16,8 @@ const icon=(name)=>`<svg class="ic ic-${name}" width="22" height="22" viewBox="0
 const num=i=>String(i).padStart(2,'0');
 const date=v=>new Intl.DateTimeFormat('ru-RU',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(v)).replace(/\sг\.$/,'');
 const time=a=>Math.max(1,Math.ceil(a.body.replace(/\]\([^)]*\)/g,']').split(/\s+/).length/175));
-const toolNames={budget:'Калькулятор',platform:'Практикум',leads:'Диагностика',cities:'Два города'};
-const useTool={budget:'Рассчитать бюджет',platform:'Подобрать платформу',leads:'Проверить заявку',cities:'Сравнить тексты'};
+const toolNames={window:'Проверка сметы',budget:'Калькулятор',platform:'Практикум',leads:'Диагностика',cities:'Два города'};
+const useTool={window:'Проверить себя',budget:'Рассчитать бюджет',platform:'Подобрать платформу',leads:'Проверить заявку',cities:'Сравнить тексты'};
 const word=`<a class="brand" href="/blog" aria-label="BELIN Journal — главная"><img src="${assets}wordmark.svg" height="760" width="3962" alt="belin. journal"></a>`;
 const header=article=>`<header class="mast" id="top"><div class="wrap mast-in">${word}
   <nav aria-label="Меню журнала"><a class="about-link" href="#about">О журнале</a>
