@@ -61,6 +61,11 @@ export const featuredTemplates = [{
   description:'Посетитель задаёт размеры окна, выбирает открывающиеся створки и видит, как меняются чертёж и цена. Смету можно скачать для замерщика.',
   image:'/assets/takt-preview-desktop.webp', preview_base:'/assets/takt-preview-',
   demo_url:'/templates/takt/demo/', details_url:'/templates/takt/', published:true
+}, {
+  id:'belin-luch', tone:'sand', title:'Луч', category:'Фотостудия', format:'single',
+  description:'Аренда зала для фото и видео. Клиент выбирает часы, размер команды и свет, видит разбивку стоимости и сохраняет расчёт до бронирования.',
+  image:'/assets/luch-preview-desktop.webp', preview_base:'/assets/luch-preview-',
+  demo_url:'/templates/luch/demo/', details_url:'/templates/luch/', published:true
 }].map(t=>({...t,...templateTerms(t)}));
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -110,7 +115,7 @@ export const templatePreview=(t,device='desktop')=>safeURL(t.preview_base?t.prev
 export function templateCard(t){
   const esc=escapeHTML,src=templatePreview(t),demo=safeURL(t.demo_url),details=safeURL(t.details_url)||demo||enquiryURL('template',t.title);
   const title=esc(t.title);
-  const dim=['belin-proem','belin-hod','belin-krug','belin-mimoza','belin-dubl','belin-bort','belin-takt'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
+  const dim=['belin-proem','belin-hod','belin-krug','belin-mimoza','belin-dubl','belin-bort','belin-takt','belin-luch'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
   const preview=src?`<img src="${esc(src)}" ${dim} alt="" loading="lazy">`:`<span class="template-placeholder">${title}</span>`;
   return `<article class="template-card" data-template="${esc(templateKey(t))}" data-tone="${esc(t.tone||'ice')}">
     <div class="template-preview"><a href="${esc(details)}" data-template-details aria-label="Открыть шаблон ${title}">${preview}</a></div>

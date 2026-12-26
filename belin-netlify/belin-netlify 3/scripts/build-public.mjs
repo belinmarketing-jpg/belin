@@ -1,4 +1,5 @@
 import {render as renderTakt,defaults as taktDefaults} from '../public/assets/takt.mjs';
+import {render as renderLuch,defaults as luchDefaults} from '../public/assets/luch.mjs';
 import {render as renderBort,defaults as bortDefaults} from '../public/assets/bort.mjs';
 import {render as renderDubl,defaults as dublDefaults} from '../public/assets/dubl.mjs';
 import {buildRosa} from './build-rosa.mjs';
@@ -40,7 +41,7 @@ styles.ecommerce=['assets/fonts/onest.css','assets/studio.css','assets/home.css'
 styles.services=[...styles.catalog,'assets/plans.css'];
 for(const [key,paths] of Object.entries(styles)){const source=(await Promise.all(paths.map(p=>readFile(file('public/'+p),'utf8')))).join('\n');const r=await build({stdin:{contents:source,resolveDir:file('public/').pathname,loader:'css'},bundle:true,external:['/assets/*','/templates/*'],minify:true,write:false,logLevel:'silent'});const buf=r.outputFiles[0].contents;const hash=createHash('sha256').update(buf).digest('hex').slice(0,12);css[key]='/assets/optimized/'+key+'-'+hash+'.css';await writeFile(file('public'+css[key]),buf);}
 const origin='https://belin.su',organization={'@type':'Organization','@id':origin+'/#organization',name:'BELIN',url:origin+'/',logo:origin+'/assets/belin-logo-dark.svg',email:'belin@belin.su',telephone:'+79000758850'};
-for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',renderHod,hodDefaults],['krug',renderKrug,krugDefaults],['mimoza',renderMimoza,mimozaDefaults],['dubl',renderDubl,dublDefaults],['bort',renderBort,bortDefaults],['takt',renderTakt,taktDefaults]]){
+for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',renderHod,hodDefaults],['krug',renderKrug,krugDefaults],['mimoza',renderMimoza,mimozaDefaults],['dubl',renderDubl,dublDefaults],['bort',renderBort,bortDefaults],['luch',renderLuch,luchDefaults],['takt',renderTakt,taktDefaults]]){
   const dir='public/templates/'+key+'/demo/';
   await mkdir(file(dir),{recursive:true});
   await writeFile(file(dir+'index.html'),render(defaults,{demo:true}));
@@ -48,6 +49,7 @@ for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',r
 await buildRosa();
 await writeFile(file('public/templates/clean/demo/index.html'),renderClean(demoClean,{preview:true,demo:true}));
 const pages=[
+ ['templates/luch/index.html','/templates/luch/','Луч — шаблон сайта фотостудии с расчётом аренды | BELIN','Готовый сайт фотостудии за 7 000 ₽. Расчёт аренды по часам, размеру группы и комплекту света. Настройте цены и фотографии в кабинете.','catalog'],
  ['templates/takt/index.html','/templates/takt/','Такт — шаблон сайта оконной компании с расчётом сметы | BELIN','Готовый сайт для установки пластиковых окон за 7 000 ₽. Чертёж по размерам, выбор створок и скачивание сметы с монтажом. Измените ставки в редакторе.','catalog'],
  ['templates/bort/index.html','/templates/bort/','Борт — шаблон сайта грузоперевозок с калькулятором | BELIN','Готовый сайт грузоперевозок за 7 000 ₽. Подбор машины по габаритам и весу, схема загрузки кузова и расчёт цены поездки с грузчиками. Откройте демо.','catalog'],
  ['templates/dubl/index.html','/templates/dubl/','Дубль — шаблон сайта барбершопа с подбором времени на двоих | BELIN','Готовый сайт барбершопа за 7 000 ₽. Выбор услуг, подбор двух барберов на одно время, расчёт стоимости, редактор цен и смен. Попробуйте демо.','catalog'],

@@ -4,6 +4,8 @@
 const registered=[
   {key:'belin-takt',prefix:'takt',label:'Такт',editor:'/dashboard/editor/',
     load:()=>import('./takt.mjs')},
+  {key:'belin-luch',prefix:'luch',label:'Луч',editor:'/dashboard/editor/',
+    load:()=>import('./luch.mjs')},
   {key:'belin-bort',prefix:'bort',label:'Борт',editor:'/dashboard/editor/',
     load:()=>import('./bort.mjs')},
   {key:'belin-dubl',prefix:'dubl',label:'Дубль',editor:'/dashboard/editor/',
