@@ -52,6 +52,7 @@
     const a=event.target.closest('a[href]');
     if(!a)return;
     if(a.hasAttribute('data-template-order')||a.origin===location.origin&&a.pathname==='/'&&a.search&&new URLSearchParams(a.search).has('template'))track('template_order_start');
+    else if(!event.defaultPrevented&&(a.hasAttribute('data-template-page')||a.hasAttribute('data-template-details'))&&a.origin===location.origin&&/^\/templates\/[^/]+\/?$/.test(a.pathname))track('template_details_click');
     else if(a.hasAttribute('data-template-demo'))track('template_demo_click');
     else if(a.protocol==='tel:')track('phone_click');
     else if(a.protocol==='mailto:')track('email_click');

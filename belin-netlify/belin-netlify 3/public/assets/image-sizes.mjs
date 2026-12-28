@@ -96,6 +96,8 @@ export const sizes = {
   "/assets/mimoza-preview-desktop.webp": [1440,920],
   "/assets/mimoza-preview-mobile.webp": [390,844],
   "/assets/optimized/belin-chrome-1200-db66ab4074.webp": [1200,431],
+  "/assets/potok-preview-desktop.webp": [1440,920],
+  "/assets/potok-preview-mobile.webp": [390,844],
   "/assets/proem-preview-desktop.webp": [1440,920],
   "/assets/proem-preview-mobile.webp": [390,844],
   "/assets/rosa-store-preview-desktop.webp": [1280,790],
