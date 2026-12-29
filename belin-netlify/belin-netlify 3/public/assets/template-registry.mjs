@@ -10,6 +10,8 @@ const registered=[
     load:()=>import('./faza.mjs')},
   {key:'belin-potok',prefix:'potok',label:'Поток',editor:'/dashboard/editor/',
     load:()=>import('./potok.mjs')},
+  {key:'belin-zheltok',prefix:'zheltok',label:'Желток',editor:'/dashboard/editor/',
+    load:()=>import('./zheltok.mjs')},
   {key:'belin-bort',prefix:'bort',label:'Борт',editor:'/dashboard/editor/',
     load:()=>import('./bort.mjs')},
   {key:'belin-dubl',prefix:'dubl',label:'Дубль',editor:'/dashboard/editor/',
