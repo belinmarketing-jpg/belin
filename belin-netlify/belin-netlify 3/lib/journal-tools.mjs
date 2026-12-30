@@ -40,6 +40,7 @@ const selector=(name,caption,choices)=>`<fieldset><legend class="visually-hidden
   `<label><input class="visually-hidden" type="radio" name="${name}" value="${value}" aria-controls="ad-samples" ${i?'':'checked'}><span>${label}</span></label>`
 ).join('')}</fieldset>`;
 export const widgets={
+  delivery:`<section aria-label="Задача про доставку"><h3>Курьер всё ещё бесплатный?</h3><p>В корзине две грибные пиццы по 650 ₽. Гость заменил одну на пиццу из половин за 620 ₽. В центре доставка стоит 150 ₽ и становится бесплатной от 1 300 ₽. Сколько теперь заплатит гость?</p><details><summary style="cursor:pointer;color:#0055db">Проверить расчёт</summary><p>1 420 ₽. Еда подешевела на 30 ₽, но сумма за пиццы опустилась до 1 270 ₽. Курьер снова стоит 150 ₽. Покажите эту строку рядом с итогом, чтобы гость увидел, почему заказ стал дороже.</p></details></section>`,
   window:`<section aria-label="Задача на проверку сметы"><h3>Уложимся в 21 000 ₽?</h3>
   <p>Размеры прежние. Обе створки должны открываться. Монтаж заказчик берёт на себя.</p>
   <details><summary style="cursor:pointer;color:#0055db">Сверить ответ</summary><p>Да, останется 760 ₽. Рама стоит 13 440 ₽, две створки добавляют 6 800 ₽. Получается 20 240 ₽ без доставки и отделки.</p></details></section>`,
