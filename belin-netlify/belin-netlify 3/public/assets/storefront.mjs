@@ -86,6 +86,11 @@ export const featuredTemplates = [{
   description:'Сайт пиццерии с конструктором из двух половин. Покупатель собирает корзину и видит стоимость доставки по районам.',
   image:'/assets/krut-preview-desktop.webp', preview_base:'/assets/krut-preview-',
   demo_url:'/templates/krut/demo/', details_url:'/templates/krut/', published:true
+}, {
+  id:'belin-kontur', tone:'sand', title:'Контур', category:'Строительство', format:'single',
+  description:'Сайт для строительства каркасных домов. Клиент сравнивает две комплектации, добавляет террасу и доставку, скачивает смету.',
+  image:'/assets/kontur-preview-desktop.webp', preview_base:'/assets/kontur-preview-',
+  demo_url:'/templates/kontur/demo/', details_url:'/templates/kontur/', published:true
 }].map(t=>({...t,...templateTerms(t)}));
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -135,7 +140,7 @@ export const templatePreview=(t,device='desktop')=>safeURL(t.preview_base?t.prev
 export function templateCard(t){
   const esc=escapeHTML,src=templatePreview(t),demo=safeURL(t.demo_url),details=safeURL(t.details_url)||demo||enquiryURL('template',t.title);
   const title=esc(t.title);
-  const dim=['belin-proem','belin-hod','belin-krug','belin-mimoza','belin-dubl','belin-bort','belin-takt','belin-luch','belin-faza','belin-potok','belin-zheltok','belin-krut'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
+  const dim=['belin-proem','belin-hod','belin-krug','belin-mimoza','belin-dubl','belin-bort','belin-takt','belin-luch','belin-faza','belin-potok','belin-zheltok','belin-krut','belin-kontur'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
   const preview=src?`<img src="${esc(src)}" ${dim} alt="" loading="lazy">`:`<span class="template-placeholder">${title}</span>`;
   return `<article class="template-card" data-template="${esc(templateKey(t))}" data-tone="${esc(t.tone||'ice')}">
     <div class="template-preview"><a href="${esc(details)}" data-template-details aria-label="Открыть шаблон ${title}">${preview}</a></div>

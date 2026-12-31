@@ -4,6 +4,7 @@ import {render as renderFaza,defaults as fazaDefaults} from '../public/assets/fa
 import {render as renderPotok,defaults as potokDefaults} from '../public/assets/potok.mjs';
 import {render as renderZheltok,defaults as zheltokDefaults} from '../public/assets/zheltok.mjs';
 import {render as renderKrut,defaults as krutDefaults} from '../public/assets/krut.mjs';
+import {render as renderKontur,defaults as konturDefaults} from '../public/assets/kontur.mjs';
 import {render as renderBort,defaults as bortDefaults} from '../public/assets/bort.mjs';
 import {render as renderDubl,defaults as dublDefaults} from '../public/assets/dubl.mjs';
 import {buildRosa} from './build-rosa.mjs';
@@ -45,7 +46,7 @@ styles.ecommerce=['assets/fonts/onest.css','assets/studio.css','assets/home.css'
 styles.services=[...styles.catalog,'assets/plans.css'];
 for(const [key,paths] of Object.entries(styles)){const source=(await Promise.all(paths.map(p=>readFile(file('public/'+p),'utf8')))).join('\n');const r=await build({stdin:{contents:source,resolveDir:file('public/').pathname,loader:'css'},bundle:true,external:['/assets/*','/templates/*'],minify:true,write:false,logLevel:'silent'});const buf=r.outputFiles[0].contents;const hash=createHash('sha256').update(buf).digest('hex').slice(0,12);css[key]='/assets/optimized/'+key+'-'+hash+'.css';await writeFile(file('public'+css[key]),buf);}
 const origin='https://belin.su',organization={'@type':'Organization','@id':origin+'/#organization',name:'BELIN',url:origin+'/',logo:origin+'/assets/belin-logo-dark.svg',email:'belin@belin.su',telephone:'+79000758850'};
-for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',renderHod,hodDefaults],['krug',renderKrug,krugDefaults],['mimoza',renderMimoza,mimozaDefaults],['dubl',renderDubl,dublDefaults],['bort',renderBort,bortDefaults],['krut',renderKrut,krutDefaults],['zheltok',renderZheltok,zheltokDefaults],['potok',renderPotok,potokDefaults],['faza',renderFaza,fazaDefaults],['luch',renderLuch,luchDefaults],['takt',renderTakt,taktDefaults]]){
+for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',renderHod,hodDefaults],['krug',renderKrug,krugDefaults],['mimoza',renderMimoza,mimozaDefaults],['dubl',renderDubl,dublDefaults],['bort',renderBort,bortDefaults],['kontur',renderKontur,konturDefaults],['krut',renderKrut,krutDefaults],['zheltok',renderZheltok,zheltokDefaults],['potok',renderPotok,potokDefaults],['faza',renderFaza,fazaDefaults],['luch',renderLuch,luchDefaults],['takt',renderTakt,taktDefaults]]){
   const dir='public/templates/'+key+'/demo/';
   await mkdir(file(dir),{recursive:true});
   await writeFile(file(dir+'index.html'),render(defaults,{demo:true}));
@@ -53,6 +54,7 @@ for(const [key,render,defaults] of [['proem',renderProem,proemDefaults],['hod',r
 await buildRosa();
 await writeFile(file('public/templates/clean/demo/index.html'),renderClean(demoClean,{preview:true,demo:true}));
 const pages=[
+ ['templates/kontur/index.html','/templates/kontur/','Контур — сайт строительной компании с расчётом сметы | BELIN','Шаблон сайта для строительства каркасных домов за 7 000 ₽. Сравнение двух комплектаций, расчёт террасы и доставки. Настройте ставки в редакторе.','catalog'],
  ['templates/krut/index.html','/templates/krut/','Крут — сайт пиццерии с корзиной и расчётом доставки | BELIN','Шаблон сайта пиццерии за 12 000 ₽. Покупатели собирают пиццу из половин и рассчитывают доставку. Владелец меняет меню, районы и цены.','catalog'],
  ['templates/zheltok/index.html','/templates/zheltok/','Желток — готовый сайт кафе с электронным меню | BELIN','Шаблон сайта кафе за 7 000 ₽. Гости выбирают блюда и делят счёт на компанию. Владелец меняет меню, состав, цены и обложку в редакторе.','catalog'],
  ['templates/potok/index.html','/templates/potok/','Поток — шаблон сайта сантехника с расчётом цены и времени | BELIN','Готовый сайт сантехника за 7 000 ₽. Планировщик учитывает демонтаж и время визита. Настройте услуги, цены, длительность работ и контакты в кабинете.','catalog'],

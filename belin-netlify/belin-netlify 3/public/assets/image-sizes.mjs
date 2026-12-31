@@ -89,6 +89,8 @@ export const sizes = {
   "/assets/hod-preview-mobile.webp": [390,844],
   "/assets/journal/budget-720.webp": [720,480],
   "/assets/journal/platform-720.webp": [720,480],
+  "/assets/kontur-preview-desktop.webp": [1440,920],
+  "/assets/kontur-preview-mobile.webp": [390,844],
   "/assets/krug-preview-desktop.webp": [1440,920],
   "/assets/krug-preview-mobile.webp": [390,844],
   "/assets/krut-preview-desktop.webp": [1440,920],

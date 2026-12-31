@@ -284,8 +284,31 @@ test('Krut customer publication uses the delivery renderer and its own privacy r
  assert.equal((await f.handler(f.event('sites/'+url+'/leads','POST',{}))).statusCode,404);
  assert.equal(f.calls.filter(c=>c.rpc).length,0);
 });
+test('Kontur customer publication uses the house renderer and its own privacy route',async()=>{
+ const f=fixture(),{defaults,normalizeContent}=await import('../public/assets/kontur.mjs');
+ const url='kontur-'+id;
+ f.site.template_key='belin-kontur';f.site.slug=null;
+ f.site.content={...defaults,phone:'+7 (000) 000-00-00',email:'qa@example.invalid',address:'Диспетчерская',operatorName:'Проверка',privacyText:'Проверка настроек. '.repeat(8),company:'Строительство'};
+ const version=digest(JSON.stringify(normalizeContent(f.site.content)));
+ const result=await f.handler(f.event('sites/'+id+'/publish','POST',{expectedDraftVersion:version},'valid'));
+ assert.equal(result.statusCode,200);assert.equal(JSON.parse(result.body).url,'/s/'+url);
+ const page=await f.handler(f.event('site/'+url));
+ assert.equal(page.statusCode,200);assert.match(page.body,/Строительство/);assert.match(page.body,/\/templates\/kontur\/site\.js/);
+ assert.match(page.body,/mailto:qa@example.invalid/);
+ assert.equal((await f.handler(f.event('privacy/'+url))).statusCode,200);
+ assert.equal((await f.handler(f.event('site/hod-'+id))).statusCode,404);
+ assert.equal((await f.handler(f.event('sites/'+url+'/leads','POST',{}))).statusCode,404);
+ assert.equal(f.calls.filter(c=>c.rpc).length,0);
+});
 test('Krut validates tariff bounds and escapes menu input',async()=>{
  const {normalizeContent,render}=await import('../public/assets/krut.mjs');
  for(const bad of [{minimum:1400,free:1300},{price1:-1},{price1:1.5},{fee2:5001},{pic2:'javascript:alert()'}])assert.throws(()=>normalizeContent(bad));
  assert.doesNotMatch(render({item1:'<svg onload=alert()>'},{demo:true}),/<svg onload|<form|mailto:/);
+});
+test('Kontur rejects invalid rates, unsafe images and unescaped markup in demo',async()=>{
+ const {normalizeContent,render}=await import('../public/assets/kontur.mjs');
+ for(const bad of [{rate:0},{finish:-1},{travel:10001},{deck:2.5},{cover:'javascript:alert()'}])assert.throws(()=>normalizeContent(bad));
+ const html=render({shell:'<svg onload=alert()>'},{demo:true});
+ assert.doesNotMatch(html,/<svg onload|mailto:|action=/);
+ assert.match(html,/&lt;svg/);
 });

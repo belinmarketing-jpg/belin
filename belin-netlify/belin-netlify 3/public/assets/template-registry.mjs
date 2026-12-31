@@ -14,6 +14,8 @@ const registered=[
     load:()=>import('./zheltok.mjs')},
   {key:'belin-krut',prefix:'krut',label:'Крут',editor:'/dashboard/editor/',
     load:()=>import('./krut.mjs')},
+  {key:'belin-kontur',prefix:'kontur',label:'Контур',editor:'/dashboard/editor/',
+    load:()=>import('./kontur.mjs')},
   {key:'belin-bort',prefix:'bort',label:'Борт',editor:'/dashboard/editor/',
     load:()=>import('./bort.mjs')},
   {key:'belin-dubl',prefix:'dubl',label:'Дубль',editor:'/dashboard/editor/',
