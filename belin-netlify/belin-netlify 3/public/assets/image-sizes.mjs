@@ -108,6 +108,8 @@ export const sizes = {
   "/assets/rosa-store-preview-mobile.webp": [390,844],
   "/assets/sloy-preview-desktop.webp": [1280,790],
   "/assets/sloy-preview-mobile.webp": [390,844],
+  "/assets/smena-preview-desktop.webp": [1440,920],
+  "/assets/smena-preview-mobile.webp": [390,844],
   "/assets/studio-form-480.webp": [480,480],
   "/assets/studio-form-900.webp": [900,900],
   "/assets/takt-preview-desktop.webp": [1440,920],

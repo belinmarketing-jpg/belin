@@ -52,7 +52,7 @@ test('template calculator starts without a product and uses only the chosen rate
  assert.equal(widget.querySelector('[data-plan="0"]').textContent,'Шаблон');
  const list=[...widget.querySelectorAll('#template-model option')];
  assert.equal(list[0].getAttribute('value'),'');
- assert.deepEqual(list.slice(1).map(o=>o.textContent),['Clean','СЛОЙ','РОСА','Проём','Ход','Круг','Мимоза','Дубль','Борт','Такт','Луч','Фаза','Поток','Желток','Крут','Контур',live.title]);
+ assert.deepEqual(list.slice(1).map(o=>o.textContent),['Clean','СЛОЙ','РОСА','Проём','Ход','Круг','Мимоза','Дубль','Борт','Такт','Луч','Фаза','Поток','Желток','Крут','Контур','Смена',live.title]);
  for(const el of list.slice(1)){
    const {start,monthly,adaptation}=el.dataset;
    const year=['РОСА','Крут'].includes(el.textContent)?15948:10948;

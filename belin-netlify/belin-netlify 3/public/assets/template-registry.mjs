@@ -16,6 +16,8 @@ const registered=[
     load:()=>import('./krut.mjs')},
   {key:'belin-kontur',prefix:'kontur',label:'Контур',editor:'/dashboard/editor/',
     load:()=>import('./kontur.mjs')},
+  {key:'belin-smena',prefix:'smena',label:'Смена',editor:'/dashboard/editor/',
+    load:()=>import('./smena.mjs')},
   {key:'belin-bort',prefix:'bort',label:'Борт',editor:'/dashboard/editor/',
     load:()=>import('./bort.mjs')},
   {key:'belin-dubl',prefix:'dubl',label:'Дубль',editor:'/dashboard/editor/',

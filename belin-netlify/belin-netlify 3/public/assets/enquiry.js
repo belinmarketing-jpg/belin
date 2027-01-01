@@ -23,7 +23,10 @@
           .then(([{mergeTemplates},data]) => {
             const item = mergeTemplates(data?.templates).find(t => choice === t.title || choice === t.title + ' — BELIN');
             if (item && message.value === initial && form.elements.service.value === option.value) {
-              message.value = initial + ' Запуск за ' + item.price + ', сопровождение ' + item.annual.monthly + ' ₽ в месяц.';
+              const {start,monthly}=item.annual;
+              message.rows=Math.max(message.rows,5);
+              const total=(start+12*monthly).toLocaleString('ru-RU',{useGrouping:'always'}).replace(/[\u00a0\u202f]/g,' ');
+              message.value = initial + ' Запуск за ' + item.price + ', сопровождение ' + monthly + ' ₽ в месяц. За первый год без дополнительной адаптации — ' + total + ' ₽.';
             }
           }).catch(() => {});
       }
