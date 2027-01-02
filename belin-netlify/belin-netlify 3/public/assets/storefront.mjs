@@ -96,6 +96,11 @@ export const featuredTemplates = [{
   description:'Сайт пункта проката. Выбор инструмента, расчёт стоимости по суткам, скидка за срок и возвратный залог.',
   image:'/assets/smena-preview-desktop.webp', preview_base:'/assets/smena-preview-',
   demo_url:'/templates/smena/demo/', details_url:'/templates/smena/', published:true
+}, {
+  id:'belin-ritm', tone:'ice', title:'Ритм', category:'Фитнес', format:'single',
+  description:'Сайт студии сайкла. Посетитель составляет расписание тренировок и сравнивает стоимость абонементов с разовыми визитами.',
+  image:'/assets/ritm-preview-desktop.webp', preview_base:'/assets/ritm-preview-',
+  demo_url:'/templates/ritm/demo/', details_url:'/templates/ritm/', published:true
 }].map(t=>({...t,...templateTerms(t)}));
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -145,8 +150,11 @@ export const templatePreview=(t,device='desktop')=>safeURL(t.preview_base?t.prev
 export function templateCard(t){
   const esc=escapeHTML,src=templatePreview(t),demo=safeURL(t.demo_url),details=safeURL(t.details_url)||demo||enquiryURL('template',t.title);
   const title=esc(t.title);
-  const dim=['belin-proem','belin-hod','belin-krug','belin-mimoza','belin-dubl','belin-bort','belin-takt','belin-luch','belin-faza','belin-potok','belin-zheltok','belin-krut','belin-kontur','belin-smena'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
-  const preview=src?`<img src="${esc(src)}" ${dim} alt="" loading="lazy">`:`<span class="template-placeholder">${title}</span>`;
+  const dim=['belin-proem','belin-hod','belin-krug','belin-mimoza','belin-dubl','belin-bort','belin-takt','belin-luch','belin-faza','belin-potok','belin-zheltok','belin-krut','belin-kontur','belin-smena','belin-ritm'].includes(t.id)?'width="1440" height="920"':'width="1280" height="790"';
+  const base=bundled.get(templateKey(t));
+  const responsive=base?.preview_base && src===templatePreview(base)
+    ? `srcset="${esc(base.preview_base)}card.webp 720w, ${esc(src)} ${dim.includes('1440')?1440:1280}w" sizes="(max-width:680px) 94vw, (max-width:930px) 46vw, 31vw"` : '';
+  const preview=src?`<img src="${esc(src)}" ${responsive} ${dim} alt="" loading="lazy">`:`<span class="template-placeholder">${title}</span>`;
   return `<article class="template-card" data-template="${esc(templateKey(t))}" data-tone="${esc(t.tone||'ice')}">
     <div class="template-preview"><a href="${esc(details)}" data-template-details aria-label="Открыть шаблон ${title}">${preview}</a></div>
     <div class="template-body"><small>${esc(t.category||'Готовый сайт')}</small><h2>${title}</h2><p>${esc(t.description)}</p>

@@ -18,6 +18,8 @@ const registered=[
     load:()=>import('./kontur.mjs')},
   {key:'belin-smena',prefix:'smena',label:'Смена',editor:'/dashboard/editor/',
     load:()=>import('./smena.mjs')},
+  {key:'belin-ritm',prefix:'ritm',label:'Ритм',editor:'/dashboard/editor/',
+    load:()=>import('./ritm.mjs')},
   {key:'belin-bort',prefix:'bort',label:'Борт',editor:'/dashboard/editor/',
     load:()=>import('./bort.mjs')},
   {key:'belin-dubl',prefix:'dubl',label:'Дубль',editor:'/dashboard/editor/',

@@ -316,6 +316,22 @@ test('Smena customer publication uses the rental renderer and its own privacy ro
  assert.equal((await f.handler(f.event('sites/'+url+'/leads','POST',{}))).statusCode,404);
  assert.equal(f.calls.filter(c=>c.rpc).length,0);
 });
+test('Ritm customer publication uses the cycle renderer and its own privacy route',async()=>{
+ const f=fixture(),{defaults,normalizeContent}=await import('../public/assets/ritm.mjs');
+ const url='ritm-'+id;
+ f.site.template_key='belin-ritm';f.site.slug=null;
+ f.site.content={...defaults,phone:'+7 (000) 000-00-00',email:'qa@example.invalid',address:'Диспетчерская',operatorName:'Проверка',privacyText:'Проверка настроек. '.repeat(8),company:'Велостудия'};
+ const version=digest(JSON.stringify(normalizeContent(f.site.content)));
+ const result=await f.handler(f.event('sites/'+id+'/publish','POST',{expectedDraftVersion:version},'valid'));
+ assert.equal(result.statusCode,200);assert.equal(JSON.parse(result.body).url,'/s/'+url);
+ const page=await f.handler(f.event('site/'+url));
+ assert.equal(page.statusCode,200);assert.match(page.body,/Велостудия/);assert.match(page.body,/\/templates\/ritm\/site\.js/);
+ assert.match(page.body,/mailto:qa@example.invalid/);
+ assert.equal((await f.handler(f.event('privacy/'+url))).statusCode,200);
+ assert.equal((await f.handler(f.event('site/hod-'+id))).statusCode,404);
+ assert.equal((await f.handler(f.event('sites/'+url+'/leads','POST',{}))).statusCode,404);
+ assert.equal(f.calls.filter(c=>c.rpc).length,0);
+});
 test('Krut validates tariff bounds and escapes menu input',async()=>{
  const {normalizeContent,render}=await import('../public/assets/krut.mjs');
  for(const bad of [{minimum:1400,free:1300},{price1:-1},{price1:1.5},{fee2:5001},{pic2:'javascript:alert()'}])assert.throws(()=>normalizeContent(bad));
@@ -332,6 +348,13 @@ test('Smena validates rental terms, deposit and menu text',async()=>{
  const {normalizeContent,render}=await import('../public/assets/smena.mjs');
  for(const bad of [{price1:0},{bond2:-1},{threshold:32},{threshold:1},{discount:51},{price3:2.5},{pic4:'javascript:alert()'}])assert.throws(()=>normalizeContent(bad));
  const html=render({item1:'<svg onload=alert()>'},{demo:true});
+ assert.doesNotMatch(html,/<svg onload|mailto:|<form/);
+ assert.match(html,/&lt;svg/);
+});
+test('Ritm guards times, prices and class descriptions',async()=>{
+ const {normalizeContent,render}=await import('../public/assets/ritm.mjs');
+ for(const bad of [{early:'25:00'},{late:'11:00'},{early:'08:67'},{four:0},{eight:2.5},{cover:'javascript:alert()'}])assert.throws(()=>normalizeContent(bad));
+ const html=render({morning:'<svg onload=alert()>'},{demo:true});
  assert.doesNotMatch(html,/<svg onload|mailto:|<form/);
  assert.match(html,/&lt;svg/);
 });

@@ -104,6 +104,8 @@ export const sizes = {
   "/assets/potok-preview-mobile.webp": [390,844],
   "/assets/proem-preview-desktop.webp": [1440,920],
   "/assets/proem-preview-mobile.webp": [390,844],
+  "/assets/ritm-preview-desktop.webp": [1440,920],
+  "/assets/ritm-preview-mobile.webp": [390,844],
   "/assets/rosa-store-preview-desktop.webp": [1280,790],
   "/assets/rosa-store-preview-mobile.webp": [390,844],
   "/assets/sloy-preview-desktop.webp": [1280,790],
